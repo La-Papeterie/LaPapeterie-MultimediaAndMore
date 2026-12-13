@@ -18,10 +18,10 @@ import net.minecraft.nbt.CompoundTag;
 import org.lwjgl.glfw.GLFW;
 
 public final class ClientSetup implements ClientModInitializer {
-    public static final KeyMapping OPEN = new KeyMapping("key.minephone.open", InputConstants.Type.KEYSYM,
+    public static final KeyMapping OPEN = new KeyMapping("key.multimedia.open", InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_Y, "key.categories.minephone");
     /** Zoom de la mini-carte du GPS (3 niveaux). */
-    public static final KeyMapping MINIMAP_ZOOM = new KeyMapping("key.minephone.minimap_zoom", InputConstants.Type.KEYSYM,
+    public static final KeyMapping MINIMAP_ZOOM = new KeyMapping("key.multimedia.minimap_zoom", InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_N, "key.categories.minephone");
 
     public static String keyName() {

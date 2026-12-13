@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "multimedia:block/vent_duct"
+  },
+  "axis=z": {
+   "model": "multimedia:block/vent_duct",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "multimedia:block/vent_duct",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

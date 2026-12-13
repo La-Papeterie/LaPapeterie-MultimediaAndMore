@@ -1,0 +1,172 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "cab": "multimedia:block/cabinet",
+  "metal": "multimedia:block/device_metal",
+  "screen": "multimedia:block/tv_pc_screen",
+  "kb": "multimedia:block/keyboard",
+  "particle": "multimedia:block/cabinet"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    9
+   ],
+   "to": [
+    11,
+    0.5,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  },
+  {
+   "from": [
+    7.25,
+    0.5,
+    10.5
+   ],
+   "to": [
+    8.75,
+    3.5,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    3.5,
+    9.5
+   ],
+   "to": [
+    14.5,
+    12,
+    10.8
+   ],
+   "faces": {
+    "north": {"uv": [0, 0, 16, 16], 
+     "texture": "#screen"
+    },
+    "south": {
+     "texture": "#cab"
+    },
+    "east": {
+     "texture": "#cab"
+    },
+    "west": {
+     "texture": "#cab"
+    },
+    "up": {
+     "texture": "#cab"
+    },
+    "down": {
+     "texture": "#cab"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    0,
+    3
+   ],
+   "to": [
+    12.5,
+    0.6,
+    6.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cab"
+    },
+    "south": {
+     "texture": "#cab"
+    },
+    "east": {
+     "texture": "#cab"
+    },
+    "west": {
+     "texture": "#cab"
+    },
+    "up": {"uv": [0, 4.8, 16, 11.2], 
+     "texture": "#kb"
+    },
+    "down": {
+     "texture": "#cab"
+    }
+   }
+  },
+  {
+   "from": [
+    13.3,
+    0,
+    4
+   ],
+   "to": [
+    14.7,
+    0.7,
+    6.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cab"
+    },
+    "south": {
+     "texture": "#cab"
+    },
+    "east": {
+     "texture": "#cab"
+    },
+    "west": {
+     "texture": "#cab"
+    },
+    "up": {
+     "texture": "#cab"
+    },
+    "down": {
+     "texture": "#cab"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  [
+   {
+    "tag": "forge:fruits/orange"
+   },
+   {
+    "item": "minecraft:orange_dye"
+   }
+  ],
+  [
+   {
+    "tag": "forge:fruits/orange"
+   },
+   {
+    "item": "minecraft:orange_dye"
+   }
+  ],
+  [
+   {
+    "tag": "forge:fruits/orange"
+   },
+   {
+    "item": "minecraft:orange_dye"
+   }
+  ],
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "result": {
+  "item": "multimedia:bottle_jus_orange"
+ }
+}

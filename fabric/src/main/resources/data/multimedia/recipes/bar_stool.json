@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "decorations",
+ "pattern": [
+  "L",
+  "I",
+  "I"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:red_wool"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "multimedia:bar_stool",
+  "count": 2
+ }
+}

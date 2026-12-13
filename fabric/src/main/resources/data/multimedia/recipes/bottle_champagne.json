@@ -1,0 +1,42 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  [
+   {
+    "tag": "forge:fruits/grape"
+   },
+   {
+    "item": "minecraft:sweet_berries"
+   }
+  ],
+  [
+   {
+    "tag": "forge:fruits/grape"
+   },
+   {
+    "item": "minecraft:sweet_berries"
+   }
+  ],
+  [
+   {
+    "tag": "forge:fruits/grape"
+   },
+   {
+    "item": "minecraft:sweet_berries"
+   }
+  ],
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:gold_nugget"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "result": {
+  "item": "multimedia:bottle_champagne"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  " P ",
+  "IGI",
+  "IRI"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:gunpowder"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "multimedia:confetti_cannon",
+  "count": 1
+ }
+}

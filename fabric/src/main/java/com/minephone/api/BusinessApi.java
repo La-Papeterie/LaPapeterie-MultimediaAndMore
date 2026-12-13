@@ -24,7 +24,7 @@ import java.util.UUID;
  * }</pre>
  * Sans dépendance de compilation sur MinePhone (mod optionnel), par réflexion :
  * <pre>{@code
- * if (com.minephone.Plat.loaded("minephone")) {
+ * if (com.minephone.Plat.loaded("multimedia")) {
  *     Class<?> api = Class.forName("com.minephone.api.BusinessApi");
  *     api.getMethod("recordSale", MinecraftServer.class, String.class, String.class, long.class, String.class)
  *        .invoke(null, server, bizId, "station:" + stationName, cents, label);

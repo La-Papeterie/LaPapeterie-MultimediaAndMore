@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "decorations",
+ "pattern": [
+  "GSG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_bottle"
+  },
+  "S": {
+   "item": "minecraft:sugar"
+  }
+ },
+ "result": {
+  "item": "multimedia:cocktails",
+  "count": 1
+ }
+}

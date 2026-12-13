@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "P P",
+  "PWP",
+  "P P"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:oak_planks"
+  },
+  "W": {
+   "item": "minecraft:black_wool"
+  }
+ },
+ "result": {
+  "item": "multimedia:wood_slats",
+  "count": 4
+ }
+}

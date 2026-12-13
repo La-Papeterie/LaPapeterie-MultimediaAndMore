@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "  B",
+  " BN",
+  "CCR"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "N": {
+   "item": "minecraft:note_block"
+  },
+  "C": {
+   "item": "minecraft:black_concrete"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "multimedia:stage_monitor"
+ }
+}

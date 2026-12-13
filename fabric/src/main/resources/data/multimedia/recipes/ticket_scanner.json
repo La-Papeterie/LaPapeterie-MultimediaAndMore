@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " G ",
+  " I ",
+  " I "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:observer"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "multimedia:ticket_scanner",
+  "count": 1
+ }
+}

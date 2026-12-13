@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "decorations",
+ "pattern": [
+  "WWW",
+  "LGL",
+  "LRL"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:dark_oak_slab"
+  },
+  "L": {
+   "item": "minecraft:black_wool"
+  },
+  "G": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "multimedia:bar_counter",
+  "count": 4
+ }
+}

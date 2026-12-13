@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "BGB",
+  "BRB"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:black_concrete"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "multimedia:video_screen",
+  "count": 1
+ }
+}

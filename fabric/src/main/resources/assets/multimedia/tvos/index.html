@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>CinemaTV</title>
+<script>
+// Interface dessinée en 1920x1080 : mise à l'échelle et étirée au format réel de l'écran
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080),w=innerWidth/s+"px",h=innerHeight/s+"px";
+ document.documentElement.style.zoom=s;
+ [document.documentElement,document.body].forEach(function(e){if(e){e.style.width=w;e.style.height=h}})}
+fit();addEventListener("resize",fit);addEventListener("DOMContentLoaded",fit);
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;color:#fff;font-family:"Segoe UI",Arial,sans-serif}
+.view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.view.on{opacity:1}
+/* ---------- démarrage ---------- */
+#boot{display:flex;align-items:center;justify-content:center;flex-direction:column;background:#000}
+#boot .ring{width:220px;height:220px;border-radius:50%;background:conic-gradient(#4fa3ff,#9b6bff,#ff4f9a,#ffb84f,#4fa3ff);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%);
+  transform:scale(.2) rotate(-200deg);opacity:0}
+#boot .name{margin-top:46px;font-size:88px;font-weight:300;letter-spacing:22px;opacity:0;transform:translateY(30px)}
+#boot .name b{font-weight:700}
+#boot.go .ring{animation:ring 2.4s cubic-bezier(.2,.8,.2,1) forwards}
+#boot.go .name{animation:rise 1.2s .7s ease forwards}
+@keyframes ring{60%{transform:scale(1.05) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes rise{to{opacity:1;transform:none;letter-spacing:14px}}
+/* ---------- accueil ---------- */
+#home{background:#070a14}
+#home .bg{position:absolute;inset:-200px;transition:background 1s ease;filter:blur(60px)}
+#home .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.08),transparent 60%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-120px,80px) scale(1.2)}}
+#home .top{position:absolute;top:56px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;font-size:40px}
+#home .top .clock{font-size:52px;font-weight:300}
+#home .hero{position:absolute;left:96px;top:250px;width:1100px}
+#home .hero h1{font-size:120px;font-weight:700;line-height:1.05;transition:opacity .3s,transform .3s}
+#home .hero p{font-size:38px;opacity:.75;margin-top:24px;transition:opacity .3s}
+#home .hero.swap h1,#home .hero.swap p{opacity:0;transform:translateX(-30px)}
+#home .apps{position:absolute;left:96px;bottom:150px;display:flex;gap:44px}
+.app{width:300px;height:190px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:700;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,outline-color .25s;outline:6px solid transparent;outline-offset:6px;
+  box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.app.f{transform:scale(1.14) translateY(-14px);outline-color:#fff;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+#home .hint{position:absolute;bottom:60px;left:0;right:0;text-align:center;font-size:28px;opacity:.45}
+/* ---------- Papeflix : intro ---------- */
+#pfi{background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#pfi .logo{font:900 230px "Arial Black",Impact,sans-serif;color:#e50914;letter-spacing:-6px;transform:scale(.55);opacity:0;
+  text-shadow:0 0 40px rgba(229,9,20,.55)}
+#pfi .beam{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(90deg,#e50914 0 14px,#b20710 14px 22px,#ff5a5f 22px 30px,#000 30px 52px)}
+#pfi.go .logo{animation:pflogo 2.6s cubic-bezier(.3,0,.2,1) forwards}
+#pfi.go .beam{animation:pfbeam 2.6s ease forwards}
+@keyframes pflogo{0%{opacity:0;transform:scale(.55)}18%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1.08)}
+  100%{opacity:0;transform:scale(9);filter:blur(6px)}}
+@keyframes pfbeam{0%,62%{opacity:0;transform:scaleY(0)}78%{opacity:.9;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1) scaleX(3)}}
+/* ---------- Papeflix : catalogue ---------- */
+#pf{background:#141414}
+#pf .nav{position:absolute;top:0;left:0;right:0;height:120px;display:flex;align-items:center;gap:60px;padding:0 80px;z-index:5;
+  background:linear-gradient(#000c,transparent)}
+#pf .nav .l{font:900 64px "Arial Black",Impact,sans-serif;color:#e50914;letter-spacing:-2px}
+#pf .nav span{font-size:30px;opacity:.7;padding:8px 4px;border-bottom:4px solid transparent;transition:all .2s}
+#pf .nav span.on{opacity:1;font-weight:700}
+#pf .nav span.f{opacity:1;border-bottom-color:#e50914;transform:scale(1.15)}
+#pf .heroimg{position:absolute;top:0;left:0;right:0;height:760px;background-size:cover;transition:background 1s}
+#pf .heroimg video{width:100%;height:100%;object-fit:cover;opacity:.75}
+#pf .heroimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141414 0,#1414149a 45%,transparent 75%),linear-gradient(transparent 55%,#141414)}
+#pf .info{position:absolute;left:80px;top:220px;width:900px;z-index:2}
+#pf .info .tag{color:#e50914;font-weight:800;letter-spacing:6px;font-size:28px}
+#pf .info h1{font-size:96px;line-height:1.05;margin:14px 0 26px;text-shadow:0 4px 20px #000}
+#pf .info .play{display:inline-block;background:#fff;color:#000;font-size:36px;font-weight:700;padding:18px 54px;border-radius:8px}
+#pf .rows{position:absolute;left:0;right:0;top:640px;z-index:3;transition:transform .35s ease}
+#pf .row{margin-bottom:40px}
+#pf .row h2{font-size:34px;margin:0 0 16px 80px}
+#pf .strip{display:flex;gap:18px;padding-left:80px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile{flex:0 0 auto;width:380px;height:214px;border-radius:8px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;
+  box-shadow:0 8px 20px #0008}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .t{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;font-size:28px;font-weight:700;background:linear-gradient(transparent,#000d)}
+.tile.f{transform:scale(1.15);z-index:2;box-shadow:0 0 0 5px #fff,0 20px 50px #000}
+#pf .soon{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+#pf .soon .l{font:900 150px "Arial Black",Impact,sans-serif;color:#e50914;letter-spacing:-4px}
+#pf .soon p{font-size:46px;opacity:.85;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+#pf.empty .soon{display:flex}#pf .soon{top:120px}#pf.empty .rows,#pf.empty .info,#pf.empty .heroimg{display:none}
+</style></head><body>
+<div id="boot" class="view"><div class="ring"></div><div class="name">Cinema<b>TV</b></div></div>
+
+<div id="home" class="view"><div class="bg"></div>
+  <div class="top"><div>Bonsoir 👋</div><div class="clock"></div></div>
+  <div class="hero"><h1></h1><p></p></div>
+  <div class="apps"></div>
+  <div class="hint">◀ ▶ choisir   ·   OK ouvrir</div></div>
+
+<div id="pfi" class="view"><div class="beam"></div><div class="logo">PAPEFLIX</div></div>
+
+<div id="pf" class="view">
+  <div class="heroimg"></div>
+  <div class="nav"><div class="l">PAPEFLIX</div><span class=ni>Accueil</span><span class=ni>Films</span><span class=ni>Séries</span></div>
+  <div class="info"><div class="tag">P  FILM</div><h1></h1><div class="play">▶  Lecture</div></div>
+  <div class="rows"></div>
+  <div class="soon"><div class="l">PAPEFLIX</div><p>Du contenu arrive très prochainement…</p></div>
+</div>
+<script>
+var APPS=[
+ {n:"Papeflix",c:"linear-gradient(135deg,#e50914,#5a0005)",bg:"radial-gradient(circle at 30% 40%,#7a0a10,#070a14 70%)",d:"Films et séries du serveur",go:function(){show("pfi")}},
+ {n:"YouTube",c:"linear-gradient(135deg,#ff3030,#b00)",bg:"radial-gradient(circle at 30% 40%,#5a1010,#070a14 70%)",d:"Vidéos, clips et musique",url:"https://www.youtube.com"},
+ {n:"Twitch",c:"linear-gradient(135deg,#9146ff,#4b1fa3)",bg:"radial-gradient(circle at 30% 40%,#38206a,#070a14 70%)",d:"Le direct",url:"https://www.twitch.tv"},
+ {n:"Dailymotion",c:"linear-gradient(135deg,#0a6cff,#003c8f)",bg:"radial-gradient(circle at 30% 40%,#10306a,#070a14 70%)",d:"Vidéos et actualités",url:"https://www.dailymotion.com"},
+ {n:"Internet",c:"linear-gradient(135deg,#2bb673,#0d5c37)",bg:"radial-gradient(circle at 30% 40%,#0f4a30,#070a14 70%)",d:"Naviguer sur le web",url:"https://www.google.com"}
+];
+var zone="nav",ti=0,TABS=["Accueil","Films","Séries"],SER=new RegExp("S[0-9]+ ?E[0-9]+|saison|episode|épisode","i");
+var view="",hf=0,videos=[],rows=[],r=0,c=0,ctx=null;
+function $(s){return document.querySelector(s)}
+function show(v){
+  document.querySelectorAll(".view").forEach(function(e){e.classList.remove("on","go")});
+  view=v;var el=document.getElementById(v);el.classList.add("on");void el.offsetWidth;el.classList.add("go");
+  if(v=="boot"){chime([523,659,784,1047]);setTimeout(function(){if(view=="boot")show("home")},3000)}
+  if(v=="home")renderHome();
+  if(v=="pfi"){tadum();setTimeout(function(){if(view=="pfi")show("pf")},2700)}
+  if(v=="pf"){r=0;c=0;ti=0;zone="nav";renderPf()}
+}
+/* sons (passent dans les haut-parleurs de la télé) */
+function ac(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();return ctx}
+function tone(f,t,d,g,type){var a=ac(),o=a.createOscillator(),v=a.createGain();o.type=type||"sine";o.frequency.value=f;
+  v.gain.setValueAtTime(0,a.currentTime+t);v.gain.linearRampToValueAtTime(g,a.currentTime+t+.02);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);
+  o.connect(v);v.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05);return o}
+function chime(n){try{n.forEach(function(f,i){tone(f,.5+i*.16,1.6,.18,"triangle")})}catch(e){}}
+function tadum(){try{tone(55,.35,.9,.9);tone(110,.35,.6,.4,"triangle");var o=tone(49,1.0,2.2,1);o.frequency.exponentialRampToValueAtTime(41,ac().currentTime+3);
+  tone(98,1.0,2,.45,"triangle");tone(147,1.0,1.8,.2,"sawtooth")}catch(e){}}
+function click(){try{tone(1400,0,.06,.06,"square")}catch(e){}}
+/* accueil */
+function renderHome(){
+  var box=$("#home .apps");box.innerHTML="";
+  APPS.forEach(function(a,i){var d=document.createElement("div");d.className="app"+(i==hf?" f":"");d.style.background=a.c;d.textContent=a.n;box.appendChild(d)});
+  var h=$("#home .hero");h.classList.add("swap");
+  setTimeout(function(){h.querySelector("h1").textContent=APPS[hf].n;h.querySelector("p").textContent=APPS[hf].d;h.classList.remove("swap")},150);
+  $("#home .bg").style.background=APPS[hf].bg;
+}
+/* Papeflix */
+function tile(v){var d=document.createElement("div");d.className="tile";var hh=0;for(var i=0;i<v.t.length;i++)hh=(hh*31+v.t.charCodeAt(i))|0;
+  var h1=Math.abs(hh)%360;d.style.background="linear-gradient(135deg,hsl("+h1+",55%,32%),hsl("+((h1+50)%360)+",60%,12%))";
+  if(v.u){var m=document.createElement("video");m.muted=true;m.preload="metadata";m.src=v.u+"#t=12";d.appendChild(m)}
+  var t=document.createElement("div");t.className="t";t.textContent=v.t;d.appendChild(t);return d}
+function renderPf(){
+  var list=videos.filter(function(v){return ti==0||(ti==2)==SER.test(v.t)});
+  document.querySelectorAll("#pf .ni").forEach(function(n,i){n.classList.toggle("on",i==ti);n.classList.toggle("f",zone=="nav"&&i==ti)});
+  var pf=$("#pf");pf.classList.toggle("empty",list.length==0);if(!list.length){zone="nav";rows=[];return}
+  var recent=list.slice().reverse(),all=list.slice().sort(function(a,b){return a.t.localeCompare(b.t)});
+  rows=[{h:"Ajouts récents",v:recent},{h:"Tous les titres",v:all}];
+  var box=$("#pf .rows");box.innerHTML="";
+  rows.forEach(function(row,ri){var e=document.createElement("div");e.className="row";e.innerHTML="<h2></h2><div class=strip></div>";
+    e.querySelector("h2").textContent=row.h;row.v.forEach(function(v){e.querySelector(".strip").appendChild(tile(v))});box.appendChild(e)});
+  focusPf(true);
+}
+function focusPf(force){
+  r=Math.max(0,Math.min(r,rows.length-1));c=Math.max(0,Math.min(c,rows[r].v.length-1));
+  document.querySelectorAll("#pf .tile").forEach(function(t){t.classList.remove("f")});
+  document.querySelectorAll("#pf .ni").forEach(function(n,i){n.classList.toggle("f",zone=="nav"&&i==ti)});
+  var rowEls=document.querySelectorAll("#pf .row");rowEls.forEach(function(re,ri){
+    var strip=re.querySelector(".strip"),k=ri==r?c:0;strip.style.transform="translateX("+(-Math.max(0,k-3)*398)+"px)"});
+  var cur=rowEls[r].querySelectorAll(".tile")[c];if(zone=="rows")cur.classList.add("f");
+  $("#pf .rows").style.transform="translateY("+(-r*290)+"px)";
+  var v=rows[r].v[c];$("#pf .info h1").textContent=v.t;
+  var hi=$("#pf .heroimg");if(force||hi.dataset.n!=v.n){hi.dataset.n=v.n;hi.innerHTML="";
+    hi.style.background=cur.style.background;
+    if(v.u){var m=document.createElement("video");m.muted=true;m.loop=true;m.autoplay=true;m.src=v.u+"#t=20";hi.appendChild(m)}}
+}
+window.tvSetVideos=function(list){
+  if(JSON.stringify(list)==JSON.stringify(videos))return;videos=list;if(view=="pf")renderPf();
+};
+window.tvKey=function(k){
+  click();
+  if(view=="home"){
+    if(k=="left"){hf=(hf+APPS.length-1)%APPS.length;renderHome()}
+    else if(k=="right"){hf=(hf+1)%APPS.length;renderHome()}
+    else if(k=="ok"){var a=APPS[hf];if(a.go)a.go();else location.hash="open="+encodeURIComponent(a.url)}
+  }else if(view=="pf"){
+    if(k=="back"){show("home");return}
+    if(zone=="nav"){
+      if(k=="left"||k=="right"){ti=(ti+(k=="left"?2:1))%3;r=0;c=0;renderPf()}
+      else if((k=="down"||k=="ok")&&rows.length){zone="rows";focusPf(false)}
+      return;
+    }
+    if(k=="up"&&r==0){zone="nav";focusPf(false);return}
+    if(k=="left")c--;else if(k=="right")c++;else if(k=="up")r--;else if(k=="down")r++;
+    else if(k=="ok"){location.hash="play="+encodeURIComponent(rows[r].v[c].n);return}
+    focusPf(false);
+  }else if(view=="pfi"&&k=="back")show("home");
+};
+setInterval(function(){var d=new Date();$("#home .clock").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)},1000);
+window.tvGo=function(h){if(h=="papeflix"){if(view!="pf"&&view!="pfi")show("pfi")}else if(h=="home"||h==""){show("home")}else show("boot")};
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(h=="home"||h=="papeflix")tvGo(h)});
+var start=location.hash.slice(1);
+if(start=="papeflix")show("pfi");else if(start=="home")show("home");else show("boot");
+</script></body></html>

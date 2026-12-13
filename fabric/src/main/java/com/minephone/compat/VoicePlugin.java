@@ -39,7 +39,7 @@ public class VoicePlugin implements VoicechatPlugin {
 
     @Override
     public String getPluginId() {
-        return "minephone";
+        return "multimedia";
     }
 
     @Override

@@ -64,7 +64,7 @@ public final class Cast {
     }
 
     /** Le média du téléphone en cours (YouTube Music, YouTube…) : son navigateur, ou null. */
-    public static org.cef.browser.CefBrowser playingBrowser() {
+    public static com.minephone.client.web.Page playingBrowser() {
         for (var e : BackgroundMedia.all().values())
             if (e.browser != null && videoId(e.browser.getURL()) != null) return e.browser;
         // musique lancée par Lumi : elle joue depuis la page de recherche (pas d'identifiant dans l'adresse)
@@ -74,7 +74,7 @@ public final class Cast {
     }
 
     /** Choix d'un écran : on demande d'abord à la page où en est la vidéo (réponse « MPCAST|secondes »). */
-    public static void send(org.cef.browser.CefBrowser b, long pos) {
+    public static void send(com.minephone.client.web.Page b, long pos) {
         String id = videoId(b.getURL());
         pendingPos = pos;
         pendingUrl = id == null ? null : "https://www.youtube.com/watch?v=" + id;
@@ -129,7 +129,7 @@ public final class Cast {
     // ---------- Télécommande : le téléphone suit et pilote l'écran ----------
 
     /** Navigateur du téléphone d'où vient la diffusion, et vidéo envoyée. */
-    private static org.cef.browser.CefBrowser source;
+    private static com.minephone.client.web.Page source;
     private static String castId;
     public static double tvTime, tvDur;
     public static boolean tvPaused;
@@ -156,8 +156,9 @@ public final class Cast {
         }
     }
 
-    public static org.cef.browser.CefBrowser tvBrowser() {
-        return (org.cef.browser.CefBrowser) field(tvEntry(), "browser");
+    /** Navigateur de la télé CinemaTV (le sien, piloté par réflexion). */
+    public static com.minephone.client.web.Page tvBrowser() {
+        return (com.minephone.client.web.Page) field(tvEntry(), "browser"); // même mod : c'est un WebBrowser
     }
 
     /** Image de la télé (pour l'afficher en miniature sur le téléphone), avec sa résolution. */

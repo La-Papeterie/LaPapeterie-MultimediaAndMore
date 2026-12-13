@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "multimedia:block/polished_concrete_slab"
+  },
+  "type=top": {
+   "model": "multimedia:block/polished_concrete_slab_top"
+  },
+  "type=double": {
+   "model": "multimedia:block/polished_concrete"
+  }
+ }
+}

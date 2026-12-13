@@ -1,0 +1,143 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "body": "multimedia:block/fixture_body",
+  "metal": "multimedia:block/fixture_metal",
+  "vent": "multimedia:block/fixture_vent",
+  "lens": "multimedia:block/fixture_lens",
+  "fx": "multimedia:block/fx_body",
+  "nozzle": "multimedia:block/fx_nozzle",
+  "chrome": "multimedia:block/chrome",
+  "particle": "multimedia:block/fixture_body"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    4,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#vent"
+    },
+    "south": {
+     "texture": "#vent"
+    },
+    "east": {
+     "texture": "#body"
+    },
+    "west": {
+     "texture": "#body"
+    },
+    "up": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    4,
+    6
+   ],
+   "to": [
+    10,
+    5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {"uv": [0, 0, 16, 16], 
+     "texture": "#lens"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    7
+   ],
+   "to": [
+    3,
+    3,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    0,
+    7
+   ],
+   "to": [
+    14,
+    3,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  }
+ ]
+}

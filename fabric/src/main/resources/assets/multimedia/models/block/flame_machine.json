@@ -1,0 +1,175 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "body": "multimedia:block/fixture_body",
+  "metal": "multimedia:block/fixture_metal",
+  "vent": "multimedia:block/fixture_vent",
+  "lens": "multimedia:block/fixture_lens",
+  "fx": "multimedia:block/fx_body",
+  "nozzle": "multimedia:block/fx_nozzle",
+  "chrome": "multimedia:block/chrome",
+  "particle": "multimedia:block/fixture_body"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    7,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#fx"
+    },
+    "south": {
+     "texture": "#fx"
+    },
+    "east": {
+     "texture": "#fx"
+    },
+    "west": {
+     "texture": "#fx"
+    },
+    "up": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#fx"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    0,
+    2.5
+   ],
+   "to": [
+    13.5,
+    1,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    7,
+    6
+   ],
+   "to": [
+    10,
+    8.5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {"uv": [0, 0, 16, 16], 
+     "texture": "#nozzle"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  },
+  {
+   "from": [
+    5.5,
+    8.5,
+    5.5
+   ],
+   "to": [
+    10.5,
+    9,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {"uv": [0, 0, 16, 16], 
+     "texture": "#nozzle"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    3,
+    2.9
+   ],
+   "to": [
+    7,
+    5,
+    3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#vent"
+    },
+    "south": {
+     "texture": "#vent"
+    },
+    "east": {
+     "texture": "#vent"
+    },
+    "west": {
+     "texture": "#vent"
+    },
+    "up": {
+     "texture": "#vent"
+    },
+    "down": {
+     "texture": "#vent"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:sugar"
+  },
+  [
+   {
+    "tag": "forge:fruits/lemon"
+   },
+   {
+    "item": "minecraft:yellow_dye"
+   }
+  ],
+  [
+   {
+    "tag": "forge:fruits/lemon"
+   },
+   {
+    "item": "minecraft:yellow_dye"
+   }
+  ],
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "result": {
+  "item": "multimedia:bottle_limonade"
+ }
+}

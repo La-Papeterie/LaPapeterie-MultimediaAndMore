@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "multimedia:truss"
+  },
+  {
+   "item": "multimedia:truss"
+  }
+ ],
+ "result": {
+  "item": "multimedia:truss_junction"
+ }
+}

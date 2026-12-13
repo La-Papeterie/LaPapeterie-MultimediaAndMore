@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "decorations",
+ "pattern": [
+  "G G",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_bottle"
+  }
+ },
+ "result": {
+  "item": "multimedia:bottles",
+  "count": 1
+ }
+}

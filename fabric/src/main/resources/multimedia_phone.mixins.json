@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.minephone.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "GameRendererMixin",
+    "GuiMixin",
+    "MouseMixin",
+    "MinecraftMixin",
+    "KeyboardMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "multimedia.refmap.json"
+}

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on_table=false": {
+   "model": "multimedia:block/champagne_tower"
+  },
+  "facing=east,on_table=false": {
+   "model": "multimedia:block/champagne_tower",
+   "y": 90
+  },
+  "facing=south,on_table=false": {
+   "model": "multimedia:block/champagne_tower",
+   "y": 180
+  },
+  "facing=west,on_table=false": {
+   "model": "multimedia:block/champagne_tower",
+   "y": 270
+  },
+  "facing=north,on_table=true": {
+   "model": "multimedia:block/champagne_tower_low"
+  },
+  "facing=east,on_table=true": {
+   "model": "multimedia:block/champagne_tower_low",
+   "y": 90
+  },
+  "facing=south,on_table=true": {
+   "model": "multimedia:block/champagne_tower_low",
+   "y": 180
+  },
+  "facing=west,on_table=true": {
+   "model": "multimedia:block/champagne_tower_low",
+   "y": 270
+  }
+ }
+}

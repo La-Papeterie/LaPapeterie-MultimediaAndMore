@@ -1,0 +1,956 @@
+{
+ "variants": {
+  "color=0,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=0,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=0,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=0,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=1,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=1,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=1,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=1,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=2,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=2,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=2,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=2,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=3,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=3,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=3,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=3,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=4,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=4,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=4,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=4,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=5,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=5,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=5,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=5,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=6,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=6,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=6,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=6,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=7,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=7,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=7,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=7,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=8,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=8,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=8,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=8,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=9,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=9,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=9,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=9,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=10,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=10,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=10,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=10,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=11,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=11,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=11,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=11,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=12,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=12,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=12,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=12,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=13,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=13,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=13,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=13,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=14,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=14,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=14,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=14,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=15,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=15,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=15,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=15,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=16,hanging=false,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=16,hanging=false,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=16,hanging=true,mode=bass,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=16,hanging=true,mode=bass,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=0,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=0,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=0,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=0,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=1,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=1,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=1,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=1,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=2,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=2,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=2,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=2,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=3,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=3,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=3,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=3,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=4,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=4,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=4,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=4,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=5,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=5,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=5,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=5,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=6,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=6,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=6,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=6,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=7,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=7,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=7,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=7,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=8,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=8,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=8,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=8,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=9,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=9,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=9,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=9,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=10,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=10,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=10,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=10,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=11,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=11,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=11,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=11,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=12,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=12,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=12,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=12,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=13,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=13,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=13,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=13,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=14,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=14,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=14,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=14,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=15,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=15,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=15,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=15,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=16,hanging=false,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=16,hanging=false,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=16,hanging=true,mode=beat,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=16,hanging=true,mode=beat,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=0,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=0,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=0,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=0,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=1,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=1,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=1,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=1,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=2,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=2,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=2,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=2,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=3,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=3,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=3,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=3,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=4,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=4,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=4,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=4,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=5,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=5,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=5,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=5,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=6,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=6,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=6,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=6,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=7,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=7,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=7,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=7,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=8,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=8,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=8,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=8,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=9,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=9,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=9,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=9,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=10,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=10,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=10,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=10,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=11,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=11,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=11,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=11,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=12,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=12,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=12,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=12,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=13,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=13,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=13,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=13,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=14,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=14,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=14,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=14,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=15,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=15,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=15,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=15,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=16,hanging=false,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=16,hanging=false,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=16,hanging=true,mode=static,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=16,hanging=true,mode=static,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=0,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=0,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=0,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=0,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=1,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=1,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=1,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=1,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=2,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=2,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=2,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=2,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=3,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=3,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=3,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=3,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=4,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=4,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=4,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=4,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=5,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=5,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=5,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=5,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=6,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=6,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=6,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=6,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=7,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=7,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=7,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=7,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=8,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=8,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=8,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=8,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=9,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=9,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=9,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=9,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=10,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=10,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=10,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=10,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=11,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=11,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=11,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=11,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=12,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=12,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=12,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=12,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=13,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=13,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=13,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=13,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=14,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=14,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=14,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=14,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=15,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=15,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=15,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=15,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=16,hanging=false,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=16,hanging=false,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light"
+  },
+  "color=16,hanging=true,mode=voice,powered=false": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  },
+  "color=16,hanging=true,mode=voice,powered=true": {
+   "model": "multimedia:block/stage_light",
+   "x": 180
+  }
+ }
+}

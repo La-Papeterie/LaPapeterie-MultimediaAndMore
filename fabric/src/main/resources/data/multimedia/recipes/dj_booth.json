@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "DND",
+  "CCC",
+  "CRC"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:music_disc_13"
+  },
+  "N": {
+   "item": "minecraft:note_block"
+  },
+  "C": {
+   "item": "minecraft:black_concrete"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "multimedia:dj_booth",
+  "count": 1
+ }
+}

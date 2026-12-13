@@ -210,7 +210,7 @@ public final class VideoRecorder {
     private static void cinemaTap(boolean on) {
         try {
             var f = Class.forName("com.cinematv.client.audio.AudioEngine").getField("TAP");
-            java.util.function.Consumer<short[]> c = pcm -> sound("cinematv", pcm, 1f);
+            java.util.function.Consumer<short[]> c = pcm -> sound("multimedia", pcm, 1f);
             f.set(null, on ? c : null);
         } catch (Throwable ignored) {}
     }

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "multimedia:block/ticket_machine"
+  },
+  "facing=east": {
+   "model": "multimedia:block/ticket_machine",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "multimedia:block/ticket_machine",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "multimedia:block/ticket_machine",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "GLG",
+  "IRI"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "L": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "multimedia:derby_light",
+  "count": 1
+ }
+}

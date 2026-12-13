@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " F ",
+  "IGI"
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:firework_rocket"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:gunpowder"
+  }
+ },
+ "result": {
+  "item": "multimedia:pyro_fountain",
+  "count": 1
+ }
+}

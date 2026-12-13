@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "Q Q",
+  "QQQ",
+  " I "
+ ],
+ "key": {
+  "Q": {
+   "item": "minecraft:quartz_block"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "multimedia:urinal",
+  "count": 1
+ }
+}

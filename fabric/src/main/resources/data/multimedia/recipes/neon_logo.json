@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "GRG",
+  " G "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "R": {
+   "item": "minecraft:glowstone_dust"
+  }
+ },
+ "result": {
+  "item": "multimedia:neon_logo",
+  "count": 1
+ }
+}

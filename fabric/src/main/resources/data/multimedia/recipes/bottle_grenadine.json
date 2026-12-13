@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  [
+   {
+    "tag": "forge:fruits/pomegranate"
+   },
+   {
+    "item": "minecraft:sweet_berries"
+   }
+  ],
+  [
+   {
+    "tag": "forge:fruits/pomegranate"
+   },
+   {
+    "item": "minecraft:sweet_berries"
+   }
+  ],
+  [
+   {
+    "tag": "forge:fruits/pomegranate"
+   },
+   {
+    "item": "minecraft:sweet_berries"
+   }
+  ],
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "result": {
+  "item": "multimedia:bottle_grenadine"
+ }
+}

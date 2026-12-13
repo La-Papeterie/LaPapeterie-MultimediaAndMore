@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "PWP",
+  "PNP",
+  "PRP"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:black_wool"
+  },
+  "W": {
+   "item": "minecraft:iron_ingot"
+  },
+  "N": {
+   "item": "minecraft:note_block"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "multimedia:speaker",
+  "count": 1
+ }
+}

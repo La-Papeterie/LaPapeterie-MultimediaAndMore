@@ -1,0 +1,195 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "shape": "inner_left"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_back_left"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "shape": "inner_right"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_back_right"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "left": "false"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_arm_left"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "false"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_arm_right"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_base",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "shape": "inner_left"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_back_left",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "shape": "inner_right"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_back_right",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_arm_left",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_arm_right",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_base",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "shape": "inner_left"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_back_left",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "shape": "inner_right"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_back_right",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_arm_left",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_arm_right",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_base",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "shape": "inner_left"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_back_left",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "shape": "inner_right"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_back_right",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_arm_left",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false"
+   },
+   "apply": {
+    "model": "multimedia:block/vip_sofa_arm_right",
+    "y": 270
+   }
+  }
+ ]
+}

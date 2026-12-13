@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  [
+   {
+    "tag": "forge:crops/coffee_beans"
+   },
+   {
+    "item": "minecraft:cocoa_beans"
+   }
+  ],
+  {
+   "item": "minecraft:cocoa_beans"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "result": {
+  "item": "multimedia:bottle_cola"
+ }
+}

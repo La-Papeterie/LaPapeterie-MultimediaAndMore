@@ -1,0 +1,86 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "hanging": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "multimedia:block/uv_cannon"
+   }
+  },
+  {
+   "when": {
+    "hanging": "false",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "multimedia:block/uv_cannon",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "hanging": "false",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "multimedia:block/uv_cannon",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "hanging": "false",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "multimedia:block/uv_cannon",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "hanging": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "multimedia:block/uv_cannon",
+    "x": 180,
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "hanging": "true",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "multimedia:block/uv_cannon",
+    "x": 180,
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "hanging": "true",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "multimedia:block/uv_cannon",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "hanging": "true",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "multimedia:block/uv_cannon",
+    "x": 180,
+    "y": 90
+   }
+  }
+ ]
+}

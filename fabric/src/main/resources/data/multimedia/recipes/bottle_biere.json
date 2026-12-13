@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  [
+   {
+    "tag": "forge:crops/barley"
+   },
+   {
+    "item": "minecraft:wheat"
+   }
+  ],
+  [
+   {
+    "tag": "forge:crops/barley"
+   },
+   {
+    "item": "minecraft:wheat"
+   }
+  ],
+  [
+   {
+    "tag": "forge:crops/barley"
+   },
+   {
+    "item": "minecraft:wheat"
+   }
+  ],
+  {
+   "item": "minecraft:wheat_seeds"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "result": {
+  "item": "multimedia:bottle_biere"
+ }
+}

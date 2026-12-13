@@ -1,0 +1,111 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "body": "multimedia:block/fixture_body",
+  "metal": "multimedia:block/fixture_metal",
+  "lens": "multimedia:block/fixture_lens",
+  "vent": "multimedia:block/fixture_vent",
+  "sfront": "multimedia:block/speaker_front",
+  "sside": "multimedia:block/speaker_side",
+  "djtop": "multimedia:block/dj_top",
+  "led": "multimedia:block/led_floor",
+  "smoke": "multimedia:block/smoke_body",
+  "mirror": "multimedia:block/mirror",
+  "tube": "multimedia:block/strobe_face",
+  "band": "multimedia:block/cannon_band",
+  "chain": "minecraft:block/chain",
+  "particle": "multimedia:block/fixture_body"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    3,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#vent"
+    },
+    "south": {
+     "texture": "#vent"
+    },
+    "east": {
+     "texture": "#body"
+    },
+    "west": {
+     "texture": "#body"
+    },
+    "up": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    3,
+    5
+   ],
+   "to": [
+    13.5,
+    3.5,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    3.5,
+    6.5
+   ],
+   "to": [
+    13,
+    5,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tube"
+    },
+    "south": {
+     "texture": "#tube"
+    },
+    "east": {
+     "texture": "#tube"
+    },
+    "west": {
+     "texture": "#tube"
+    },
+    "up": {
+     "texture": "#tube"
+    }
+   }
+  }
+ ]
+}

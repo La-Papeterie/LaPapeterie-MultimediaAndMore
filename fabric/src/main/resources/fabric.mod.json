@@ -1,19 +1,45 @@
 {
   "schemaVersion": 1,
-  "id": "minephone",
+  "id": "multimedia",
   "version": "${version}",
-  "name": "La Papeterie - MinePhone",
-  "description": "Des téléphones fonctionnels : carte SIM, appels vocaux, messages, photos, store d applications et MineChats.",
-  "authors": ["Bready"],
+  "name": "La Papeterie - Multimédia and More",
+  "description": "Téléphones, ordinateurs, télévisions et écrans de cinéma, avec un vrai navigateur web (Edge ou Chrome du joueur).",
+  "authors": [
+    "Bready"
+  ],
   "license": "All Rights Reserved",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.minephone.MinePhone"],
-    "client": ["com.minephone.client.ClientSetup"],
-    "voicechat": ["com.minephone.compat.VoicePlugin"]
+    "main": [
+      "com.minephone.MinePhone",
+      "com.cinematv.CinemaTV"
+    ],
+    "client": [
+      "com.minephone.client.ClientSetup",
+      "com.cinematv.client.ClientSetup"
+    ],
+    "voicechat": [
+      "com.minephone.compat.VoicePlugin",
+      "com.cinematv.compat.VoiceMicPlugin"
+    ]
   },
-  "accessWidener": "minephone.accesswidener",
-  "mixins": ["minephone.mixins.json"],
-  "depends": { "fabricloader": ">=0.14", "fabric-api": "*", "minecraft": "~1.20.1", "java": ">=17", "mcef": "*", "lapapeterie_temps": "*" },
-  "suggests": { "voicechat": "*" }
+  "accessWidener": "multimedia.accesswidener",
+  "mixins": [
+    "multimedia_phone.mixins.json",
+    "multimedia_tv.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14",
+    "fabric-api": "*",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "lapapeterie_temps": "*"
+  },
+  "breaks": {
+    "minephone": "*",
+    "cinematv": "*"
+  },
+  "suggests": {
+    "voicechat": "*"
+  }
 }

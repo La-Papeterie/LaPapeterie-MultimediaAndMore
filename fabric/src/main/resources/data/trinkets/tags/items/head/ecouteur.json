@@ -1,7 +1,15 @@
 {
   "replace": false,
   "values": [
-    "minephone:airpods",
-    { "id": "cinematv:headset", "required": false }
+    "multimedia:airpods",
+    {
+      "id": "multimedia:headset",
+      "required": false
+    },
+    "multimedia:headset",
+    {
+      "id": "multimedia:airpods",
+      "required": false
+    }
   ]
 }

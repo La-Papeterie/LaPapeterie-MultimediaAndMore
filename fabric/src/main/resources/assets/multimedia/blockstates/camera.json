@@ -1,0 +1,133 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "wall": "false",
+    "hanging": "false",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "multimedia:block/camera"
+   }
+  },
+  {
+   "when": {
+    "wall": "false",
+    "hanging": "false",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "multimedia:block/camera",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "wall": "false",
+    "hanging": "false",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "multimedia:block/camera",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "wall": "false",
+    "hanging": "false",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "multimedia:block/camera",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "wall": "false",
+    "hanging": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "multimedia:block/camera",
+    "y": 180,
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "wall": "false",
+    "hanging": "true",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "multimedia:block/camera",
+    "y": 270,
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "wall": "false",
+    "hanging": "true",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "multimedia:block/camera",
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "wall": "false",
+    "hanging": "true",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "multimedia:block/camera",
+    "y": 90,
+    "x": 180
+   }
+  },
+  {
+   "when": {
+    "wall": "true",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "multimedia:block/camera_wall"
+   }
+  },
+  {
+   "when": {
+    "wall": "true",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "multimedia:block/camera_wall",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "wall": "true",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "multimedia:block/camera_wall",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "wall": "true",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "multimedia:block/camera_wall",
+    "y": 270
+   }
+  }
+ ]
+}

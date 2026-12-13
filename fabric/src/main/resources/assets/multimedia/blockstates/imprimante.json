@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "multimedia:block/imprimante"
+    },
+    "facing=east": {
+      "model": "multimedia:block/imprimante",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "multimedia:block/imprimante",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "multimedia:block/imprimante",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,has_mic=false": {
+   "model": "multimedia:block/mic_stand"
+  },
+  "facing=east,has_mic=false": {
+   "model": "multimedia:block/mic_stand",
+   "y": 90
+  },
+  "facing=south,has_mic=false": {
+   "model": "multimedia:block/mic_stand",
+   "y": 180
+  },
+  "facing=west,has_mic=false": {
+   "model": "multimedia:block/mic_stand",
+   "y": 270
+  },
+  "facing=north,has_mic=true": {
+   "model": "multimedia:block/mic_stand_mic"
+  },
+  "facing=east,has_mic=true": {
+   "model": "multimedia:block/mic_stand_mic",
+   "y": 90
+  },
+  "facing=south,has_mic=true": {
+   "model": "multimedia:block/mic_stand_mic",
+   "y": 180
+  },
+  "facing=west,has_mic=true": {
+   "model": "multimedia:block/mic_stand_mic",
+   "y": 270
+  }
+ }
+}

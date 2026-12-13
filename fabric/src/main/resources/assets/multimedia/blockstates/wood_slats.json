@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "multimedia:block/wood_slats"
+  },
+  "facing=east": {
+   "model": "multimedia:block/wood_slats",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "multimedia:block/wood_slats",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "multimedia:block/wood_slats",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on_table=false": {
+   "model": "multimedia:block/bottles"
+  },
+  "facing=east,on_table=false": {
+   "model": "multimedia:block/bottles",
+   "y": 90
+  },
+  "facing=south,on_table=false": {
+   "model": "multimedia:block/bottles",
+   "y": 180
+  },
+  "facing=west,on_table=false": {
+   "model": "multimedia:block/bottles",
+   "y": 270
+  },
+  "facing=north,on_table=true": {
+   "model": "multimedia:block/bottles_low"
+  },
+  "facing=east,on_table=true": {
+   "model": "multimedia:block/bottles_low",
+   "y": 90
+  },
+  "facing=south,on_table=true": {
+   "model": "multimedia:block/bottles_low",
+   "y": 180
+  },
+  "facing=west,on_table=true": {
+   "model": "multimedia:block/bottles_low",
+   "y": 270
+  }
+ }
+}

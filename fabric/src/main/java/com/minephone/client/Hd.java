@@ -13,7 +13,7 @@ import java.util.Map;
 public final class Hd {
     private Hd() {}
 
-    public static final ResourceLocation ID = new ResourceLocation("minephone", "hd2");
+    public static final ResourceLocation ID = new ResourceLocation("multimedia", "hd2");
     private static final String[] OS = {"hd1", "hd1_5", "hd2", "hd2_5", "hd3", "hd4", "hd5", "hd6", "hd8"};
     private static final float[] OSV = {1, 1.5f, 2, 2.5f, 3, 4, 5, 6, 8};
     private static final ResourceLocation[] IDS = new ResourceLocation[OS.length];
@@ -26,7 +26,7 @@ public final class Hd {
         double ps = Math.sqrt(m.m00() * m.m00() + m.m01() * m.m01()) * gs; // pixels écran par unité de texte
         int best = 0;
         for (int i = 0; i < OSV.length; i++) if (OSV[i] <= ps * 1.1) best = i;
-        if (IDS[best] == null) IDS[best] = new ResourceLocation("minephone", OS[best]);
+        if (IDS[best] == null) IDS[best] = new ResourceLocation("multimedia", OS[best]);
         drawing = IDS[best];
     }
 
@@ -40,7 +40,7 @@ public final class Hd {
         float want = (float) (gs * 0.5); // jamais plus fin que l'écran : pas de traits perdus
         int best = 0;
         for (int i = 0; i < OSV.length; i++) if (Math.abs(OSV[i] - want) < Math.abs(OSV[best] - want)) best = i;
-        return new ResourceLocation("minephone", OS[best]);
+        return new ResourceLocation("multimedia", OS[best]);
     }
 
     /** Gras simulé (deux passages décalés d'un pixel) = effet « dédoublé » sur une police fine : on le retire. */
@@ -156,6 +156,6 @@ public final class Hd {
     }
 
     public static ResourceLocation wall(String name) {
-        return new ResourceLocation("minephone", "textures/gui/wall/" + name + ".png");
+        return new ResourceLocation("multimedia", "textures/gui/wall/" + name + ".png");
     }
 }

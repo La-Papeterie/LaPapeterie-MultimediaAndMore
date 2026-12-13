@@ -1,7 +1,7 @@
 package com.minephone.client.pc;
 
-import com.cinemamod.mcef.MCEF;
-import com.cinemamod.mcef.MCEFBrowser;
+import com.minephone.client.web.Web;
+import com.minephone.client.web.WebBrowser;
 import com.minephone.MinePhone;
 import com.minephone.client.gui.Ui;
 import com.minephone.client.gui.apps.BrowserApp;
@@ -15,7 +15,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 public class ChromeWin extends Win {
     public static ChromeWin current;
     private static int counter;
-    private MCEFBrowser browser;
+    private WebBrowser browser;
     private ResourceLocation tex;
     private int resW, resH, bx, by, bw, bh, ticks;
     private final PcField url = new PcField("Rechercher sur Google ou saisir une URL");
@@ -30,7 +30,7 @@ public class ChromeWin extends Win {
         };
     }
 
-    public static MCEFBrowser currentBrowser() {
+    public static WebBrowser currentBrowser() {
         return current == null ? null : current.browser;
     }
 
@@ -42,11 +42,11 @@ public class ChromeWin extends Win {
     }
 
     private void ensure() {
-        if (browser != null || os == null || !os.online || !MCEF.isInitialized()) return;
+        if (browser != null || os == null || !os.online || !Web.isInitialized()) return;
         resW = Math.max(320, bw * 2);
         resH = Math.max(240, bh * 2);
         try {
-            browser = MCEF.createBrowser(pending, false, resW, resH);
+            browser = Web.createBrowser(pending, false, resW, resH);
             tex = new ResourceLocation(MinePhone.MODID, "pc_chrome/" + counter++);
             var r = browser.getRenderer();
             Minecraft.getInstance().getTextureManager().register(tex, new AbstractTexture() {
@@ -97,7 +97,7 @@ public class ChromeWin extends Win {
         }
         if (browser == null) {
             g.fill(bx, by, bx + bw, by + bh, 0xFFFFFFFF);
-            Pc.centered(g, MCEF.isInitialized() ? "Chargement…" : "Préparation du navigateur…", bx + bw / 2, by + bh / 2, 0xFF777777);
+            Pc.centered(g, Web.isInitialized() ? "Chargement…" : "Préparation du navigateur…", bx + bw / 2, by + bh / 2, 0xFF777777);
             return;
         }
         if (Math.abs(resW - bw * 2) > 8 || Math.abs(resH - bh * 2) > 8) {

@@ -1,5 +1,0 @@
-- Météo refaite façon iPhone : défilement, prévisions heure par heure sur 24 h (à glisser) et prévisions sur 14 jours avec mini, maxi et barre de température. La case « Jour » a disparu.
-- CréditCraft : carte de compte façon Wallet, et les gros soldes s'adaptent à l'écran (virement, opérations, MineBusiness).
-- Retour à la ligne partout : légendes des snaps et stories, événements du calendrier, et champs de saisie qui vont à la ligne (les légendes grandissent jusqu'à 4 lignes, le corps d'un mail prend tout l'écran).
-- Boussole : grand cap sous le cadran, position et altitude.
-- Notes : la liste défile et la première ligne d'une note est en gras.

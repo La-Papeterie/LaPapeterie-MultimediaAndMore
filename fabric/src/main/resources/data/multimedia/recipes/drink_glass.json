@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "P P",
+  " P "
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:glass_pane"
+  }
+ },
+ "result": {
+  "item": "multimedia:drink_glass",
+  "count": 4
+ }
+}

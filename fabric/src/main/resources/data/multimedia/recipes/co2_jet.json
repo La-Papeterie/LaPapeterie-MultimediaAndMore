@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  " I ",
+  "IRI"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:snowball"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "multimedia:co2_jet",
+  "count": 1
+ }
+}

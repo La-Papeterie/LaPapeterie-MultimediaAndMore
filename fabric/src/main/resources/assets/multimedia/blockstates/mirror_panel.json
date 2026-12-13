@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "multimedia:block/mirror_panel"
+  },
+  "facing=east": {
+   "model": "multimedia:block/mirror_panel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "multimedia:block/mirror_panel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "multimedia:block/mirror_panel",
+   "y": 270
+  }
+ }
+}

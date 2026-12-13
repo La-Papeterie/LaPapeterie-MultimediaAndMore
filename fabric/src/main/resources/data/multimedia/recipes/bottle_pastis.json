@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  [
+   {
+    "tag": "forge:crops/fennel"
+   },
+   {
+    "item": "minecraft:fern"
+   }
+  ],
+  [
+   {
+    "tag": "forge:crops/fennel"
+   },
+   {
+    "item": "minecraft:fern"
+   }
+  ],
+  {
+   "item": "minecraft:sugar"
+  },
+  [
+   {
+    "tag": "forge:fruits/lemon"
+   },
+   {
+    "item": "minecraft:yellow_dye"
+   }
+  ],
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "result": {
+  "item": "multimedia:bottle_pastis"
+ }
+}

@@ -1,0 +1,5 @@
+{
+  "sources": [
+    { "type": "single", "resource": "multimedia:particle/confetti", "sprite": "multimedia:confetti" }
+  ]
+}

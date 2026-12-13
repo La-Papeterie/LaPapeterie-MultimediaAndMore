@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " I ",
+  " I ",
+  "BBB"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "B": {
+   "item": "minecraft:black_concrete"
+  }
+ },
+ "result": {
+  "item": "multimedia:mic_stand",
+  "count": 1
+ }
+}

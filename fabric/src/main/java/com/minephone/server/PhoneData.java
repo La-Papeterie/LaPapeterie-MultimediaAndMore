@@ -19,7 +19,7 @@ import java.util.Random;
  * dans le dossier du monde (minephone_photos/).
  */
 public class PhoneData extends SavedData {
-    private static final String NAME = "minephone";
+    private static final String NAME = "multimedia";
     public static final int MAX_MSGS = 4000;
     public static final long STORY_LIFE = 24L * 3600 * 1000;
 

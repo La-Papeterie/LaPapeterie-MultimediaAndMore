@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  Q",
+  "QQQ",
+  " Q "
+ ],
+ "key": {
+  "Q": {
+   "item": "minecraft:quartz_block"
+  }
+ },
+ "result": {
+  "item": "multimedia:toilet",
+  "count": 1
+ }
+}

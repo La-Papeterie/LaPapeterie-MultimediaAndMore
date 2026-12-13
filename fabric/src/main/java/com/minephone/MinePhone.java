@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MinePhone implements net.fabricmc.api.ModInitializer {
-    public static final String MODID = "minephone";
+    public static final String MODID = "multimedia";
     public static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(net.minecraft.core.registries.BuiltInRegistries.ITEM, MODID);
@@ -176,7 +176,7 @@ public class MinePhone implements net.fabricmc.api.ModInitializer {
     /** /creditcraft donner <joueur> <montant> : pour tester la banque en attendant le mod d'économie. */
     private static void commands(com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> d) {
         businessCommands(d);
-        d.register(net.minecraft.commands.Commands.literal("minephone")
+        d.register(net.minecraft.commands.Commands.literal("multimedia")
                 .requires(src -> src.hasPermission(2))
                 .then(net.minecraft.commands.Commands.literal("mail")
                         .then(net.minecraft.commands.Commands.argument("adresse", com.mojang.brigadier.arguments.StringArgumentType.string())

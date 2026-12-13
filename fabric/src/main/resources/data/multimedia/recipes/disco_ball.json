@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  " C ",
+  "GIG",
+  " G "
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:chain"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "multimedia:disco_ball",
+  "count": 1
+ }
+}

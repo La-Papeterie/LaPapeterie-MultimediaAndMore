@@ -44,7 +44,7 @@ public final class ServerBusiness {
 
     /** UUID du compte bancaire d'une entreprise (stable, dérivé de son identifiant). */
     public static UUID accountId(String id) {
-        return UUID.nameUUIDFromBytes(("minephone:entreprise:" + id).getBytes(StandardCharsets.UTF_8));
+        return UUID.nameUUIDFromBytes(("multimedia:entreprise:" + id).getBytes(StandardCharsets.UTF_8));
     }
 
     /** Révocation d'identité : ses entreprises sont fermées (compte bancaire compris) ; elle quitte les autres. */

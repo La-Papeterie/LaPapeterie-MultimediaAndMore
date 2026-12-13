@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "multimedia:polished_concrete"
+  }
+ },
+ "result": {
+  "item": "multimedia:polished_concrete_slab",
+  "count": 6
+ }
+}

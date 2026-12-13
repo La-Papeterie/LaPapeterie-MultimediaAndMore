@@ -1,0 +1,143 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "body": "multimedia:block/fixture_body",
+  "metal": "multimedia:block/fixture_metal",
+  "vent": "multimedia:block/fixture_vent",
+  "lens": "multimedia:block/fixture_lens",
+  "fx": "multimedia:block/fx_body",
+  "nozzle": "multimedia:block/fx_nozzle",
+  "chrome": "multimedia:block/chrome",
+  "particle": "multimedia:block/fixture_body"
+ },
+ "elements": [
+  {
+   "from": [
+    4.5,
+    0,
+    4.5
+   ],
+   "to": [
+    11.5,
+    2.5,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#fx"
+    },
+    "south": {
+     "texture": "#fx"
+    },
+    "east": {
+     "texture": "#fx"
+    },
+    "west": {
+     "texture": "#fx"
+    },
+    "up": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#fx"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    2.5,
+    7
+   ],
+   "to": [
+    9,
+    8,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chrome"
+    },
+    "south": {
+     "texture": "#chrome"
+    },
+    "east": {
+     "texture": "#chrome"
+    },
+    "west": {
+     "texture": "#chrome"
+    },
+    "up": {
+     "texture": "#chrome"
+    },
+    "down": {
+     "texture": "#chrome"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    8,
+    6
+   ],
+   "to": [
+    10,
+    10,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {"uv": [0, 0, 16, 16], 
+     "texture": "#nozzle"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    4,
+    7.5
+   ],
+   "to": [
+    11,
+    5,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#chrome"
+    },
+    "south": {
+     "texture": "#chrome"
+    },
+    "east": {
+     "texture": "#chrome"
+    },
+    "west": {
+     "texture": "#chrome"
+    },
+    "up": {
+     "texture": "#chrome"
+    },
+    "down": {
+     "texture": "#chrome"
+    }
+   }
+  }
+ ]
+}

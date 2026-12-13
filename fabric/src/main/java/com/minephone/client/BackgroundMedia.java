@@ -1,6 +1,6 @@
 package com.minephone.client;
 
-import com.cinemamod.mcef.MCEFBrowser;
+import com.minephone.client.web.WebBrowser;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 
@@ -13,7 +13,7 @@ import java.util.Map;
  */
 public final class BackgroundMedia {
     public static final class Entry {
-        public final MCEFBrowser browser;
+        public final WebBrowser browser;
         public final ResourceLocation tex;
         public int resW, resH;
         public final String app;
@@ -21,7 +21,7 @@ public final class BackgroundMedia {
         /** Morceau en cours (lu dans la page) : titre, artiste. */
         public String title = "", artist = "";
 
-        Entry(MCEFBrowser browser, ResourceLocation tex, int resW, int resH, String app) {
+        Entry(WebBrowser browser, ResourceLocation tex, int resW, int resH, String app) {
             this.browser = browser;
             this.tex = tex;
             this.resW = resW;
@@ -38,7 +38,7 @@ public final class BackgroundMedia {
         return ENTRIES.get(key);
     }
 
-    public static void put(String key, MCEFBrowser b, ResourceLocation tex, int w, int h, String app) {
+    public static void put(String key, WebBrowser b, ResourceLocation tex, int w, int h, String app) {
         ENTRIES.put(key, new Entry(b, tex, w, h, app));
     }
 
@@ -60,7 +60,7 @@ public final class BackgroundMedia {
     }
 
     /** Applique le volume « Médias » du téléphone à toutes les vidéos/musiques d'une page. */
-    public static void applyVolume(MCEFBrowser b) {
+    public static void applyVolume(WebBrowser b) {
         if (b == null) return;
         float v = ClientPhone.mediaGain() * ClientBt.hostFactor() * (Lumi.ducking() ? 0.2f : 1f);
         b.executeJavaScript(volumeJs(v), "", 0);

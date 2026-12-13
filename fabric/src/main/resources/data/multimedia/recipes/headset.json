@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "B B",
+  "IM "
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:black_wool"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "M": {
+   "item": "minecraft:iron_bars"
+  }
+ },
+ "result": {
+  "item": "multimedia:headset",
+  "count": 1
+ }
+}

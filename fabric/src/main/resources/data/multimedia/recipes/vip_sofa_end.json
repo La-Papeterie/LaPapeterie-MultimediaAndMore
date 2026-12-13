@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "W W",
+  "WWW",
+  "LLL"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:purple_wool"
+  },
+  "L": {
+   "item": "minecraft:leather"
+  }
+ },
+ "result": {
+  "item": "multimedia:vip_sofa_end",
+  "count": 2
+ }
+}

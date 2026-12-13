@@ -1,13 +1,11 @@
 package com.minephone.client;
 
-import com.cinemamod.mcef.MCEF;
-import com.cinemamod.mcef.MCEFBrowser;
+import com.minephone.client.web.Web;
+import com.minephone.client.web.WebBrowser;
 import com.minephone.network.Net;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import org.cef.browser.CefBrowser;
-import org.cef.handler.CefDisplayHandlerAdapter;
 
 import java.util.*;
 
@@ -31,7 +29,7 @@ public final class ClientBt {
     private static float connectedGain = 1f;
 
     private static final class Listener {
-        MCEFBrowser browser;
+        WebBrowser browser;
         String url = "";
         double pos;
         boolean paused;
@@ -270,40 +268,38 @@ public final class ClientBt {
     // ------------------------------------------------------------ boucle
 
     private static void hook() {
-        if (hooked || !MCEF.isInitialized()) return;
+        if (hooked || !Web.isInitialized()) return;
         hooked = true;
-        MCEF.getClient().addDisplayHandler(new CefDisplayHandlerAdapter() {
-            @Override
-            public boolean onConsoleMessage(CefBrowser b, org.cef.CefSettings.LogSeverity level, String msg, String src, int line) {
+        Web.onConsole(msg -> {
+            {
                 if (msg != null && msg.startsWith("MPNOW|")) {
                     String m = msg;
                     Minecraft.getInstance().execute(() -> BackgroundMedia.now(m));
-                    return true;
+                    return;
                 }
                 if (msg != null && msg.startsWith("MPTV|")) {
                     String m = msg.substring(5);
                     Minecraft.getInstance().execute(() -> Cast.state(m));
-                    return true;
+                    return;
                 }
                 if (msg != null && msg.startsWith("MPCAST|")) {
                     String m = msg.substring(7);
                     Minecraft.getInstance().execute(() -> Cast.time(m));
-                    return true;
+                    return;
                 }
                 if (msg != null && msg.startsWith("MPFOCUS|")) {
                     com.minephone.client.gui.apps.BrowserApp.webInput = msg.endsWith("1");
-                    return true;
+                    return;
                 }
                 if (msg != null && msg.startsWith("MPOWN|")) {
                     if (msg.equals("MPOWN|1")) ownAt = System.currentTimeMillis();
-                    return true;
+                    return;
                 }
                 if (msg != null && msg.startsWith("MPBT|")) {
                     String[] p = msg.split("\\|", 4);
                     if (p.length == 4) Minecraft.getInstance().execute(() -> report(p[3], Double.parseDouble(p[1]), p[2].equals("1")));
-                    return true;
+                    return;
                 }
-                return false;
             }
         });
     }
@@ -399,9 +395,9 @@ public final class ClientBt {
                 continue;
             }
             if (l.browser == null) {
-                if (!MCEF.isInitialized()) continue;
+                if (!Web.isInitialized()) continue;
                 try {
-                    l.browser = MCEF.createBrowser(l.url, false, 64, 64);
+                    l.browser = Web.createBrowser(l.url, false, 64, 64);
                 } catch (Throwable t) {
                     continue;
                 }

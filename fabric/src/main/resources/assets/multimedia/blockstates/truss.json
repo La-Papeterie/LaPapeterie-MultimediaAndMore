@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "multimedia:block/truss"
+  },
+  "axis=z": {
+   "model": "multimedia:block/truss",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "multimedia:block/truss",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

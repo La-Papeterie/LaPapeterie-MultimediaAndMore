@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "I I",
+  "I I",
+  "I I"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_nugget"
+  }
+ },
+ "result": {
+  "item": "multimedia:vent_duct",
+  "count": 4
+ }
+}

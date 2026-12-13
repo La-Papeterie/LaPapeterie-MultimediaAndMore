@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "GGG",
+  "DRD",
+  "III"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:tinted_glass"
+  },
+  "D": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "multimedia:led_floor",
+  "count": 8
+ }
+}

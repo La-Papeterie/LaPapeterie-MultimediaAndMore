@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "multimedia:block/box_internet"
+    },
+    "facing=east": {
+      "model": "multimedia:block/box_internet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "multimedia:block/box_internet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "multimedia:block/box_internet",
+      "y": 270
+    }
+  }
+}

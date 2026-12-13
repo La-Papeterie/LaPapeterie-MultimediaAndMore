@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "multimedia:block/urinal"
+  },
+  "facing=east": {
+   "model": "multimedia:block/urinal",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "multimedia:block/urinal",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "multimedia:block/urinal",
+   "y": 270
+  }
+ }
+}

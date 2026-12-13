@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " I ",
+  " B ",
+  " B "
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_bars"
+  },
+  "B": {
+   "item": "minecraft:black_concrete"
+  }
+ },
+ "result": {
+  "item": "multimedia:microphone",
+  "count": 1
+ }
+}

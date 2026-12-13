@@ -113,7 +113,7 @@ public final class Lumi {
 
     private static Path dir() throws Exception {
         if (dir != null) return dir;
-        Path d = Minecraft.getInstance().gameDirectory.toPath().resolve("minephone").resolve("lumi").toAbsolutePath().normalize();
+        Path d = Minecraft.getInstance().gameDirectory.toPath().resolve("multimedia").resolve("lumi").toAbsolutePath().normalize();
         Path mark = d.resolve("version.txt");
         if (!Files.exists(mark) || !Files.readString(mark).trim().equals(PACK)) {
             Files.createDirectories(d);
@@ -141,7 +141,7 @@ public final class Lumi {
     }
 
     private static InputStream res(String name) throws Exception {
-        InputStream in = Lumi.class.getResourceAsStream("/assets/minephone/lumi/" + name);
+        InputStream in = Lumi.class.getResourceAsStream("/assets/multimedia/lumi/" + name);
         if (in == null) throw new IllegalStateException("fichier manquant : " + name);
         return in;
     }
@@ -1322,7 +1322,7 @@ public final class Lumi {
     private static List<String[]> localVocab() {
         List<String[]> out = new ArrayList<>();
         try {
-            java.nio.file.Path f = Minecraft.getInstance().gameDirectory.toPath().resolve("minephone").resolve("lumi_vocab.txt");
+            java.nio.file.Path f = Minecraft.getInstance().gameDirectory.toPath().resolve("multimedia").resolve("lumi_vocab.txt");
             if (Files.exists(f))
                 for (String l : Files.readAllLines(f, StandardCharsets.UTF_8)) {
                     String[] p = l.split("=", 2);
@@ -1855,13 +1855,13 @@ public final class Lumi {
             var e = BackgroundMedia.get("ytmusic");
             if (e != null) e.browser.loadURL(url);
             else {
-                if (!com.cinemamod.mcef.MCEF.isInitialized()) {
+                if (!com.minephone.client.web.Web.isInitialized()) {
                     reply("Le lecteur n'est pas prêt, réessaie dans un instant.");
                     return;
                 }
                 try {
                     int w = 600, h = 1100;
-                    var b = com.cinemamod.mcef.MCEF.createBrowser(url, false, w, h);
+                    var b = com.minephone.client.web.Web.createBrowser(url, false, w, h);
                     var tex = new net.minecraft.resources.ResourceLocation(MinePhone.MODID, "phone_browser/lumi" + System.nanoTime());
                     var r = b.getRenderer();
                     Minecraft.getInstance().getTextureManager().register(tex, new net.minecraft.client.renderer.texture.AbstractTexture() {

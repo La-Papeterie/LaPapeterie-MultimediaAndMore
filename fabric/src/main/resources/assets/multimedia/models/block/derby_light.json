@@ -1,0 +1,112 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "body": "multimedia:block/fixture_body",
+  "metal": "multimedia:block/fixture_metal",
+  "vent": "multimedia:block/fixture_vent",
+  "lens": "multimedia:block/fixture_lens",
+  "fx": "multimedia:block/fx_body",
+  "nozzle": "multimedia:block/fx_nozzle",
+  "chrome": "multimedia:block/chrome",
+  "dome": "multimedia:block/derby_dome",
+  "particle": "multimedia:block/fixture_body"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    4,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#vent"
+    },
+    "south": {
+     "texture": "#body"
+    },
+    "east": {
+     "texture": "#body"
+    },
+    "west": {
+     "texture": "#body"
+    },
+    "up": {
+     "texture": "#body"
+    },
+    "down": {
+     "texture": "#body"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    4,
+    4
+   ],
+   "to": [
+    12,
+    8,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dome"
+    },
+    "south": {
+     "texture": "#dome"
+    },
+    "east": {
+     "texture": "#dome"
+    },
+    "west": {
+     "texture": "#dome"
+    },
+    "up": {
+     "texture": "#dome"
+    },
+    "down": {
+     "texture": "#dome"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    8,
+    5
+   ],
+   "to": [
+    11,
+    9,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dome"
+    },
+    "south": {
+     "texture": "#dome"
+    },
+    "east": {
+     "texture": "#dome"
+    },
+    "west": {
+     "texture": "#dome"
+    },
+    "up": {
+     "texture": "#dome"
+    },
+    "down": {
+     "texture": "#dome"
+    }
+   }
+  }
+ ]
+}

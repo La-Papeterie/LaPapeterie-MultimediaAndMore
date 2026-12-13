@@ -1,0 +1,25 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "multimedia:block/pole_shaft"
+   }
+  },
+  {
+   "when": {
+    "bottom": "true"
+   },
+   "apply": {
+    "model": "multimedia:block/pole_base"
+   }
+  },
+  {
+   "when": {
+    "top": "true"
+   },
+   "apply": {
+    "model": "multimedia:block/pole_top"
+   }
+  }
+ ]
+}

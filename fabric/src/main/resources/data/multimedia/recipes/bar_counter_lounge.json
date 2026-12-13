@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "decorations",
+ "ingredients": [
+  {
+   "item": "multimedia:bar_counter"
+  },
+  {
+   "item": "minecraft:red_wool"
+  }
+ ],
+ "result": {
+  "item": "multimedia:bar_counter_lounge"
+ }
+}

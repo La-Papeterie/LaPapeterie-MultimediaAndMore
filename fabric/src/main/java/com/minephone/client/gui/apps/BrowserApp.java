@@ -1,7 +1,7 @@
 package com.minephone.client.gui.apps;
 
-import com.cinemamod.mcef.MCEF;
-import com.cinemamod.mcef.MCEFBrowser;
+import com.minephone.client.web.Web;
+import com.minephone.client.web.WebBrowser;
 import com.minephone.MinePhone;
 import com.minephone.client.ClientPhone;
 import com.minephone.client.gui.App;
@@ -23,7 +23,7 @@ public class BrowserApp extends App {
     private final String home;
     private final boolean appMode;
     private String pending;
-    private MCEFBrowser browser;
+    private WebBrowser browser;
     private ResourceLocation tex;
     private int resW, resH, bx, by, bw, bh, wantW, wantH, stable;
     private final TextField url = new TextField("Rechercher ou saisir un site");
@@ -37,7 +37,7 @@ public class BrowserApp extends App {
             + "console.log('MPFOCUS|'+(t?1:0));};document.addEventListener('focusin',f,true);document.addEventListener('focusout',function(){setTimeout(f,0);},true);f();})();";
 
     /** Volume appliqué tout de suite au navigateur ouvert (boutons de volume). */
-    public static com.cinemamod.mcef.MCEFBrowser currentBrowser() {
+    public static com.minephone.client.web.WebBrowser currentBrowser() {
         return current == null ? null : current.browser;
     }
 
@@ -103,12 +103,12 @@ public class BrowserApp extends App {
             }
         }
         if (browser != null || !ClientPhone.internet()) return;
-        if (!MCEF.isInitialized()) return;
+        if (!Web.isInitialized()) return;
         layout();
         resW = Math.max(200, (int) (bw * RES));
         resH = Math.max(200, (int) (bh * RES));
         try {
-            browser = MCEF.createBrowser(pending == null ? home : pending, false, resW, resH);
+            browser = Web.createBrowser(pending == null ? home : pending, false, resW, resH);
             if (persist == null) {
                 com.minephone.client.MobileUa.mark(browser);
                 browser.loadURL(pending == null ? home : pending);
@@ -215,7 +215,7 @@ public class BrowserApp extends App {
             g.blit(tex, bx, by, bw, bh, 0f, 0f, resW, resH, resW, resH);
         } else {
             String msg = !ClientPhone.internet() ? "Pas de connexion Internet"
-                    : !MCEF.isInitialized() ? "Préparation du navigateur…" : "Chargement…";
+                    : !Web.isInitialized() ? "Préparation du navigateur…" : "Chargement…";
             Ui.centered(g, msg, x + w / 2, y + h / 2, Ui.sub());
             if (!ClientPhone.internet())
                 Ui.centered(g, "Active le Wi-Fi dans Réglages", x + w / 2, y + h / 2 + 12, Ui.sub());
@@ -223,6 +223,19 @@ public class BrowserApp extends App {
         // Zone navigateur (clics transmis à Chromium)
         os.hit(bx, by, bw, bh, () -> {});
         renderCast(g, mx, my);
+        // Google refuse les navigateurs pilotés : connexion dans une vraie fenêtre Edge/Chrome, même profil
+        String cu = browser == null ? null : browser.getURL();
+        if (com.minephone.client.web.Web.loggingIn()) {
+            Ui.roundRect(g, x + 6, y + h - 56, w - 12, 18, 9, 0xEE1C1C1E);
+            Ui.fit(g, "Connecte-toi dans la fenêtre, puis ferme-la", x + w / 2f, y + h - 51, w - 20, 1f, 0xFFFFFFFF, true);
+        } else if (cu != null && cu.contains("accounts.google.com")) {
+            Ui.roundRect(g, x + 6, y + h - 56, w - 12, 18, 9, Ui.BLUE);
+            Ui.fit(g, "Connexion bloquée ? Ouvrir dans Edge", x + w / 2f, y + h - 51, w - 20, 1f, 0xFFFFFFFF, true);
+            os.hit(x + 6, y + h - 56, w - 12, 18, () -> {
+                com.minephone.client.web.Web.login(cu);
+                close();
+            });
+        }
         if (appMode) {
             g.fill(x, y + h - 12, x + w, y + h, 0xFF0F0F0F);
             return;
@@ -398,6 +411,14 @@ public class BrowserApp extends App {
     /** Appelé par l'écran avant les zones cliquables. */
     public boolean press(double mx, double my, int button) {
         if (!inside(mx, my)) return false;
+        // Bouton « Ouvrir dans Edge » posé sur la page : il passe avant le clic dans la page
+        String cu = browser.getURL();
+        if (cu != null && cu.contains("accounts.google.com") && !com.minephone.client.web.Web.loggingIn()
+                && mx >= x + 6 && mx < x + w - 6 && my >= y + h - 56 && my < y + h - 38) {
+            com.minephone.client.web.Web.login(cu);
+            close();
+            return true;
+        }
         os.focused = null;
         browser.setFocus(true);
         browser.sendMousePress(bxOf(mx), byOf(my), button);
