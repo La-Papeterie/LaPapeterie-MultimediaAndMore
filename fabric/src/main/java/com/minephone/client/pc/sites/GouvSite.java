@@ -186,8 +186,10 @@ public class GouvSite implements BrowserWin.Site {
                 if (info != null) skin = info.getSkinLocation();
             }
             int fs = ps * 3 / 4, fx = px + (ps - fs) / 2, fy = py + 4;
-            g.blit(skin, fx, fy, fs, fs, 8, 8, 8, 8, 64, 64);
-            g.blit(skin, fx, fy, fs, fs, 40, 8, 8, 8, 64, 64);
+            if (!portrait(g, pm, fx, fy, fs)) {
+                g.blit(skin, fx, fy, fs, fs, 8, 8, 8, 8, 64, 64);
+                g.blit(skin, fx, fy, fs, fs, 40, 8, 8, 8, 64, 64);
+            }
         }
         int tx = px + ps + 8, ty = py;
         String deliv = com.minephone.client.gui.Ui.dateNum(pm.getLong("delivre"));
@@ -205,7 +207,7 @@ public class GouvSite implements BrowserWin.Site {
             if (!ok) {
                 // tampon « ANNULÉ » en travers de la carte
                 g.pose().pushPose();
-                g.pose().translate(x + w / 2f, y + h / 2f, 0);
+                g.pose().translate(x + w / 2f, y + h / 2f, 300);
                 g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-18));
                 Pc.round(g, -62, -12, 124, 24, 4, 0x30E1000F);
                 Pc.outline(g, -62, -12, 124, 24, RED);
@@ -214,6 +216,20 @@ public class GouvSite implements BrowserWin.Site {
             }
         }
         return y + h;
+    }
+
+    /** Photo du personnage PersoManager du titulaire ; false sans PersoManager ou s'il n'a jamais été vu. */
+    private static boolean portrait(GuiGraphics g, CompoundTag card, int x, int y, int size) {
+        if (!com.minephone.Plat.loaded("persomanager")) return false;
+        var mc = Minecraft.getInstance();
+        java.util.UUID owner = card.hasUUID("owner") ? card.getUUID("owner") : mc.player.getUUID();
+        try {
+            return (Boolean) Class.forName("com.persomanager.client.PersoClientApi")
+                    .getMethod("portrait", GuiGraphics.class, java.util.UUID.class, float.class, float.class, float.class)
+                    .invoke(null, g, owner, x + size / 2f, y + size * 0.625f, size * 0.75f);
+        } catch (ReflectiveOperationException e) {
+            return false; // PersoManager trop ancien
+        }
     }
 
     /** Carte d'identité dessinée (avec la tête du skin du joueur). */
@@ -236,8 +252,10 @@ public class GouvSite implements BrowserWin.Site {
                 if (info != null) skin = info.getSkinLocation();
             }
             int fs = ps * 3 / 4, fx = px + (ps - fs) / 2, fy = py + 4;
-            g.blit(skin, fx, fy, fs, fs, 8, 8, 8, 8, 64, 64);
-            g.blit(skin, fx, fy, fs, fs, 40, 8, 8, 8, 64, 64);
+            if (!portrait(g, id, fx, fy, fs)) {
+                g.blit(skin, fx, fy, fs, fs, 8, 8, 8, 8, 64, 64);
+                g.blit(skin, fx, fy, fs, fs, 40, 8, 8, 8, 64, 64);
+            }
             g.fill(fx - 2, fy + fs, fx + fs + 2, py + ps * 5 / 4, 0xFF3B5B8A);
         }
         int tx = px + ps + 8, ty = py;

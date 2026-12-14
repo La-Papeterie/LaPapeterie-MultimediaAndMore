@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.1-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.2-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
@@ -135,7 +135,7 @@ Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia
 
 ### 🏦 Banque et administration
 - **CréditCraft** : connexion avec l'e-mail et le mot de passe du personnage (PersoManager), comptes, IBAN, virements, bénéficiaires enregistrés et historique.
-- Cartes d'identité, permis et amendes (Info.gouv, ANTS).
+- Cartes d'identité, permis et amendes (Info.gouv, ANTS). Avec PersoManager 1.8.3 ou plus récent, la photo de la carte d'identité et du permis montre le personnage (coiffure comprise).
 - API `Economy`, `Identity` et `BusinessApi` pour les autres mods.
 
 ### 🏢 MineBusiness (entreprises)
