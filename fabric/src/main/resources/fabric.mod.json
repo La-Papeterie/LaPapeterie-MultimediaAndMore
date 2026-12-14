@@ -35,10 +35,7 @@
     "java": ">=17",
     "lapapeterie_temps": "*"
   },
-  "breaks": {
-    "minephone": "*",
-    "cinematv": "*"
-  },
+  "provides": ["minephone", "cinematv"],
   "suggests": {
     "voicechat": "*"
   }

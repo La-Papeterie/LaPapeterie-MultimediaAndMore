@@ -7,12 +7,14 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.0-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.1-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
 
-Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia`). Il est **Fabric uniquement** et les remplace : ne les installez pas en même temps.
+Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia`). Il est **Fabric uniquement** et les remplace : ne les installez pas en même temps. Il se déclare aussi sous les identifiants `minephone` et `cinematv`, pour que les intégrations des autres mods de la suite continuent de fonctionner.
+
+> ⚠️ Les blocs et objets sont désormais enregistrés sous `multimedia:`. Aucune conversion n’est faite pour ceux d’un monde existant créé avec MinePhone ou CinemaTV : sauvegardez le monde avant de migrer.
 
 ---
 
