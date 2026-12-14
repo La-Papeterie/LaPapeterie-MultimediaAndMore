@@ -1,16 +1,18 @@
 <div align="center">
 
-# 📱 La Papeterie — MinePhone
+# 📱 La Papeterie — Multimédia and More
 
-**Un téléphone complet dans Minecraft : carte SIM, appels, messages, groupes, photos, MineChats, MineGram, GPS, Bluetooth, banque et même un ordinateur avec imprimante.**
+**Téléphones, ordinateurs, télévisions et écrans de cinéma dans Minecraft, avec un vrai navigateur web.**
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
-![Forge](https://img.shields.io/badge/Forge-47.x-E04E14)
+![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-2.35.0-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.0-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
+
+Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia`). Il est **Fabric uniquement** et les remplace : ne les installez pas en même temps.
 
 ---
 
@@ -33,7 +35,7 @@
 - Téléphones avec **carte SIM**, numéro, code **PIN** et code **PUK**. Ouverture au clic droit ou avec la touche **Y** (modifiable dans les contrôles).
 - **Propriétaire** : le premier joueur qui déverrouille le téléphone (ou qui s'en sert, sans code) en devient propriétaire ; son nom s'affiche dans Réglages et sur « Ma fiche », avec sa **photo de profil** choisie dans la galerie.
 - **Une mémoire par appareil** : chaque téléphone (UUID) et chaque PC garde ses comptes, sa banque, ses photos et ses applis. Les sessions appartiennent à l'appareil, pas au joueur. Un téléphone copié en créatif est vierge.
-- **Écran vivant en main** (Forge et Fabric) : le téléphone tenu affiche son écran verrouillé (fond d'écran, heure, date, notifications) ; tenu droit, bras levé, en vue 3ᵉ personne. En qualité **Réaliste** ([La Papeterie - Qualité](https://github.com/Yahiito/LaPapeterie-Qualite)), l'écran tenu montre l'interface ouverte (application en cours), et les joueurs proches (64 blocs) voient le vrai écran du téléphone, envoyé une fois par seconde en petite image. Sinon (repli léger) : écran verrouillé chez soi, écran neutre (heure, date) chez les autres.
+- **Écran vivant en main** (Forge et Fabric) : le téléphone tenu affiche son écran verrouillé (fond d'écran, heure, date, notifications) ; tenu droit, bras levé, en vue 3ᵉ personne. En qualité **Réaliste** ([La Papeterie - Qualité](https://github.com/La-Papeterie/LaPapeterie-Qualite)), l'écran tenu montre l'interface ouverte (application en cours), et les joueurs proches (64 blocs) voient le vrai écran du téléphone, envoyé une fois par seconde en petite image. Sinon (repli léger) : écran verrouillé chez soi, écran neutre (heure, date) chez les autres.
 - **Écran verrouillé** : morceau en cours (titre, artiste) avec précédent, lecture/pause et suivant.
 - **Écran d'accueil** : icônes **déplaçables** (appui long), **plusieurs pages** avec balayage gauche/droite.
 - **Première configuration** d'un téléphone neuf : installation de MineOS, présentation, thème, taille des icônes, texte en gras, connexion au compte MineMail.
@@ -114,7 +116,7 @@
 - Appli PC **Gestion GPS** (admins) : adresses nommées partagées et onglet **Rues**.
 
 ### 📅 Date, heure et météo
-- Date et heure du monde fournies par [La Papeterie - Temps](https://github.com/Yahiito/LaPapeterie-Temps) (**obligatoire**) : téléphone, PC, messages, banque, mails et sites affichent le jour et l'heure Minecraft (« Mardi 22 Mars 2010 »). L'heure suit le soleil selon la saison.
+- Date et heure du monde fournies par [La Papeterie - Temps](https://github.com/La-Papeterie/LaPapeterie-Temps) (**obligatoire**) : téléphone, PC, messages, banque, mails et sites affichent le jour et l'heure Minecraft (« Mardi 22 Mars 2010 »). L'heure suit le soleil selon la saison.
 - Les dates enregistrées restent fixes, même quand la durée des journées change.
 - Appli **Calendrier** : vue du mois et événements personnels.
 - **Météo par zones** : outil **Zone météo** (admins, sélection A/B nommée « ville, pays ») ; l'appli Météo affiche la ville, le pays, la température de saison, les **prévisions** de Temps (heure par heure : beau temps, pluie, orage ; « Pluie vers 14:00 », « Fin de l'orage vers 18:30 ») et l'heure du **lever et du coucher du soleil** du jour (selon la saison).
@@ -141,25 +143,80 @@
 - Le patron gère les **membres** ; l'onglet **Ventes** liste les ventes des stations-service reliées (mod Véhicules).
 - API serveur `com.minephone.api.BusinessApi` : entreprises d'un joueur, compte, crédit/débit et `recordSale(...)` (voir la Javadoc).
 
+### 🎬 Cinéma, télévision et soirées
+
+#### 📺 Écrans, TV et médias
+- **SmartScreen** (écrans de cinéma et télévisions, multi-blocs) avec **OS intégré, applis et navigateur web** (Edge ou Chrome du joueur) : télécommande, réglages d'image et de son, sortie audio vers les enceintes.
+- **Screen (vidéo DJ)** : écran vidéo pouvant afficher le flux vidéo lié à une platine DJ.
+- **Médiathèque du monde** : import et partage d'images, de vidéos et de fichiers audio compatibles (stockés dans `cinematv_media` dans le dossier du monde).
+- **Radio** et choix des sons diffusés par les enceintes.
+- Seul le son des écrans CinemaTV passe par les enceintes : le son des navigateurs des autres mods (téléphone MinePhone, YouTube…) n'est ni capturé ni coupé.
+- Le son du club (enceintes, tables DJ, écrans) peut être enregistré dans les vidéos de MinePhone.
+- Réglages de performance côté client pour les navigateurs et leur distance de chargement.
+
+#### 🎧 Son, platine DJ et microphone
+- **Platine DJ** à deux platines : crossfader, faders, potards (égaliseur, filtres), pads d'effets lumineux, BPM réglable (TAP, molette).
+- **Boucles (loop)** sur chaque platine : LOOP IN, boucle de 1/4 à 32 temps (÷2 / ×2 ou molette), activation/coupure en direct ; état synchronisé par le serveur, son entendu par tous les joueurs.
+- **Enceintes**, **line arrays** et **retours de scène**, avec zones sonores et **outil son** pour le réglage audio.
+- **Micro à main**, **pied de micro** et **micro oreillette** (porté sur la tête), reliables à la table DJ (accroupi + clic droit sur la table).
+- Réglages du micro : égaliseur, écho, réverbération et autotune.
+- L'intégration de la voix au chat vocal nécessite **Simple Voice Chat**.
+
+#### 💡 Éclairage et effets de scène
+- **Projecteurs de scène**, **lyres motorisées**, **projecteurs laser** (éditeur de programmes laser), **laser plafond**, **derby**, **stroboscopes**, **boule à facettes** et **canon UV (lumière noire)**.
+- **Dalles LED de piste** : dalles noires éteintes, seules les cases allumées brillent.
+- Effets : **machine à fumée**, **machine à flammes**, **fontaine pyrotechnique**, **jet de CO₂**, **canon à confettis**.
+- **Treillis alu** et **jonctions de treillis** pour accrocher l'éclairage.
+- **Outil de réglage** pour nommer et configurer chaque appareil.
+
+#### 🏗️ Décor et construction
+- Cinéma : **fauteuils de cinéma** (on peut s'asseoir).
+- Boîte de nuit : **canapés VIP** (avec accoudoir), **table VIP** en verre fumé noir poli, **tabourets de bar**, **enseignes néon** (BAR, logo, tube néon) au texte personnalisable.
+- Construction : **béton ciré** et sa dalle, **panneaux à lattes** (clair, foncé), **vitre miroir**, **gaine de ventilation**.
+- Sanitaires : **toilettes**, **urinoir**, **lavabo**.
+- **Caméras de surveillance** et **moniteurs** pour afficher leur image.
+- **Ordinateur de gestion** : applis BAR (prix) et BILLETTERIE (réglages), interface soignée.
+
+#### 🍸 Bar et boissons
+- **Comptoir de bar** qui se raccorde tout seul en coin intérieur ou extérieur, comme un escalier.
+- Décor de bar : seau à champagne, tireuse à bière, pyramide de champagne, casier à vin, bouteilles de spiritueux, cocktails.
+- **12 bouteilles** fabricables en survie : vodka, whisky, rhum, pastis, bière, champagne, jus d'orange, jus de pomme, cola, soda à l'orange, limonade, sirop de grenadine. Avec **Croptopia**, ses fruits et céréales servent aux recettes ; sinon, des ingrédients vanilla.
+- **Verres** (3 vitres → 4 verres) et **flûte à champagne**, en 3D : verre transparent, boisson (couleur et hauteur) qui suit le contenu réel, en main comme dans l'inventaire.
+- Verres et bouteilles à poser sur **n'importe quel bloc**, un par coin, **4 maximum par bloc** ; sur une table VIP, sur le plateau. Clic droit sur un verre posé = le reprendre ; on boit en main.
+- Bouteille + clic droit sur un verre = une dose (4 max, mélanges possibles). **Toutes les bouteilles se boivent au goulot** (clic droit maintenu).
+- **Étagère à bouteilles** et **étagère à verres** : 5 emplacements en haut, 5 en bas, objets visibles ; objet en main + clic droit = ranger, main vide = reprendre.
+- **Commande au barman** à la **caisse enregistreuse de La Papeterie - Économie** (option « Boîte de nuit », bouton « Prix du bar… ») : verre ou bouteille payé en **espèces ou par carte**, recette versée au gérant. Un alcool fort se commande pur (2 doses) ou allongé (1 dose + 3 de diluant), au même prix.
+
+#### 🥴 Ivresse et envie pressante
+- **Ivresse selon le degré** de chaque alcool (vodka/whisky/rhum 40°, pastis 45°, champagne 12°, bière 5°) et de la quantité réellement bue ; le taux baisse d'une unité toutes les 2 minutes.
+- Effets : caméra qui tangue et marche en zigzag, réglables dans `config/cinematv-common.toml` (activables séparément, intensités, fréquence, durée, progression).
+- **Envie pressante** : chaque boisson remplit la vessie (jauge à côté des cœurs). Pleine, elle inflige de légers dégâts jusqu'au passage aux **toilettes** (clic droit ; accroupi = simplement s'asseoir) ou à l'**urinoir**.
+
+#### 🧍 Personnel (PNJ)
+- **Barman** (clic droit = commander à la caisse la plus proche) et **danseuses** qui se promènent et dansent aux **barres de pole dance** (empilables, socle lumineux) avec une emote Emotecraft du dossier `emotes/`.
+- Tenue, nom, danse, zone et rythme réglables avec l'outil de réglage.
+- Avec **La Papeterie - PersoManager** : vrai personnage (visage généré, coiffure 3D, silhouette homme ou femme), éditeur via **Outil de réglage → « Personnaliser l'apparence… »** (bouton « Nouveau visage aléatoire »), et vêtements PersoManager acceptés (clic droit avec un vêtement). Sans PersoManager, rien ne change.
+
+#### 🎟️ Billetterie
+- **Distributeur de tickets** : ticket journée, ticket semaine et **abonnement mensuel** prélevé automatiquement sur le compte bancaire (résiliable : accroupi + clic droit sur la carte). Paiement en espèces ou par carte.
+- Réglages dans l'ordinateur de gestion (appli BILLETTERIE) : nom de l'entreprise, prix et durée de validité de chaque formule.
+- Tickets datés avec le **calendrier du monde** de MinePhone.
+- **Scanner d'entrée** : ticket ou abonnement valide = **signal redstone** de 3 s (portes, portillons…).
+
 ## 📦 Installation
 
 | Composant | Requis ? | Détail |
 |---|---|---|
 | Minecraft | Oui | 1.20.1 |
-| Minecraft Forge **ou** Fabric | Oui | Forge 47.x, ou Fabric Loader 0.16+ avec Fabric API |
-| [MCEF](https://www.curseforge.com/minecraft/mc-mods/mcef) | **Oui côté client** | Version compatible Minecraft 1.20.1; utilisé pour le contenu Chromium. |
-| [La Papeterie - Temps](https://github.com/Yahiito/LaPapeterie-Temps) | **Oui** | Calendrier du monde, heure et saisons. Sans lui, MinePhone ne démarre pas. |
-| La Papeterie - Économie | Non | Intégration facultative si le mod est installé. |
-| La Papeterie - Véhicules | Non | Intégration facultative pour les fonctions liées aux permis/amendes. |
-| La Papeterie - FlenixRoads | Non | Routes reconnues par le GPS en mode voiture. |
-| Simple Voice Chat | Non | Les appels passent par Voice Chat s'il est installé (serveur + clients). |
-| Xaero's Minimap | Non | Balises utilisables comme destinations GPS, destination affichée sur la minimap. |
+| Fabric Loader + Fabric API | Oui | Loader 0.16+ (pas de version Forge) |
+| [La Papeterie - Temps](https://github.com/La-Papeterie/LaPapeterie-Temps) | **Oui** | Calendrier du monde, heure et saisons. |
+| Microsoft Edge ou Google Chrome | **Oui côté client** | Navigateur des écrans, téléphones et ordinateurs. MCEF n'est plus utilisé. |
+| La Papeterie - Économie, Véhicules, FlenixRoads | Non | Intégrations facultatives (paiements, permis et amendes, GPS). |
+| Simple Voice Chat | Non | Appels et micro (serveur + clients). |
+| Xaero's Minimap | Non | Balises utilisables comme destinations GPS. |
 
-1. Installez Minecraft 1.20.1 avec Forge 47.x, ou avec Fabric Loader et Fabric API.
-2. Téléchargez depuis les [Releases](../../releases) `lapapeterie_minephone-<version>.jar` (Forge) ou `lapapeterie_minephone-fabric-<version>.jar` (Fabric), avec la version de La Papeterie - Temps du même loader.
-3. Installez MinePhone sur le serveur et les clients du serveur moddé.
-4. Installez **MCEF sur les clients** : MinePhone le déclare comme dépendance client obligatoire.
-5. Installez les mods facultatifs de la suite si vous souhaitez utiliser leurs intégrations.
+1. Retirez `MinePhone` et `CinemaTV` s'ils sont installés.
+2. Installez le jar `multimedia` et La Papeterie - Temps sur le serveur et les clients.
 
 ## 🎮 Prise en main
 
@@ -177,7 +234,7 @@ Le PIN et le PUK sont associés à la carte et visibles dans son infobulle : tra
 - Connectez un ordinateur à un réseau Wi-Fi disponible dans sa portée (jusqu’à 40 blocs selon le code du mod).
 - Interagissez avec l’ordinateur pour ouvrir son interface et lancer les applications/sites intégrés.
 - Reliez ou utilisez une imprimante réseau depuis les fonctions prévues en jeu.
-- Le navigateur de l’ordinateur propose des **sites internes prédéfinis**; il ne s’agit pas d’un navigateur général destiné à ouvrir librement n’importe quel site Internet.
+- Le navigateur ouvre les sites internes du mod et le web, avec le navigateur Edge ou Chrome du joueur.
 
 ## 🧩 Applications et intégrations
 
@@ -185,9 +242,9 @@ Certaines fonctions nécessitent un autre mod de la suite :
 
 | Intégration | Fonction |
 |---|---|
-| [La Papeterie - Économie](https://github.com/Yahiito/LaPapeterie-Economie) | Services économiques et paiements ; comptes bancaires des entreprises MineBusiness. |
-| [La Papeterie - Qualité](https://github.com/Yahiito/LaPapeterie-Qualite) | Yahiito | Un seul écran pour choisir la qualité des textures de chaque mod, de 16x16 à 512x512. |
-| [La Papeterie - Véhicules](https://github.com/Yahiito/LaPapeterie-Vehicules) | Fonctions liées aux amendes et aux permis. |
+| [La Papeterie - Économie](https://github.com/La-Papeterie/LaPapeterie-Economie) | Services économiques et paiements ; comptes bancaires des entreprises MineBusiness. |
+| [La Papeterie - Qualité](https://github.com/La-Papeterie/LaPapeterie-Qualite) | Yahiito | Un seul écran pour choisir la qualité des textures de chaque mod, de 16x16 à 512x512. |
+| [La Papeterie - Véhicules](https://github.com/La-Papeterie/LaPapeterie-Vehicules) | Fonctions liées aux amendes et aux permis. |
 | [PersoManager](https://github.com/Bready214/LaPapeterie-PersoManager) | Intégration d’identité ; un **changement de nom** change l'adresse mail perso (prenom.nom@minemail.fr) partout (comptes MineChats/MineGram, messages, carte d'identité), mots de passe inchangés ; partout où une personne est nommée (banque, sites, virements, contacts…), le téléphone affiche son **prénom + nom RP** (repli sur le pseudo si le personnage n’est pas créé). |
 
 Ces mods ne sont **pas** requis pour installer ou utiliser le téléphone et les applications de base.
@@ -221,13 +278,13 @@ Le calendrier du monde, l'heure et les saisons sont réglés dans La Papeterie -
 - Les données téléphoniques du serveur sont sauvegardées dans les données du monde (`minephone.dat`).
 - Les fichiers de photos sont conservés dans `minephone_photos/` à côté des données du monde.
 - Les messages, photos et autres données peuvent être visibles ou accessibles par les joueurs concernés; utilisez le mod en connaissance de cause sur un serveur partagé.
-- Le téléphone utilise MCEF côté client pour les contenus Chromium. La disponibilité des services externes et des pages web dépend de leur accès réseau et de leurs conditions d’utilisation.
+- Le contenu web passe par Edge ou Chrome côté client. La disponibilité des services externes et des pages dépend de leur accès réseau et de leurs conditions d’utilisation.
 
 ### 🖼️ Qualité des textures
 
 > **Réaliste** : toutes les textures sont redessinées de zéro en 512 px : téléphones, ordinateur, imprimante, box, papiers, enceinte (face par face d'après le modèle 3D) et les photos MineGram (paysages peints, avatars en têtes cubiques éclairées). Dans `lapapeterie_quality/realistic/`.
 
-Les textures sont en **64x64 par défaut** (qualité Moyenne). Avec [La Papeterie - Qualité](https://github.com/Yahiito/LaPapeterie-Qualite), chaque joueur choisit la qualité de ce mod : très basse (16x16), basse (32x32), moyenne (64x64), haute (128x128), très haute (256x256) ou ultra (512x512).
+Les textures sont en **64x64 par défaut** (qualité Moyenne). Avec [La Papeterie - Qualité](https://github.com/La-Papeterie/LaPapeterie-Qualite), chaque joueur choisit la qualité de ce mod : très basse (16x16), basse (32x32), moyenne (64x64), haute (128x128), très haute (256x256) ou ultra (512x512).
 Les textures d'origine sont gardées dans `src/main/resources/lapapeterie_quality/very_low/` (16x16) et `low/` (32x32) ; une texture faite à la main pour un niveau se range dans `lapapeterie_quality/<niveau>/assets/...`. Les autres niveaux sont générés par La Papeterie - Qualité.
 Pour repasser une texture ajoutée en 64x64 : `java tools/Upscale64.java .` (l'original est sauvegardé automatiquement dans le bon niveau).
 
@@ -236,16 +293,10 @@ Pour repasser une texture ajoutée en 64x64 : `java tools/Upscale64.java .` (l'o
 Prérequis : **JDK 17**.
 
 ```bash
-# Windows
-./gradlew.bat build
-
-# Linux / macOS
-./gradlew build
+./gradlew -p fabric build
 ```
 
-Le JAR Forge est généré dans `build/libs/`. Version Fabric : `./gradlew -p fabric build`, JAR dans `fabric/build/libs/` (MCEF et le jar Fabric de La Papeterie - Temps sont pris dans `../../New Fabric/mods` et `../../LaPapeterie-Temps-main` ou `../../../LaPapeterie-Temps`, sinon MCEF vient de Modrinth). Certaines dépendances d’intégration utilisées uniquement pour le développement peuvent devoir être fournies dans `libs/`; elles ne sont pas nécessaires à l’installation de base du mod.
-
-**La Papeterie - Temps** est obligatoire : place son jar dans `libs/` ou compile-le dans `../../LaPapeterie-Temps/build/libs/`.
+Le jar est généré dans `fabric/build/libs/`. Il faut le jar Fabric de La Papeterie - Temps (dépôt voisin `LaPapeterie-Temps-main`).
 
 **Lumi** (non versionné) : place `vosk-0.3.45.jar` dans `lumi_dl/` et les fichiers `model.zip`, `piper.zip` (dossier `piper/` de Piper Windows), `voice.onnx`, `voice.onnx.json` dans `lumi_assets/assets/minephone/lumi/`. Sur Mac/Linux, la reconnaissance vocale n’est pas incluse.
 
@@ -257,21 +308,20 @@ La Papeterie est une suite de mods développée par **Bready**, en collaboration
 |---|---|---|
 | [La Papeterie - ArchitectureCraft](https://github.com/Bready214/LaPapeterie-ArchitectureCraft) | Bready | Portage 1.20.1 d'ArchitectureCraft : toits, colonnes, arches, fenêtres, escaliers… |
 | [La Papeterie - Casino](https://github.com/Bready214/LaPapeterie-Casino) | Bready | Jetons de casino et caisse de change pour MineVegas Casino. |
-| [La Papeterie - CinemaTV](https://github.com/Bready214/LaPapeterie-CinemaTV) | Bready | Écrans de cinéma et télévisions avec un OS intégré et un navigateur web. |
+| [La Papeterie - Multimédia and More](https://github.com/La-Papeterie/LaPapeterie-MultimediaAndMore) | Bready | Téléphones, ordinateurs, télévisions et écrans de cinéma avec un vrai navigateur (ex-MinePhone et CinemaTV). |
 | [La Papeterie - ColonyLife](https://github.com/Bready214/LaPapeterie-ColonyLife) | Bready | Citoyens MineColonies vivants : discussions par IA, mémoire, affinité. |
 | [La Papeterie - EarthHudFix](https://github.com/Bready214/LaPapeterie-EarthHudFix) | Bready | Masque les lignes de debug d'Earth Platform quand l'écran F3 est fermé. |
-| [La Papeterie - Économie](https://github.com/Yahiito/LaPapeterie-Economie) | Yahiito | Euros, comptes bancaires, cartes bancaires avec code, distributeurs. |
+| [La Papeterie - Économie](https://github.com/La-Papeterie/LaPapeterie-Economie) | Yahiito | Euros, comptes bancaires, cartes bancaires avec code, distributeurs. |
 | [La Papeterie - Electricity](https://github.com/Bready214/LaPapeterie-Electricity) | Bready | Électricité réaliste : volts, ampères, câbles, générateurs, batteries et machines. |
-| [La Papeterie - EssentialsX](https://github.com/Yahiito/LaPapeterie-EssentialsX) | Yahiito | Commandes essentielles (téléportation, admin, chat, modération) avec rôles et permissions. |
+| [La Papeterie - EssentialsX](https://github.com/La-Papeterie/LaPapeterie-EssentialsX) | Yahiito | Commandes essentielles (téléportation, admin, chat, modération) avec rôles et permissions. |
 | [La Papeterie - FlenixRoads](https://github.com/Bready214/LaPapeterie-FlenixRoads) | Bready | Portage 1.20.1 de FlenixRoads : routes à hauteur variable, peintures au sol, trottoirs. |
 | [La Papeterie - MalisisDoors](https://github.com/Bready214/LaPapeterie-MalisisDoors) | Bready | Portage 1.20.1 de MalisisDoors : portes animées et coulissantes, rideaux, digicode… |
-| [La Papeterie - MinePhone](https://github.com/Bready214/LaPapeterie-MinePhone) | Bready | Téléphones fonctionnels : carte SIM, appels, messages, photos, store d'applications, MineChats. |
-| [La Papeterie - MTR](https://github.com/Yahiito/LaPapeterie-MTR) | Yahiito | Addon Minecraft Transit Railway : rails tout droit et rapides, styles de voie, rames, écrans et annonces de gare. |
-| [La Papeterie - NoCraft](https://github.com/Yahiito/LaPapeterie-NoCraft) | Yahiito | Désactivation des recettes de craft en jeu, par recette ou par mod. |
+| [La Papeterie - MTR](https://github.com/La-Papeterie/LaPapeterie-MTR) | Yahiito | Addon Minecraft Transit Railway : rails tout droit et rapides, styles de voie, rames, écrans et annonces de gare. |
+| [La Papeterie - NoCraft](https://github.com/La-Papeterie/LaPapeterie-NoCraft) | Yahiito | Désactivation des recettes de craft en jeu, par recette ou par mod. |
 | [La Papeterie - PersoManager](https://github.com/Bready214/LaPapeterie-PersoManager) | Bready | Création et personnalisation du personnage (taille, carrure, tête, couleur, nom RP). |
-| [La Papeterie - Temps](https://github.com/Yahiito/LaPapeterie-Temps) | Yahiito | Durée des journées réglable, soleil qui se couche plus tard l'été, calendrier du monde commun aux mods. |
-| [La Papeterie - Véhicules](https://github.com/Yahiito/LaPapeterie-Vehicules) | Yahiito | Addon Immersive Vehicles : stations-service, radars, avis de contravention, cartes grises. |
-| [La Papeterie - WorldGuard](https://github.com/Yahiito/LaPapeterie-WorldGuard) | Yahiito | Régions protégées avec flags, membres et règles pour chaque mod installé. |
+| [La Papeterie - Temps](https://github.com/La-Papeterie/LaPapeterie-Temps) | Yahiito | Durée des journées réglable, soleil qui se couche plus tard l'été, calendrier du monde commun aux mods. |
+| [La Papeterie - Véhicules](https://github.com/La-Papeterie/LaPapeterie-Vehicules) | Yahiito | Addon Immersive Vehicles : stations-service, radars, avis de contravention, cartes grises. |
+| [La Papeterie - WorldGuard](https://github.com/La-Papeterie/LaPapeterie-WorldGuard) | Yahiito | Régions protégées avec flags, membres et règles pour chaque mod installé. |
 
 ## 📄 Crédits et licence
 
