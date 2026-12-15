@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.3-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.4-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
@@ -37,7 +37,7 @@ Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia
 - Téléphones avec **carte SIM**, numéro, code **PIN** et code **PUK**. Ouverture au clic droit ou avec la touche **Y** (modifiable dans les contrôles).
 - **Propriétaire** : le premier joueur qui déverrouille le téléphone (ou qui s'en sert, sans code) en devient propriétaire ; son nom s'affiche dans Réglages et sur « Ma fiche », avec sa **photo de profil** choisie dans la galerie.
 - **Une mémoire par appareil** : chaque téléphone (UUID) et chaque PC garde ses comptes, sa banque, ses photos et ses applis. Les sessions appartiennent à l'appareil, pas au joueur. Un téléphone copié en créatif est vierge.
-- **Écran vivant en main** (Forge et Fabric) : le téléphone tenu affiche son écran verrouillé (fond d'écran, heure, date, notifications) ; tenu droit, bras levé, en vue 3ᵉ personne. En qualité **Réaliste** ([La Papeterie - Qualité](https://github.com/La-Papeterie/LaPapeterie-Qualite)), l'écran tenu montre l'interface ouverte (application en cours), et les joueurs proches (64 blocs) voient le vrai écran du téléphone, envoyé une fois par seconde en petite image. Sinon (repli léger) : écran verrouillé chez soi, écran neutre (heure, date) chez les autres.
+- **Écran vivant en main** (Forge et Fabric) : le téléphone tenu affiche son écran verrouillé (fond d'écran, heure, date, notifications) ; tenu droit, bras levé, en vue 3ᵉ personne. Avec le pack de ressources **Ultra** ([LaPapeterie-Packs](https://github.com/La-Papeterie/LaPapeterie-Packs)), l'écran tenu montre l'interface ouverte (application en cours), et les joueurs proches (64 blocs) voient le vrai écran du téléphone, envoyé une fois par seconde en petite image. Sinon (repli léger) : écran verrouillé chez soi, écran neutre (heure, date) chez les autres.
 - **Écran verrouillé** : morceau en cours (titre, artiste) avec précédent, lecture/pause et suivant.
 - **Écran d'accueil** : icônes **déplaçables** (appui long), **plusieurs pages** avec balayage gauche/droite.
 - **Première configuration** d'un téléphone neuf : installation de MineOS, présentation, thème, taille des icônes, texte en gras, connexion au compte MineMail.
@@ -245,7 +245,6 @@ Certaines fonctions nécessitent un autre mod de la suite :
 | Intégration | Fonction |
 |---|---|
 | [La Papeterie - Économie](https://github.com/La-Papeterie/LaPapeterie-Economie) | Services économiques et paiements ; comptes bancaires des entreprises MineBusiness. |
-| [La Papeterie - Qualité](https://github.com/La-Papeterie/LaPapeterie-Qualite) | Yahiito | Un seul écran pour choisir la qualité des textures de chaque mod, de 16x16 à 512x512. |
 | [La Papeterie - Véhicules](https://github.com/La-Papeterie/LaPapeterie-Vehicules) | Fonctions liées aux amendes et aux permis. |
 | [PersoManager](https://github.com/Bready214/LaPapeterie-PersoManager) | Intégration d’identité ; un **changement de nom** change l'adresse mail perso (prenom.nom@minemail.fr) partout (comptes MineChats/MineGram, messages, carte d'identité), mots de passe inchangés ; partout où une personne est nommée (banque, sites, virements, contacts…), le téléphone affiche son **prénom + nom RP** (repli sur le pseudo si le personnage n’est pas créé). |
 
@@ -284,10 +283,7 @@ Le calendrier du monde, l'heure et les saisons sont réglés dans La Papeterie -
 
 ### 🖼️ Qualité des textures
 
-> **Réaliste** : toutes les textures sont redessinées de zéro en 512 px : téléphones, ordinateur, imprimante, box, papiers, enceinte (face par face d'après le modèle 3D) et les photos MineGram (paysages peints, avatars en têtes cubiques éclairées). Dans `lapapeterie_quality/realistic/`.
-
-Les textures sont en **64x64 par défaut** (qualité Moyenne). Avec [La Papeterie - Qualité](https://github.com/La-Papeterie/LaPapeterie-Qualite), chaque joueur choisit la qualité de ce mod : très basse (16x16), basse (32x32), moyenne (64x64), haute (128x128), très haute (256x256) ou ultra (512x512).
-Les textures d'origine sont gardées dans `src/main/resources/lapapeterie_quality/very_low/` (16x16) et `low/` (32x32) ; une texture faite à la main pour un niveau se range dans `lapapeterie_quality/<niveau>/assets/...`. Les autres niveaux sont générés par La Papeterie - Qualité.
+Les textures sont en **64x64**. Les autres définitions (16x16 à 512x512) viennent des packs de ressources La Papeterie : dépôt [La-Papeterie/LaPapeterie-Packs](https://github.com/La-Papeterie/LaPapeterie-Packs), onglet Releases. Avec le pack **Ultra**, l'écran tenu montre l'interface ouverte et les joueurs proches voient le vrai écran du téléphone.
 Pour repasser une texture ajoutée en 64x64 : `java tools/Upscale64.java .` (l'original est sauvegardé automatiquement dans le bon niveau).
 
 ## 🛠️ Compiler depuis les sources

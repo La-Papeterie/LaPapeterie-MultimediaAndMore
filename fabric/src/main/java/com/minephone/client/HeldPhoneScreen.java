@@ -72,15 +72,16 @@ public final class HeldPhoneScreen {
         return p != null && (p.getMainHandItem().getItem() instanceof PhoneItem || p.getOffhandItem().getItem() instanceof PhoneItem);
     }
 
-    /** Réglage « La Papeterie - Qualité » de MinePhone sur Réaliste (fichier relu toutes les 10 s, sans dépendance au mod). */
+    /** Pack de ressources Ultra actif : marqueur assets/multimedia/pack_level.txt = « ultra » (relu toutes les 5 s, donc après un rechargement). */
     private static boolean realistic() {
         long now = System.currentTimeMillis();
-        if (now - lastCfg > 10_000) {
+        if (now - lastCfg > 5_000) {
             lastCfg = now;
-            try (var r = java.nio.file.Files.newBufferedReader(Minecraft.getInstance().gameDirectory.toPath()
-                    .resolve("config").resolve("lapapeterie_qualite.json"))) {
-                var o = com.google.gson.JsonParser.parseReader(r).getAsJsonObject().get(MinePhone.MODID);
-                realistic = o != null && "realistic".equals(o.getAsString());
+            try {
+                var res = Minecraft.getInstance().getResourceManager().getResource(new ResourceLocation("multimedia", "pack_level.txt"));
+                try (var in = res.orElseThrow().open()) {
+                    realistic = "ultra".equals(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim());
+                }
             } catch (Exception e) {
                 realistic = false;
             }
