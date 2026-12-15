@@ -72,7 +72,7 @@ public final class HeldPhoneScreen {
         return p != null && (p.getMainHandItem().getItem() instanceof PhoneItem || p.getOffhandItem().getItem() instanceof PhoneItem);
     }
 
-    /** Pack de ressources Ultra actif : marqueur assets/multimedia/pack_level.txt = « ultra » (relu toutes les 5 s, donc après un rechargement). */
+    /** Pack de ressources Réaliste actif : marqueur assets/multimedia/pack_level.txt = « realiste » (relu toutes les 5 s, donc après un rechargement). */
     private static boolean realistic() {
         long now = System.currentTimeMillis();
         if (now - lastCfg > 5_000) {
@@ -80,7 +80,7 @@ public final class HeldPhoneScreen {
             try {
                 var res = Minecraft.getInstance().getResourceManager().getResource(new ResourceLocation("multimedia", "pack_level.txt"));
                 try (var in = res.orElseThrow().open()) {
-                    realistic = "ultra".equals(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim());
+                    realistic = "realiste".equals(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim());
                 }
             } catch (Exception e) {
                 realistic = false;

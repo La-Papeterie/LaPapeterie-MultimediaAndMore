@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.4-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.5-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
@@ -37,7 +37,7 @@ Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia
 - Téléphones avec **carte SIM**, numéro, code **PIN** et code **PUK**. Ouverture au clic droit ou avec la touche **Y** (modifiable dans les contrôles).
 - **Propriétaire** : le premier joueur qui déverrouille le téléphone (ou qui s'en sert, sans code) en devient propriétaire ; son nom s'affiche dans Réglages et sur « Ma fiche », avec sa **photo de profil** choisie dans la galerie.
 - **Une mémoire par appareil** : chaque téléphone (UUID) et chaque PC garde ses comptes, sa banque, ses photos et ses applis. Les sessions appartiennent à l'appareil, pas au joueur. Un téléphone copié en créatif est vierge.
-- **Écran vivant en main** (Forge et Fabric) : le téléphone tenu affiche son écran verrouillé (fond d'écran, heure, date, notifications) ; tenu droit, bras levé, en vue 3ᵉ personne. Avec le pack de ressources **Ultra** ([LaPapeterie-Packs](https://github.com/La-Papeterie/LaPapeterie-Packs)), l'écran tenu montre l'interface ouverte (application en cours), et les joueurs proches (64 blocs) voient le vrai écran du téléphone, envoyé une fois par seconde en petite image. Sinon (repli léger) : écran verrouillé chez soi, écran neutre (heure, date) chez les autres.
+- **Écran vivant en main** (Forge et Fabric) : le téléphone tenu affiche son écran verrouillé (fond d'écran, heure, date, notifications) ; tenu droit, bras levé, en vue 3ᵉ personne. Avec le pack de ressources **Réaliste** ([LaPapeterie-Packs](https://github.com/La-Papeterie/LaPapeterie-Packs)), l'écran tenu montre l'interface ouverte (application en cours), et les joueurs proches (64 blocs) voient le vrai écran du téléphone, envoyé une fois par seconde en petite image. Sinon (repli léger) : écran verrouillé chez soi, écran neutre (heure, date) chez les autres.
 - **Écran verrouillé** : morceau en cours (titre, artiste) avec précédent, lecture/pause et suivant.
 - **Écran d'accueil** : icônes **déplaçables** (appui long), **plusieurs pages** avec balayage gauche/droite.
 - **Première configuration** d'un téléphone neuf : installation de MineOS, présentation, thème, taille des icônes, texte en gras, connexion au compte MineMail.
@@ -283,7 +283,7 @@ Le calendrier du monde, l'heure et les saisons sont réglés dans La Papeterie -
 
 ### 🖼️ Qualité des textures
 
-Les textures sont en **64x64**. Les autres définitions (16x16 à 512x512) viennent des packs de ressources La Papeterie : dépôt [La-Papeterie/LaPapeterie-Packs](https://github.com/La-Papeterie/LaPapeterie-Packs), onglet Releases. Avec le pack **Ultra**, l'écran tenu montre l'interface ouverte et les joueurs proches voient le vrai écran du téléphone.
+Les textures sont en **64x64**. Les autres définitions (16x16 à 512x512) viennent des packs de ressources La Papeterie : dépôt [La-Papeterie/LaPapeterie-Packs](https://github.com/La-Papeterie/LaPapeterie-Packs), onglet Releases. Avec le pack **Réaliste**, l'écran tenu montre l'interface ouverte et les joueurs proches voient le vrai écran du téléphone.
 Pour repasser une texture ajoutée en 64x64 : `java tools/Upscale64.java .` (l'original est sauvegardé automatiquement dans le bon niveau).
 
 ## 🛠️ Compiler depuis les sources
