@@ -35,7 +35,7 @@ import java.util.Map;
  * L'écran est dessiné hors écran (quelques fois par seconde) puis posé sur la face avant du modèle.
  */
 public final class HeldPhoneScreen {
-    private static final int W = 150, H = 300, SCALE = 2;
+    private static final int W = 150, H = 300, SCALE = 4;
     /** 0 : écran du joueur (fond, notifications) ; 1 : écran neutre montré sur le téléphone des autres joueurs. */
     private static final ResourceLocation[] TEX = {new ResourceLocation(MinePhone.MODID, "dynamic/held_screen"),
             new ResourceLocation(MinePhone.MODID, "dynamic/held_screen_public")};
@@ -48,12 +48,21 @@ public final class HeldPhoneScreen {
     private static final Map<java.util.UUID, Remote> REMOTE = new HashMap<>();
     private static final Map<BakedModel, BakedModel> ORIGINAL = new HashMap<>();
     // Tranches de l'écran du modèle (coins arrondis) : x0, y0, x1, y1 en unités de modèle
-    private static final float[][] SLICES = {
-            {5.471f, 14.175f, 10.529f, 14.5f}, {5.471f, 1.5f, 10.529f, 1.825f},
-            {5.085f, 13.85f, 10.915f, 14.175f}, {5.085f, 1.825f, 10.915f, 2.15f},
-            {4.895f, 13.525f, 11.105f, 13.85f}, {4.895f, 2.15f, 11.105f, 2.475f},
-            {4.81f, 13.2f, 11.19f, 13.525f}, {4.81f, 2.475f, 11.19f, 2.8f},
-            {4.8f, 2.8f, 11.2f, 13.2f}};
+    private static final float[][] SLICES = slices();
+    /** Coins en vrai quart de cercle (rayon 1,3), finement découpés pour suivre l'arrondi du téléphone. */
+    private static float[][] slices() {
+        final int n = 28;
+        final float x0 = 4.8f, x1 = 11.2f, y0 = 1.5f, y1 = 14.5f, r = 1.3f, h = r / n;
+        float[][] out = new float[2 * n + 1][];
+        for (int k = 0; k < n; k++) {
+            float d = (k + 0.5f) * h;
+            float inset = r - (float) Math.sqrt(Math.max(0, r * r - (r - d) * (r - d)));
+            out[2 * k] = new float[]{x0 + inset, y1 - (k + 1) * h, x1 - inset, y1 - k * h};
+            out[2 * k + 1] = new float[]{x0 + inset, y0 + k * h, x1 - inset, y0 + (k + 1) * h};
+        }
+        out[2 * n] = new float[]{x0, y0 + r, x1, y1 - r};
+        return out;
+    }
     private static final float SX0 = 4.8f, SX1 = 11.2f, SY0 = 1.5f, SY1 = 14.5f, Z = 8.42f;
 
     private HeldPhoneScreen() {}
