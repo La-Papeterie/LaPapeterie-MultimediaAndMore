@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.5-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.6-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
@@ -129,7 +129,7 @@ Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia
 - **Autoradio des véhicules** : avec La Papeterie - Véhicules, les radios des véhicules MTS apparaissent aussi dans la liste et diffusent la musique en suivant le véhicule.
 
 ### 💻 Ordinateur, box et imprimante
-- **Ordinateur portable** à fenêtres : navigateurs **Edge** et **Chrome** (Wi-Fi requis), Photos (import depuis ton vrai PC, envoi vers le téléphone par Bluetooth), Bloc-notes, Paramètres (fond d'écran personnel, police), Lumi Studio et Gestion GPS.
+- **Ordinateur portable** à fenêtres : navigateurs **Navigateur** et **Chrome** (Wi-Fi requis), Photos (import depuis ton vrai PC, envoi vers le téléphone par Bluetooth), Bloc-notes, Paramètres (fond d'écran personnel, police), Lumi Studio et Gestion GPS.
 - **Box Internet** pour créer un réseau Wi-Fi local, **imprimante** pour les documents et photos.
 - Sites de rôle-play : messagerie, réseau social, banque, ANTS et services publics.
 
@@ -148,7 +148,7 @@ Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia
 ### 🎬 Cinéma, télévision et soirées
 
 #### 📺 Écrans, TV et médias
-- **SmartScreen** (écrans de cinéma et télévisions, multi-blocs) avec **OS intégré, applis et navigateur web** (Edge ou Chrome du joueur) : télécommande, réglages d'image et de son, sortie audio vers les enceintes.
+- **SmartScreen** (écrans de cinéma et télévisions, multi-blocs) avec **OS intégré, applis et navigateur web** (navigateur Chromium du joueur : Chrome, Edge, Brave, Opera, Vivaldi…) : télécommande, réglages d'image et de son, sortie audio vers les enceintes.
 - **Screen (vidéo DJ)** : écran vidéo pouvant afficher le flux vidéo lié à une platine DJ.
 - **Médiathèque du monde** : import et partage d'images, de vidéos et de fichiers audio compatibles (stockés dans `cinematv_media` dans le dossier du monde).
 - **Radio** et choix des sons diffusés par les enceintes.
@@ -212,7 +212,7 @@ Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia
 | Minecraft | Oui | 1.20.1 |
 | Fabric Loader + Fabric API | Oui | Loader 0.16+ (pas de version Forge) |
 | [La Papeterie - Temps](https://github.com/La-Papeterie/LaPapeterie-Temps) | **Oui** | Calendrier du monde, heure et saisons. |
-| Microsoft Edge ou Google Chrome | **Oui côté client** | Navigateur des écrans, téléphones et ordinateurs. MCEF n'est plus utilisé. |
+| Navigateur Chromium (Chrome, Edge, Brave, Opera / Opera GX, Vivaldi, Chromium) | **Oui côté client** | Navigateur des écrans, téléphones et ordinateurs : détecté automatiquement (dossiers habituels et registre Windows). Si rien n'est trouvé, écrire le chemin de l'exécutable dans `config/multimedia_navigateur.txt` (ou variable `MULTIMEDIA_BROWSER`). MCEF n'est plus utilisé. |
 | La Papeterie - Économie, Véhicules, FlenixRoads | Non | Intégrations facultatives (paiements, permis et amendes, GPS). |
 | Simple Voice Chat | Non | Appels et micro (serveur + clients). |
 | Xaero's Minimap | Non | Balises utilisables comme destinations GPS. |
@@ -236,7 +236,7 @@ Le PIN et le PUK sont associés à la carte et visibles dans son infobulle : tra
 - Connectez un ordinateur à un réseau Wi-Fi disponible dans sa portée (jusqu’à 40 blocs selon le code du mod).
 - Interagissez avec l’ordinateur pour ouvrir son interface et lancer les applications/sites intégrés.
 - Reliez ou utilisez une imprimante réseau depuis les fonctions prévues en jeu.
-- Le navigateur ouvre les sites internes du mod et le web, avec le navigateur Edge ou Chrome du joueur.
+- Le navigateur ouvre les sites internes du mod et le web, avec le navigateur Chromium du joueur.
 
 ## 🧩 Applications et intégrations
 
@@ -279,7 +279,7 @@ Le calendrier du monde, l'heure et les saisons sont réglés dans La Papeterie -
 - Les données téléphoniques du serveur sont sauvegardées dans les données du monde (`minephone.dat`).
 - Les fichiers de photos sont conservés dans `minephone_photos/` à côté des données du monde.
 - Les messages, photos et autres données peuvent être visibles ou accessibles par les joueurs concernés; utilisez le mod en connaissance de cause sur un serveur partagé.
-- Le contenu web passe par Edge ou Chrome côté client. La disponibilité des services externes et des pages dépend de leur accès réseau et de leurs conditions d’utilisation.
+- Le contenu web passe par un navigateur Chromium (Chrome, Edge, Brave, Opera, Vivaldi…) côté client. La disponibilité des services externes et des pages dépend de leur accès réseau et de leurs conditions d’utilisation.
 
 ### 🖼️ Qualité des textures
 

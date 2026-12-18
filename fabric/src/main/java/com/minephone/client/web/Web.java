@@ -15,7 +15,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
 /**
- * Remplace MCEF : on lance le Edge ou le Chrome installé sur le PC du joueur, sans fenêtre (headless),
+ * Remplace MCEF : on lance le navigateur Chromium installé (Chrome, Edge, Brave, Opera, Vivaldi, Chromium…) sur le PC du joueur, sans fenêtre (headless),
  * et on le pilote par le protocole DevTools. Le moteur reste donc celui du navigateur du joueur, toujours à jour.
  */
 public final class Web {
@@ -30,6 +30,7 @@ public final class Web {
     /** Prêt à créer des pages ? Lance le navigateur la première fois (en arrière-plan). */
     public static boolean isInitialized() {
         if (port > 0 && process != null && process.isAlive()) return true;
+        if (failed && System.currentTimeMillis() - failedAt > 60_000) failed = false; // nouvel essai (navigateur installé entre-temps)
         if (!failed && (process == null || !process.isAlive())) start(); // après une connexion : la fenêtre est fermée
         return false;
     }
@@ -62,7 +63,7 @@ public final class Web {
     public static synchronized void login(String url) {
         String exe = findBrowser();
         if (exe == null) return;
-        // Le navigateur caché doit être complètement fermé, sinon Edge lui passe la page (même profil) au lieu d'ouvrir une fenêtre
+        // Le navigateur caché doit être complètement fermé, sinon le navigateur lui passe la page (même profil) au lieu d'ouvrir une fenêtre
         if (process != null) {
             process.descendants().forEach(ProcessHandle::destroyForcibly);
             process.destroyForcibly();
@@ -108,28 +109,44 @@ public final class Web {
         }
     }
 
+    private static volatile long failedAt;
+
     private static synchronized void start() {
         if (process != null && process.isAlive() || failed) return;
-        String exe = findBrowser();
-        if (exe == null) {
-            failed = true;
-            MinePhone.LOGGER.warn("MinePhone : ni Edge ni Chrome trouvé, Internet indisponible");
+        var list = candidates();
+        if (list.isEmpty()) {
+            fail();
+            MinePhone.LOGGER.warn("MinePhone : aucun navigateur Chromium trouvé (Chrome, Edge, Brave, Opera, Vivaldi, Chromium), Internet indisponible. "
+                    + "Indique son chemin dans config/multimedia_navigateur.txt");
             return;
         }
         killLeftovers();
+        port = 0;
+        launch(list, 0);
+    }
+
+    private static void fail() {
+        failed = true;
+        failedAt = System.currentTimeMillis();
+    }
+
+    /** Lance le navigateur numéro idx ; s'il ne démarre pas, essaie le suivant. */
+    private static void launch(List<String> list, int idx) {
+        String exe = list.get(idx);
         try {
             Path dir = dir();
             Files.createDirectories(dir);
             Path portFile = dir.resolve("DevToolsActivePort");
             Files.deleteIfExists(portFile);
-            process = new ProcessBuilder(exe, "--headless=new", "--remote-debugging-port=0", "--remote-allow-origins=*",
+            Process pr = new ProcessBuilder(exe, "--headless=new", "--remote-debugging-port=0", "--remote-allow-origins=*",
                     "--user-data-dir=" + dir, "--autoplay-policy=no-user-gesture-required", "--no-first-run",
                     "--no-default-browser-check", "--disable-features=Translate,MediaRouter", "--hide-scrollbars", "--disable-gpu", "--disable-gpu-compositing", "--disable-features=UseSkiaRenderer", "about:blank")
                     .redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
-            Runtime.getRuntime().addShutdownHook(new Thread(() -> process.destroy()));
+            process = pr;
+            Runtime.getRuntime().addShutdownHook(new Thread(pr::destroy));
             Thread t = new Thread(() -> {
                 // Le navigateur écrit son port dans ce fichier quand il est prêt
-                for (int i = 0; i < 150 && port == 0; i++) {
+                for (int i = 0; i < 150 && port == 0 && pr.isAlive(); i++) {
                     try {
                         Thread.sleep(100);
                         if (Files.exists(portFile)) {
@@ -141,29 +158,100 @@ public final class Web {
                     } catch (Exception ignored) {}
                 }
                 if (port == 0) {
-                    failed = true;
+                    pr.destroyForcibly();
                     MinePhone.LOGGER.warn("MinePhone : le navigateur {} n'a pas démarré", exe);
-                } else MinePhone.LOGGER.info("MinePhone : navigateur {} prêt (port {})", exe, port);
+                    if (idx + 1 < list.size()) launch(list, idx + 1);
+                    else fail();
+                } else {
+                    chosen = exe;
+                    MinePhone.LOGGER.info("MinePhone : navigateur {} prêt (port {})", exe, port);
+                }
             }, "MinePhone-Web");
             t.setDaemon(true);
             t.start();
         } catch (Exception e) {
-            failed = true;
-            MinePhone.LOGGER.warn("MinePhone : lancement du navigateur impossible", e);
+            MinePhone.LOGGER.warn("MinePhone : lancement du navigateur {} impossible", exe, e);
+            if (idx + 1 < list.size()) launch(list, idx + 1);
+            else fail();
         }
     }
 
+    /** Navigateur qui a démarré (utilisé aussi pour la fenêtre de connexion). */
+    private static volatile String chosen;
+
     private static String findBrowser() {
+        if (chosen != null) return chosen;
+        var l = candidates();
+        return l.isEmpty() ? null : l.get(0);
+    }
+
+    /**
+     * Navigateurs Chromium installés, dans l'ordre d'essai : chemin choisi par le joueur
+     * (fichier config/multimedia_navigateur.txt, ou variable MULTIMEDIA_BROWSER), puis Chrome, Edge, Brave, Opera, Vivaldi, Chromium
+     * (dossiers habituels, puis registre Windows « App Paths »).
+     */
+    static List<String> candidates() {
+        var out = new java.util.LinkedHashSet<String>();
+        String custom = System.getenv("MULTIMEDIA_BROWSER");
+        try {
+            Path cfg = net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("multimedia_navigateur.txt");
+            if (Files.exists(cfg)) {
+                for (String line : Files.readAllLines(cfg, StandardCharsets.UTF_8)) {
+                    line = line.trim();
+                    if (!line.isEmpty() && !line.startsWith("#")) { custom = line; break; }
+                }
+            }
+        } catch (Throwable ignored) {}
+        if (custom != null && !custom.isBlank()) {
+            String c = custom.trim().replace("\"", "");
+            if (new File(c).canExecute()) out.add(c);
+            else MinePhone.LOGGER.warn("MinePhone : navigateur choisi introuvable : {}", c);
+        }
         String la = System.getenv("LOCALAPPDATA"), pf = System.getenv("ProgramFiles"), pf86 = System.getenv("ProgramFiles(x86)");
-        String[] c = {
-                pf86 + "\\Microsoft\\Edge\\Application\\msedge.exe", pf + "\\Microsoft\\Edge\\Application\\msedge.exe",
-                pf + "\\Google\\Chrome\\Application\\chrome.exe", pf86 + "\\Google\\Chrome\\Application\\chrome.exe",
-                la + "\\Google\\Chrome\\Application\\chrome.exe",
+        String[] win = {
+                "Google\\Chrome\\Application\\chrome.exe", "Microsoft\\Edge\\Application\\msedge.exe",
+                "BraveSoftware\\Brave-Browser\\Application\\brave.exe", "Vivaldi\\Application\\vivaldi.exe",
+                "Chromium\\Application\\chrome.exe", "Opera\\opera.exe", "Opera GX\\opera.exe", "Opera\\launcher.exe", "Opera GX\\launcher.exe"};
+        for (String rel : win) {
+            for (String root : new String[]{pf, pf86, la, la == null ? null : la + "\\Programs"}) {
+                if (root == null) continue;
+                File f = new File(root + "\\" + rel);
+                if (f.canExecute()) out.add(f.getPath());
+            }
+        }
+        if (System.getProperty("os.name", "").toLowerCase().contains("win")) {
+            for (String exe : new String[]{"chrome.exe", "msedge.exe", "brave.exe", "vivaldi.exe", "opera.exe", "chromium.exe"}) {
+                for (String hive : new String[]{"HKCU", "HKLM"}) {
+                    String p = regAppPath(hive, exe);
+                    if (p != null && new File(p).canExecute()) out.add(p);
+                }
+            }
+        }
+        for (String s : new String[]{
                 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
                 "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
-                "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/microsoft-edge", "/usr/bin/chromium",
-                "/usr/bin/chromium-browser", "/snap/bin/chromium"};
-        for (String s : c) if (s != null && !s.startsWith("null") && new File(s).canExecute()) return s;
+                "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+                "/Applications/Vivaldi.app/Contents/MacOS/Vivaldi", "/Applications/Opera.app/Contents/MacOS/Opera",
+                "/Applications/Chromium.app/Contents/MacOS/Chromium",
+                "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/microsoft-edge", "/usr/bin/brave-browser",
+                "/usr/bin/vivaldi", "/usr/bin/opera", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/snap/bin/chromium"}) {
+            if (new File(s).canExecute()) out.add(s);
+        }
+        return new java.util.ArrayList<>(out);
+    }
+
+    /** Chemin d'un programme dans le registre Windows (HKxx\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\<exe>). */
+    private static String regAppPath(String hive, String exe) {
+        try {
+            Process p = new ProcessBuilder("reg", "query",
+                    hive + "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\" + exe, "/ve").redirectErrorStream(true).start();
+            String o = new String(p.getInputStream().readAllBytes(), java.nio.charset.Charset.defaultCharset());
+            p.waitFor(5, java.util.concurrent.TimeUnit.SECONDS);
+            for (String line : o.split("\\R")) {
+                int i = line.indexOf("REG_SZ");
+                if (i >= 0) return line.substring(i + 6).trim().replace("\"", "");
+            }
+        } catch (Exception ignored) {}
         return null;
     }
 }

@@ -223,14 +223,14 @@ public class BrowserApp extends App {
         // Zone navigateur (clics transmis à Chromium)
         os.hit(bx, by, bw, bh, () -> {});
         renderCast(g, mx, my);
-        // Google refuse les navigateurs pilotés : connexion dans une vraie fenêtre Edge/Chrome, même profil
+        // Google refuse les navigateurs pilotés : connexion dans une vraie fenêtre du navigateur, même profil
         String cu = browser == null ? null : browser.getURL();
         if (com.minephone.client.web.Web.loggingIn()) {
             Ui.roundRect(g, x + 6, y + h - 56, w - 12, 18, 9, 0xEE1C1C1E);
             Ui.fit(g, "Connecte-toi dans la fenêtre, puis ferme-la", x + w / 2f, y + h - 51, w - 20, 1f, 0xFFFFFFFF, true);
         } else if (cu != null && cu.contains("accounts.google.com")) {
             Ui.roundRect(g, x + 6, y + h - 56, w - 12, 18, 9, Ui.BLUE);
-            Ui.fit(g, "Connexion bloquée ? Ouvrir dans Edge", x + w / 2f, y + h - 51, w - 20, 1f, 0xFFFFFFFF, true);
+            Ui.fit(g, "Connexion bloquée ? Ouvrir dans le navigateur", x + w / 2f, y + h - 51, w - 20, 1f, 0xFFFFFFFF, true);
             os.hit(x + 6, y + h - 56, w - 12, 18, () -> {
                 com.minephone.client.web.Web.login(cu);
                 close();
@@ -411,7 +411,7 @@ public class BrowserApp extends App {
     /** Appelé par l'écran avant les zones cliquables. */
     public boolean press(double mx, double my, int button) {
         if (!inside(mx, my)) return false;
-        // Bouton « Ouvrir dans Edge » posé sur la page : il passe avant le clic dans la page
+        // Bouton « Ouvrir dans le navigateur » posé sur la page : il passe avant le clic dans la page
         String cu = browser.getURL();
         if (cu != null && cu.contains("accounts.google.com") && !com.minephone.client.web.Web.loggingIn()
                 && mx >= x + 6 && mx < x + w - 6 && my >= y + h - 56 && my < y + h - 38) {

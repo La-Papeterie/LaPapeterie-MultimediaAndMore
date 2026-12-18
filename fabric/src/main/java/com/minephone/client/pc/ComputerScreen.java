@@ -466,7 +466,7 @@ public class ComputerScreen extends Screen {
                 g.fill(ix + 8, iy + 14, ix + 14, iy + 20, 0xFFFFFFFF);
                 Pc.scaled(g, "↗", ix + 9, iy + 14, 0.6f, 0xFF0067C0);
             }
-            String name = browser ? "Edge" : d.getString("name");
+            String name = browser ? "Navigateur" : d.getString("name");
             int ly = iy + 24;
             for (String l : Pc.wrap(name, 46)) {
                 if (ly > iy + 34) break;
@@ -582,7 +582,7 @@ public class ComputerScreen extends Screen {
             g.fillGradient(mxs + 3, mys + 1, mxs + mw - 3, mys + 40, (Pc.accent() & 0xFFFFFF) | 0x22000000, 0);
             Pc.outline(g, mxs, mys, mw, mh, dark() ? 0x30FFFFFF : 0x20000000);
             Pc.text(g, "Épinglé", mxs + 14, mys + 12, fg());
-            String[][] apps = {{"browser", "Edge"}, {"chrome", "Chrome"}, {"settings", "Paramètres"}, {"notepad", "Bloc-notes"},
+            String[][] apps = {{"browser", "Navigateur"}, {"chrome", "Chrome"}, {"settings", "Paramètres"}, {"notepad", "Bloc-notes"},
                     {"photos", "Photos"}, {"bank", "CréditCraft"}, {"gps", "Gestion GPS"}, {"lumi", "Lumi Studio"}};
             for (int i = 0; i < apps.length; i++) {
                 int ax = mxs + 14 + (i % 5) * ((mw - 28) / 5), ay = mys + 28 + (i / 5) * 40;

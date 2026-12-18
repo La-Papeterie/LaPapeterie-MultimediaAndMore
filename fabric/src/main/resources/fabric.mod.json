@@ -3,7 +3,7 @@
   "id": "multimedia",
   "version": "${version}",
   "name": "La Papeterie - Multimédia and More",
-  "description": "Téléphones, ordinateurs, télévisions et écrans de cinéma, avec un vrai navigateur web (Edge ou Chrome du joueur).",
+  "description": "Téléphones, ordinateurs, télévisions et écrans de cinéma, avec un vrai navigateur web (navigateur Chromium du joueur : Chrome, Edge, Brave, Opera…).",
   "authors": [
     "Bready"
   ],
