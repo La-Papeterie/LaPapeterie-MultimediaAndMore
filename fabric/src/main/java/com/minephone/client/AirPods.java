@@ -72,13 +72,11 @@ public final class AirPods {
         sent = false;
     }
 
-    private static final net.minecraft.resources.ResourceLocation TEX = new net.minecraft.resources.ResourceLocation(MinePhone.MODID, "textures/item/airpods.png");
-    /** Zone blanche de la texture (coque des AirPods). */
-    private static final float U = 30 / 64f, V = 40 / 64f;
+    private static final net.minecraft.resources.ResourceLocation TEX = new net.minecraft.resources.ResourceLocation(MinePhone.MODID, "textures/entity/airpods_worn.png");
 
     /** Pavé en pixels (1/16) : coordonnées de la tête, y vers le bas. */
     private static void box(PoseStack ps, com.mojang.blaze3d.vertex.VertexConsumer vc, int light,
-                            float x0, float y0, float z0, float x1, float y1, float z1) {
+                            float x0, float y0, float z0, float x1, float y1, float z1, int cu, int cv) {
         var m = ps.last().pose();
         var n = ps.last().normal();
         float s = 1 / 16f;
@@ -90,10 +88,15 @@ public final class AirPods {
                 {x1, y0, z0, x1, y0, z1, x1, y1, z1, x1, y1, z0, 1, 0, 0},
                 {x0, y0, z1, x1, y0, z1, x1, y0, z0, x0, y0, z0, 0, -1, 0},
                 {x0, y1, z0, x1, y1, z0, x1, y1, z1, x0, y1, z1, 0, 1, 0}};
-        for (float[] q : f)
+        int fi = 0;
+        for (float[] q : f) {
+            float u0 = (cu + fi % 4) * 0.25f + 0.004f, v0 = (cv + fi / 4) * 0.25f + 0.004f, u1 = u0 + 0.25f - 0.008f, v1 = v0 + 0.25f - 0.008f;
+            float[] us = {u0, u1, u1, u0}, vs = {v0, v0, v1, v1};
+            fi++;
             for (int i = 0; i < 4; i++)
-                vc.vertex(m, q[i * 3], q[i * 3 + 1], q[i * 3 + 2]).color(255, 255, 255, 255).uv(U, V)
+                vc.vertex(m, q[i * 3], q[i * 3 + 1], q[i * 3 + 2]).color(255, 255, 255, 255).uv(us[i], vs[i])
                         .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, q[12], q[13], q[14]).endVertex();
+        }
     }
 
     /** Couche de rendu : les écouteurs sur la tête du joueur. */
@@ -113,8 +116,8 @@ public final class AirPods {
             for (float side : new float[]{-1, 1}) {
                 // Coque dans l'oreille (dépasse de la tête, donc visible même sous un casque) et tige vers le bas.
                 float a = side * 3.9f, b = side * 5.5f, c = side * 4.5f, d = side * 5.3f;
-                box(ps, vc, light, Math.min(a, b), -4.8f, -1.3f, Math.max(a, b), -2.6f, 1.1f);
-                box(ps, vc, light, Math.min(c, d), -2.6f, -0.7f, Math.max(c, d), 1.2f, 0.5f);
+                box(ps, vc, light, Math.min(a, b), -4.8f, -1.3f, Math.max(a, b), -2.6f, 1.1f, 0, 0);
+                box(ps, vc, light, Math.min(c, d), -2.6f, -0.7f, Math.max(c, d), 1.2f, 0.5f, 0, 2);
             }
             ps.popPose();
         }
