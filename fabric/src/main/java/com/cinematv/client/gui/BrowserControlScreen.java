@@ -62,9 +62,7 @@ public class BrowserControlScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("Accueil"), b -> minecraft.setScreen(parent))
                 .bounds(x += 22, 2, 50, 20).build());
         x += 54;
-        addRenderableWidget(Button.builder(Component.literal("Compte"), b -> minecraft.setScreen(new AccountScreen(this, this::browser)))
-                .bounds(width - 100, 2, 56, 20).build());
-        urlBox = new EditBox(font, x, 4, width - x - 104, 16, Component.literal("URL"));
+        urlBox = new EditBox(font, x, 4, width - x - 44, 16, Component.literal("URL"));
         urlBox.setMaxLength(ScreenBlockEntity.MAX_URL);
         urlBox.setValue(be.getUrl());
         addRenderableWidget(urlBox);
