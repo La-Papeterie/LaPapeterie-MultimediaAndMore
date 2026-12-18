@@ -1,5 +1,7 @@
 package com.cinematv.client;
 
+import com.cinematv.block.NamedDevice;
+
 import com.minephone.client.web.Web;
 import com.minephone.client.web.WebBrowser;
 import com.cinematv.CinemaTV;
@@ -285,10 +287,21 @@ public final class BrowserManager {
         return entries.entrySet();
     }
 
+    /** Identifiant stable d'une télé : serveur (ou monde solo), dimension et position. */
+    private static String tvProfile(ScreenBlockEntity s) {
+        var mc = Minecraft.getInstance();
+        String where = mc.getCurrentServer() != null ? mc.getCurrentServer().ip
+                : mc.getSingleplayerServer() != null ? "solo_" + mc.getSingleplayerServer().getWorldData().getLevelName() : "inconnu";
+        var p = s.getBlockPos();
+        return where + "_" + s.getLevel().dimension().location().getPath() + "_" + p.getX() + "_" + p.getY() + "_" + p.getZ();
+    }
+
     private Entry create(BrowserHost h, Key key) {
         int[] res = resolution(h);
         String url = MediaUrls.resolve(h.browserUrl());
-        WebBrowser browser = Web.createBrowser(url, false, res[0], res[1]);
+        // Une télé = sa propre identité YouTube (association avec les téléphones), gardée d'une partie à l'autre
+        WebBrowser browser = h instanceof ScreenBlockEntity s ? Web.createBrowser(url, res[0], res[1], tvProfile(s)) : Web.createBrowser(url, false, res[0], res[1]);
+        if (h instanceof ScreenBlockEntity s) browser.setTvName(NamedDevice.displayName(s.getLevel(), s.getBlockPos()));
         ResourceLocation tex = new ResourceLocation(CinemaTV.MODID, "browser/" + textureCounter++);
         Minecraft.getInstance().getTextureManager().register(tex, new BrowserTexture(browser.getRenderer()));
         captureAudio(browser);
@@ -297,6 +310,7 @@ public final class BrowserManager {
     }
 
     private void sync(Entry e, BrowserHost h) {
+        if (h instanceof ScreenBlockEntity s && tick % 40 == 0) e.browser.setTvName(NamedDevice.displayName(s.getLevel(), s.getBlockPos())); // renommée
         if (!h.browserUrl().equals(e.loadedUrl)) {
             e.loadedUrl = h.browserUrl();
             e.browser.loadURL(MediaUrls.resolve(e.loadedUrl));

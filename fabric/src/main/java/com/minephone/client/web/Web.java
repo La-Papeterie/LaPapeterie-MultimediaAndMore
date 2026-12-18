@@ -55,6 +55,12 @@ public final class Web {
         return new WebBrowser(port, url, w, h);
     }
 
+    /** Onglet dans un espace à lui (stockage, cookies), retrouvé d'une partie à l'autre grâce à {@code profile}. */
+    public static WebBrowser createBrowser(String url, int w, int h, String profile) {
+        if (!isInitialized()) throw new IllegalStateException("navigateur pas encore prêt");
+        return new WebBrowser(port, url, w, h, profile);
+    }
+
     /**
      * Connexion à un compte (Google…) : ces sites refusent un navigateur piloté. On ferme le navigateur caché
      * et on ouvre une vraie fenêtre sur le même profil ; le joueur s'y connecte lui-même, et en la fermant,

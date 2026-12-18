@@ -54,7 +54,7 @@ public class RemoteScreen extends Screen {
         key(x + 8, ry + 18, 38, 15, "VOL+", 0xFF2A2A2A, () -> volume(1));
         key(x + 50, ry + 18, 38, 15, "VOL-", 0xFF2A2A2A, () -> volume(-1));
         key(x + 8, ry + 40, 38, 13, "PAPEFLIX", 0xFFE50914, () -> go("tvos:papeflix"));
-        key(x + 50, ry + 40, 38, 13, "YouTube", 0xFFFFFFFF, () -> go("https://www.youtube.com"));
+        key(x + 50, ry + 40, 38, 13, "YouTube", 0xFFFFFFFF, () -> go("https://www.youtube.com/tv"));
         key(x + 8, ry + 56, 38, 13, "Twitch", 0xFF9146FF, () -> go("https://www.twitch.tv"));
         key(x + 50, ry + 56, 38, 13, "Accueil", 0xFF1565C0, () -> go("tvos:home"));
     }
@@ -90,11 +90,19 @@ public class RemoteScreen extends Screen {
     }
 
     /** Retour : menu précédent de l'OS ; une vidéo Papeflix revient au catalogue ; une page web recule, sinon accueil. */
+    /** Écran d'accueil de YouTube TV : là, Retour ramène à l'OS au lieu de la page. */
+    private String lastYtBack() {
+        var e = entry();
+        String u = e == null ? null : e.browser.getURL();
+        return u != null && u.matches(".*youtube\\.com/tv/?(#/?)?(browse.*)?$") ? "tv" : "";
+    }
+
     private void back() {
         var e = entry();
         if (e == null) return;
         if (onOs()) com.cinematv.client.TvOs.key(e, "back");
         else if (be.getUrl().startsWith("media:")) go("tvos:papeflix");
+        else if (be.getUrl().contains("youtube.com/tv") && !"tv".equals(lastYtBack())) webKey(GLFW.GLFW_KEY_ESCAPE); // YouTube TV gère son propre « retour »
         else if (e.browser.canGoBack()) e.browser.goBack();
         else go("tvos:home");
     }

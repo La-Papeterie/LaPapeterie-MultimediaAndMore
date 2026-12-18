@@ -24,7 +24,7 @@ public class TvOsScreen extends Screen {
     private record App(String name, int color, String url) {}
 
     private static final App[] APPS = {
-            new App("YouTube", 0xFFE62117, "https://www.youtube.com"),
+            new App("YouTube", 0xFFE62117, "https://www.youtube.com/tv"),
             new App("Twitch", 0xFF9146FF, "https://www.twitch.tv"),
             new App("Dailymotion", 0xFF0066DC, "https://www.dailymotion.com"),
             new App("Navigateur", 0xFF2E7D32, "https://www.google.com"),
@@ -122,7 +122,7 @@ public class TvOsScreen extends Screen {
 
     private void togglePower() {
         boolean on = !be.isPowered();
-        String url = be.getUrl().isEmpty() ? "https://www.youtube.com" : be.getUrl();
+        String url = be.getUrl().isEmpty() ? "https://www.youtube.com/tv" : be.getUrl();
         ClientHooks.send(be, on ? url : be.getUrl(), be.getWidth(), be.getHeight(), be.getVolume(), on);
         onClose();
     }

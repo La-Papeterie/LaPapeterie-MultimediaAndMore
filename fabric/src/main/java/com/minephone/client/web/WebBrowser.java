@@ -34,17 +34,158 @@ public class WebBrowser implements Page {
     private final List<String> queue = new ArrayList<>();
     private volatile WebSocket ws;
     private volatile String targetId, url;
-    private volatile boolean closed, canBack;
+    private volatile boolean closed, closing, canBack;
     private int w, h;
     private final int port;
     private final Renderer renderer = new Renderer();
     private int buttons;
 
-    WebBrowser(int port, String start, int w, int h) {
+    // ------------------------------------------------------------ profil isolé (une télé = une identité YouTube)
+
+    private final String profile;
+    private volatile String contextId;
+    private volatile Cdp browserLink;
+    private volatile java.util.concurrent.ScheduledFuture<?> saver;
+    private static final java.util.concurrent.ScheduledExecutorService TIMER = java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "MinePhone-Web-Profils");
+        t.setDaemon(true);
+        return t;
+    });
+
+    /** Petite connexion DevTools au navigateur entier (création d'espaces isolés, cookies). */
+    private static final class Cdp implements WebSocket.Listener {
+        final AtomicInteger ids = new AtomicInteger();
+        final Map<Integer, Consumer<JsonObject>> replies = new ConcurrentHashMap<>();
+        final StringBuilder buf = new StringBuilder();
+        volatile WebSocket ws;
+
+        void send(String method, JsonObject params, Consumer<JsonObject> reply) {
+            int id = ids.incrementAndGet();
+            if (reply != null) replies.put(id, reply);
+            JsonObject m = new JsonObject();
+            m.addProperty("id", id);
+            m.addProperty("method", method);
+            m.add("params", params == null ? new JsonObject() : params);
+            ws.sendText(m.toString(), true);
+        }
+
+        @Override
+        public CompletionStage<?> onText(WebSocket s, CharSequence data, boolean last) {
+            buf.append(data);
+            if (last) {
+                try {
+                    JsonObject m = JsonParser.parseString(buf.toString()).getAsJsonObject();
+                    if (m.has("id")) {
+                        var r = replies.remove(m.get("id").getAsInt());
+                        if (r != null) r.accept(m.has("result") ? m.getAsJsonObject("result") : new JsonObject());
+                    }
+                } catch (Throwable ignored) {}
+                buf.setLength(0);
+            }
+            s.request(1);
+            return null;
+        }
+    }
+
+    private java.nio.file.Path profileFile() {
+        return java.nio.file.Path.of(System.getProperty("user.home"), ".minephone", "web", "tv", profile.replaceAll("[^A-Za-z0-9_.-]", "_") + ".json");
+    }
+
+    private JsonObject readProfile() {
+        try {
+            return JsonParser.parseString(java.nio.file.Files.readString(profileFile())).getAsJsonObject();
+        } catch (Exception e) {
+            return new JsonObject();
+        }
+    }
+
+    /**
+     * Sauve l'identité de la télé : stockage local de YouTube (association avec les téléphones) et cookies (compte).
+     * L'espace isolé d'Edge s'efface à la fermeture : on le recrée à partir de ce fichier.
+     */
+    private void saveProfile(Runnable then) {
+        Cdp b = browserLink;
+        if (b == null || contextId == null) {
+            if (then != null) then.run();
+            return;
+        }
+        JsonObject data = readProfile();
+        Runnable cookies = () -> b.send("Storage.getCookies", o("browserContextId", contextId), r -> {
+            if (r.has("cookies")) data.add("cookies", r.get("cookies"));
+            try {
+                java.nio.file.Files.createDirectories(profileFile().getParent());
+                java.nio.file.Files.writeString(profileFile(), data.toString());
+            } catch (Exception e) {
+                MinePhone.LOGGER.warn("MinePhone : profil de télé non sauvé", e);
+            }
+            if (then != null) then.run();
+        });
+        if (url != null && url.contains("youtube.com") && ws != null)
+            send("Runtime.evaluate", o("expression", "JSON.stringify(Object.assign({},localStorage))", "returnByValue", true), r -> {
+                try {
+                    data.add("ls", JsonParser.parseString(r.getAsJsonObject("result").get("value").getAsString()));
+                } catch (Exception ignored) {}
+                cookies.run();
+            });
+        else cookies.run();
+    }
+
+    /** Remet le stockage local de YouTube avant que ses scripts ne démarrent. */
+    private static String restoreJs(JsonObject ls) {
+        return "(()=>{if(location.hostname!=='www.youtube.com'||sessionStorage.__mmR)return;sessionStorage.__mmR=1;const d=" + ls
+                + ";for(const k in d)try{localStorage.setItem(k,d[k])}catch(e){}})()";
+    }
+
+    /** Télé : onglet dans son propre espace Edge (stockage et cookies à part), sous le nom du joueur pour YouTube. */
+    WebBrowser(int port, String start, int w, int h, String profile) {
         this.port = port;
         this.w = w;
         this.h = h;
         this.url = start;
+        this.profile = profile;
+        if (profile == null) {
+            openDefault(start);
+            return;
+        }
+        Web.HTTP.sendAsync(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/json/version")).build(), HttpResponse.BodyHandlers.ofString())
+                .thenCompose(r -> {
+                    Cdp b = new Cdp();
+                    return Web.HTTP.newWebSocketBuilder().buildAsync(URI.create(JsonParser.parseString(r.body()).getAsJsonObject()
+                            .get("webSocketDebuggerUrl").getAsString()), b).thenApply(s -> {
+                        b.ws = s;
+                        return b;
+                    });
+                }).thenAccept(b -> {
+                    browserLink = b;
+                    JsonObject saved = readProfile();
+                    b.send("Target.createBrowserContext", o("disposeOnDetach", true), ctx -> {
+                        contextId = ctx.get("browserContextId").getAsString();
+                        if (saved.has("cookies")) {
+                            JsonObject p = new JsonObject();
+                            p.add("cookies", saved.get("cookies"));
+                            p.addProperty("browserContextId", contextId);
+                            b.send("Storage.setCookies", p, null);
+                        }
+                        if (saved.has("ls")) send("Page.addScriptToEvaluateOnNewDocument", o("source", restoreJs(saved.getAsJsonObject("ls"))));
+                        b.send("Target.createTarget", o("url", "about:blank", "browserContextId", contextId), t -> {
+                            targetId = t.get("targetId").getAsString();
+                            Web.HTTP.newWebSocketBuilder().buildAsync(URI.create("ws://127.0.0.1:" + port + "/devtools/page/" + targetId), new Listener())
+                                    .thenAccept(this::connected);
+                            // l'adresse s'ouvre dans connected(), après l'UA
+                            saver = TIMER.scheduleAtFixedRate(() -> saveProfile(null), 30, 30, java.util.concurrent.TimeUnit.SECONDS);
+                        });
+                    });
+                }).exceptionally(t -> {
+                    MinePhone.LOGGER.warn("MinePhone : espace de télé impossible à ouvrir", t);
+                    return null;
+                });
+    }
+
+    WebBrowser(int port, String start, int w, int h) {
+        this(port, start, w, h, null);
+    }
+
+    private void openDefault(String start) {
         String u = "http://127.0.0.1:" + port + "/json/new?" + URLEncoder.encode("about:blank", StandardCharsets.UTF_8); // l'adresse s'ouvre après l'UA (voir connected) : sinon YouTube Music voit « HeadlessChrome »
         Web.HTTP.sendAsync(HttpRequest.newBuilder(URI.create(u)).PUT(HttpRequest.BodyPublishers.noBody()).build(), HttpResponse.BodyHandlers.ofString())
                 .thenAccept(r -> {
@@ -151,8 +292,8 @@ public class WebBrowser implements Page {
                 JsonObject f = p.getAsJsonObject("frame");
                 if (!f.has("parentId")) {
                     String nu = f.get("url").getAsString();
-                    if (Web.wantsDesktop(nu) != lastDeskUa) pickUa(nu);
-                    boolean change = nu.contains("netflix.com") != desk();
+                    if (Web.wantsDesktop(nu) != lastDeskUa || tv(nu) != tv(url)) pickUa(nu);
+                    boolean change = wide(nu) != desk();
                     url = nu;
                     if (change) {
                         pickUa(nu);
@@ -197,7 +338,16 @@ public class WebBrowser implements Page {
     }
 
     private boolean desk() {
-        return url != null && url.contains("netflix.com");
+        return wide(url);
+    }
+
+    /** Sites servis en grand format : Netflix (version PC) et YouTube TV (interface des télés). */
+    private static boolean wide(String u) {
+        return u != null && (u.contains("netflix.com") || tv(u));
+    }
+
+    private static boolean tv(String u) {
+        return u != null && u.contains("youtube.com/tv");
     }
 
     /** Netflix : page large comme sur un PC (sinon il réclame son appli), réduite ensuite à la taille de l'écran. */
@@ -230,9 +380,28 @@ public class WebBrowser implements Page {
     private static final String DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/@V@.0.0.0 Safari/537.36";
     private String ua;
     private boolean lastDeskUa;
+    /** YouTube n'ouvre son interface télé (youtube.com/tv) qu'à une télé connectée : on s'annonce comme telle. */
+    // Format Cobalt (moteur des applis YouTube TV) : la fin « (marque, modèle, connexion) » donne le nom vu au moment du Cast.
+    // Si YouTube le refuse, revenir à : "Mozilla/5.0 (SMART-TV; LINUX; Tizen 6.5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 TV Safari/537.36"
+    private static final String TV = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 "
+            + "Cobalt/25.lts.1 (unlike Gecko) v8/8.8.278.17-jit gles Starboard/15, LaPapeterie_TV_CinemaTV_2026/1.0 (La Papeterie, CinemaTV, Wired)";
+    private String tvName = "CinemaTV";
+
+    /** Nom de la télé tel qu'il apparaît dans le menu Cast des téléphones. */
+    public void setTvName(String name) {
+        String n = name == null || name.isBlank() ? "CinemaTV" : name.replaceAll("[(),;]", " ").strip();
+        if (n.equals(tvName)) return;
+        tvName = n;
+        if (tv(url)) pickUa(url);
+    }
 
     /** UA de Chrome (PC pour les sites qui l'exigent ou sans UA imposé, sinon celui du téléphone), à la vraie version, avec ses brands. */
     private void pickUa(String u) {
+        if (tv(u)) { // interface télé de YouTube : identité de télé, au nom de l'écran
+            lastDeskUa = false;
+            send("Emulation.setUserAgentOverride", o("userAgent", TV.replace("CinemaTV, Wired", tvName + ", Wired"), "acceptLanguage", "fr-FR,fr"));
+            return;
+        }
         boolean desk = ua == null || Web.wantsDesktop(u);
         lastDeskUa = Web.wantsDesktop(u);
         String major = Web.chromeMajor();
@@ -295,7 +464,7 @@ public class WebBrowser implements Page {
     }
 
     public void loadURL(String u) {
-        boolean change = u != null && u.contains("netflix.com") != desk();
+        boolean change = wide(u) != desk();
         url = u;
         pickUa(u);
         if (change) {
@@ -339,12 +508,23 @@ public class WebBrowser implements Page {
     }
 
     public void close() {
-        if (closed) return;
-        closed = true;
-        if (ws != null) ws.abort();
-        if (targetId != null)
-            Web.HTTP.sendAsync(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/json/close/" + targetId)).build(),
-                    HttpResponse.BodyHandlers.discarding());
+        if (closed || closing) return;
+        closing = true;
+        if (saver != null) saver.cancel(false);
+        var done = new java.util.concurrent.atomic.AtomicBoolean();
+        Runnable finish = () -> {
+            if (done.getAndSet(true)) return;
+            closed = true;
+            if (ws != null) ws.abort();
+            if (targetId != null)
+                Web.HTTP.sendAsync(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/json/close/" + targetId)).build(),
+                        HttpResponse.BodyHandlers.discarding());
+            Cdp b = browserLink;
+            if (b != null && b.ws != null) b.ws.abort();
+        };
+        // Télé : on sauve son identité avant d'effacer son espace (la fermeture du lien l'efface) ; 3 s au plus
+        saveProfile(finish);
+        TIMER.schedule(finish, 3, java.util.concurrent.TimeUnit.SECONDS);
         renderer.release();
     }
 
