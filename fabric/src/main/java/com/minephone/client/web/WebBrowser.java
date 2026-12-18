@@ -145,6 +145,7 @@ public class WebBrowser implements Page {
                 JsonObject f = p.getAsJsonObject("frame");
                 if (!f.has("parentId")) {
                     String nu = f.get("url").getAsString();
+                    if (Web.wantsDesktop(nu) != lastDeskUa) pickUa(nu);
                     boolean change = nu.contains("netflix.com") != desk();
                     url = nu;
                     if (change) {
@@ -220,13 +221,34 @@ public class WebBrowser implements Page {
     }
 
     /** Netflix refuse sa version mobile (« c'est mieux avec l'application ») : là, on se présente en navigateur de PC. */
-    private static final String DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0";
+    private static final String DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/@V@.0.0.0 Safari/537.36";
     private String ua;
+    private boolean lastDeskUa;
 
+    /** UA de Chrome (PC pour les sites qui l'exigent ou sans UA imposé, sinon celui du téléphone), à la vraie version, avec ses brands. */
     private void pickUa(String u) {
-        if (ua == null) return;
-        boolean desk = u != null && u.contains("netflix.com");
-        send("Emulation.setUserAgentOverride", o("userAgent", desk ? DESKTOP : ua));
+        boolean desk = ua == null || Web.wantsDesktop(u);
+        lastDeskUa = Web.wantsDesktop(u);
+        String major = Web.chromeMajor();
+        JsonObject brands = new JsonObject();
+        JsonArray list = new JsonArray();
+        for (String[] b : new String[][]{{"Chromium", major}, {"Google Chrome", major}, {"Not_A Brand", "24"}}) {
+            JsonObject e = new JsonObject();
+            e.addProperty("brand", b[0]);
+            e.addProperty("version", b[1]);
+            list.add(e);
+        }
+        JsonObject meta = new JsonObject();
+        meta.add("brands", list);
+        meta.addProperty("fullVersion", Web.chromeFull);
+        meta.addProperty("platform", desk ? "Windows" : "Android");
+        meta.addProperty("platformVersion", desk ? "10.0.0" : "14.0.0");
+        meta.addProperty("architecture", desk ? "x86" : "");
+        meta.addProperty("model", desk ? "" : "Pixel 8");
+        meta.addProperty("mobile", !desk);
+        JsonObject p = o("userAgent", desk ? DESKTOP.replace("@V@", major) : ua.replaceAll("Chrome/\\d+", "Chrome/" + major), "acceptLanguage", "fr-FR,fr");
+        p.add("userAgentMetadata", meta);
+        send("Emulation.setUserAgentOverride", p);
     }
 
     /** Reçoit le son capturé : fréquence, échantillons planaires (gauche puis droite), nombre d'images. */
@@ -236,7 +258,7 @@ public class WebBrowser implements Page {
 
     private volatile AudioSink audio;
 
-    /** Récupère le son des vidéos de la page au lieu de le laisser sortir par Edge (l'appelant le joue où il veut). */
+    /** Récupère le son des vidéos de la page au lieu de le laisser sortir par le navigateur (l'appelant le joue où il veut). */
     private static final String AUDIO_JS = """
             (()=>{if(window.__mmA)return;window.__mmA=1;let ctx,dest;
             const W="class P extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1920);this.n=0}"

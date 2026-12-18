@@ -151,8 +151,9 @@ public final class Web {
                         Thread.sleep(100);
                         if (Files.exists(portFile)) {
                             String first = Files.readAllLines(portFile, StandardCharsets.UTF_8).get(0).trim();
-                            HTTP.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + first + "/json/version")).build(),
-                                    HttpResponse.BodyHandlers.discarding());
+                            String ver = HTTP.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + first + "/json/version")).build(),
+                                    HttpResponse.BodyHandlers.ofString()).body();
+                            try { String v = com.google.gson.JsonParser.parseString(ver).getAsJsonObject().get("Browser").getAsString(); int s = v.indexOf('/'); chromeFull = s >= 0 ? v.substring(s + 1) : v; } catch (Exception ignored2) {}
                             port = Integer.parseInt(first);
                         }
                     } catch (Exception ignored) {}
@@ -174,6 +175,36 @@ public final class Web {
             if (idx + 1 < list.size()) launch(list, idx + 1);
             else fail();
         }
+    }
+
+    /** Version réelle du navigateur lancé (ex. 159.0.8154.108), lue par DevTools. */
+    static volatile String chromeFull = "143.0.0.0";
+
+    static String chromeMajor() {
+        int d = chromeFull.indexOf('.');
+        return d > 0 ? chromeFull.substring(0, d) : "143";
+    }
+
+    private static final String[] DESKTOP_SITES = {"netflix.com", "music.youtube.com", "spotify.com", "deezer.com", "twitch.tv",
+            "soundcloud.com", "primevideo.com", "disneyplus.com", "tidal.com", "music.apple.com"};
+
+    /**
+     * Sites qui refusent l'UA mobile ou « HeadlessChrome » : on s'y présente en Chrome de PC.
+     * Liste complétée par config/multimedia_sites_bureau.txt (un domaine par ligne).
+     */
+    static boolean wantsDesktop(String url) {
+        if (url == null) return false;
+        for (String s : DESKTOP_SITES) if (url.contains(s)) return true;
+        try {
+            Path cfg = net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("multimedia_sites_bureau.txt");
+            if (Files.exists(cfg)) {
+                for (String line : Files.readAllLines(cfg, StandardCharsets.UTF_8)) {
+                    line = line.trim();
+                    if (!line.isEmpty() && !line.startsWith("#") && url.contains(line)) return true;
+                }
+            }
+        } catch (Throwable ignored) {}
+        return false;
     }
 
     /** Navigateur qui a démarré (utilisé aussi pour la fenêtre de connexion). */
