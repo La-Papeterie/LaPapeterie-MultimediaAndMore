@@ -191,28 +191,6 @@ public final class Web {
         return d > 0 ? chromeFull.substring(0, d) : "143";
     }
 
-    private static final String[] DESKTOP_SITES = {"netflix.com", "music.youtube.com", "spotify.com", "deezer.com", "twitch.tv",
-            "soundcloud.com", "primevideo.com", "disneyplus.com", "tidal.com", "music.apple.com"};
-
-    /**
-     * Sites qui refusent l'UA mobile ou « HeadlessChrome » : on s'y présente en Chrome de PC.
-     * Liste complétée par config/multimedia_sites_bureau.txt (un domaine par ligne).
-     */
-    static boolean wantsDesktop(String url) {
-        if (url == null) return false;
-        for (String s : DESKTOP_SITES) if (url.contains(s)) return true;
-        try {
-            Path cfg = net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir().resolve("multimedia_sites_bureau.txt");
-            if (Files.exists(cfg)) {
-                for (String line : Files.readAllLines(cfg, StandardCharsets.UTF_8)) {
-                    line = line.trim();
-                    if (!line.isEmpty() && !line.startsWith("#") && url.contains(line)) return true;
-                }
-            }
-        } catch (Throwable ignored) {}
-        return false;
-    }
-
     /** Navigateur qui a démarré (utilisé aussi pour la fenêtre de connexion). */
     private static volatile String chosen;
 

@@ -301,6 +301,7 @@ public final class BrowserManager {
         String url = MediaUrls.resolve(h.browserUrl());
         // Une télé = sa propre identité YouTube (association avec les téléphones), gardée d'une partie à l'autre
         WebBrowser browser = h instanceof ScreenBlockEntity s ? Web.createBrowser(url, res[0], res[1], tvProfile(s)) : Web.createBrowser(url, false, res[0], res[1]);
+        browser.setDevice(WebBrowser.Device.TV); // télés et écrans de cinéma : identité « télé »
         if (h instanceof ScreenBlockEntity s) browser.setTvName(NamedDevice.displayName(s.getLevel(), s.getBlockPos()));
         ResourceLocation tex = new ResourceLocation(CinemaTV.MODID, "browser/" + textureCounter++);
         Minecraft.getInstance().getTextureManager().register(tex, new BrowserTexture(browser.getRenderer()));

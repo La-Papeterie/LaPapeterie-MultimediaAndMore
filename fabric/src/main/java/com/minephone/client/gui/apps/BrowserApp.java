@@ -109,6 +109,7 @@ public class BrowserApp extends App {
         resH = Math.max(200, (int) (bh * RES));
         try {
             browser = Web.createBrowser(pending == null ? home : pending, false, resW, resH);
+            browser.setDevice(com.minephone.client.web.WebBrowser.Device.PHONE);
             if (persist == null) {
                 com.minephone.client.MobileUa.mark(browser);
                 browser.loadURL(pending == null ? home : pending);

@@ -47,6 +47,7 @@ public class ChromeWin extends Win {
         resH = Math.max(240, bh * 2);
         try {
             browser = Web.createBrowser(pending, false, resW, resH);
+            browser.setDevice(com.minephone.client.web.WebBrowser.Device.PC);
             tex = new ResourceLocation(MinePhone.MODID, "pc_chrome/" + counter++);
             var r = browser.getRenderer();
             Minecraft.getInstance().getTextureManager().register(tex, new AbstractTexture() {

@@ -39,6 +39,7 @@ public final class BackgroundMedia {
     }
 
     public static void put(String key, WebBrowser b, ResourceLocation tex, int w, int h, String app) {
+        if (com.cinematv.ClientConfig.ECONOMY.get()) for (String k : new java.util.ArrayList<>(ENTRIES.keySet())) if (!k.equals(key)) stop(k);
         ENTRIES.put(key, new Entry(b, tex, w, h, app));
     }
 

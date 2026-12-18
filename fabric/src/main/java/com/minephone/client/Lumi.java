@@ -1862,6 +1862,7 @@ public final class Lumi {
                 try {
                     int w = 600, h = 1100;
                     var b = com.minephone.client.web.Web.createBrowser(url, false, w, h);
+                    b.setDevice(com.minephone.client.web.WebBrowser.Device.PHONE);
                     var tex = new net.minecraft.resources.ResourceLocation(MinePhone.MODID, "phone_browser/lumi" + System.nanoTime());
                     var r = b.getRenderer();
                     Minecraft.getInstance().getTextureManager().register(tex, new net.minecraft.client.renderer.texture.AbstractTexture() {

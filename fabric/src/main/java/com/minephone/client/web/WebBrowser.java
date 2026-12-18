@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.minephone.MinePhone;
+import com.minephone.client.MobileUa;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import org.lwjgl.glfw.GLFW;
@@ -292,8 +293,8 @@ public class WebBrowser implements Page {
                 JsonObject f = p.getAsJsonObject("frame");
                 if (!f.has("parentId")) {
                     String nu = f.get("url").getAsString();
-                    if (Web.wantsDesktop(nu) != lastDeskUa || tv(nu) != tv(url)) pickUa(nu);
-                    boolean change = wide(nu) != desk();
+                    if (device == Device.TV && tv(nu) != tv(url)) pickUa(nu);
+                    boolean change = (device != Device.PHONE && wide(nu)) != desk();
                     url = nu;
                     if (change) {
                         pickUa(nu);
@@ -338,7 +339,7 @@ public class WebBrowser implements Page {
     }
 
     private boolean desk() {
-        return wide(url);
+        return device != Device.PHONE && wide(url);
     }
 
     /** Sites servis en grand format : Netflix (version PC) et YouTube TV (interface des télés). */
@@ -353,7 +354,7 @@ public class WebBrowser implements Page {
     /** Netflix : page large comme sur un PC (sinon il réclame son appli), réduite ensuite à la taille de l'écran. */
     private void metrics() {
         int vw = desk() ? Math.max(w, 1280) : w, vh = desk() ? h * vw / w : h;
-        send("Emulation.setDeviceMetricsOverride", o("width", vw, "height", vh, "deviceScaleFactor", 1, "mobile", false));
+        send("Emulation.setDeviceMetricsOverride", o("width", vw, "height", vh, "deviceScaleFactor", 1, "mobile", device == Device.PHONE));
     }
 
     private void screencast() {
@@ -361,7 +362,9 @@ public class WebBrowser implements Page {
         java.util.concurrent.CompletableFuture.delayedExecutor(300, java.util.concurrent.TimeUnit.MILLISECONDS).execute(() ->
                 send("Runtime.evaluate", o("expression", "document.documentElement&&(document.documentElement.style.outline='1px solid transparent',requestAnimationFrame(()=>document.documentElement.style.outline=''))")));
         send("Page.stopScreencast", null);
-        send("Page.startScreencast", o("format", "jpeg", "quality", 80, "maxWidth", w, "maxHeight", h, "everyNthFrame", 1));
+        boolean eco = com.cinematv.ClientConfig.ECONOMY.get();
+        // everyNthFrame=2 : 30 images/s au plus (la page en produit jusqu'à 60) ; mode économie : 15 images/s, JPEG plus léger
+        send("Page.startScreencast", o("format", "jpeg", "quality", eco ? 55 : 80, "maxWidth", w, "maxHeight", h, "everyNthFrame", eco ? 4 : 2));
     }
 
     // ------------------------------------------------------------ mêmes méthodes que MCEF
@@ -379,7 +382,6 @@ public class WebBrowser implements Page {
     /** Netflix refuse sa version mobile (« c'est mieux avec l'application ») : là, on se présente en navigateur de PC. */
     private static final String DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/@V@.0.0.0 Safari/537.36";
     private String ua;
-    private boolean lastDeskUa;
     /** YouTube n'ouvre son interface télé (youtube.com/tv) qu'à une télé connectée : on s'annonce comme telle. */
     // Format Cobalt (moteur des applis YouTube TV) : la fin « (marque, modèle, connexion) » donne le nom vu au moment du Cast.
     // Si YouTube le refuse, revenir à : "Mozilla/5.0 (SMART-TV; LINUX; Tizen 6.5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 TV Safari/537.36"
@@ -397,13 +399,11 @@ public class WebBrowser implements Page {
 
     /** UA de Chrome (PC pour les sites qui l'exigent ou sans UA imposé, sinon celui du téléphone), à la vraie version, avec ses brands. */
     private void pickUa(String u) {
-        if (tv(u)) { // interface télé de YouTube : identité de télé, au nom de l'écran
-            lastDeskUa = false;
+        if (device == Device.TV && tv(u)) { // interface télé de YouTube : identité de télé, au nom de l'écran
             send("Emulation.setUserAgentOverride", o("userAgent", TV.replace("CinemaTV, Wired", tvName + ", Wired"), "acceptLanguage", "fr-FR,fr"));
             return;
         }
-        boolean desk = ua == null || Web.wantsDesktop(u);
-        lastDeskUa = Web.wantsDesktop(u);
+        boolean desk = device != Device.PHONE || ua == null; // l'appareil décide : téléphone = mobile, ordinateur et télé = bureau
         String major = Web.chromeMajor();
         JsonObject brands = new JsonObject();
         JsonArray list = new JsonArray();
@@ -474,9 +474,24 @@ public class WebBrowser implements Page {
         send("Page.navigate", o("url", u));
     }
 
+    /** Appareil qui utilise ce navigateur : décide de l'identité (UA, métadonnées, taille de page). Par défaut : ordinateur. */
+    public enum Device { PHONE, PC, TV }
+
+    private volatile Device device = Device.PC;
+
+    public void setDevice(Device d) {
+        if (d == device) return;
+        device = d;
+        if (d == Device.PHONE && ua == null) ua = MobileUa.UA;
+        pickUa(url);
+        metrics();
+    }
+
     public void setUserAgent(String ua) {
         this.ua = ua;
+        device = Device.PHONE;
         pickUa(url);
+        metrics();
     }
 
     public void goBack() {
