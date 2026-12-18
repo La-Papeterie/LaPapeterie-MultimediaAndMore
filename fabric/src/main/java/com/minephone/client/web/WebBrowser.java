@@ -45,7 +45,7 @@ public class WebBrowser implements Page {
         this.w = w;
         this.h = h;
         this.url = start;
-        String u = "http://127.0.0.1:" + port + "/json/new?" + URLEncoder.encode(start == null || start.isEmpty() ? "about:blank" : start, StandardCharsets.UTF_8);
+        String u = "http://127.0.0.1:" + port + "/json/new?" + URLEncoder.encode("about:blank", StandardCharsets.UTF_8); // l'adresse s'ouvre après l'UA (voir connected) : sinon YouTube Music voit « HeadlessChrome »
         Web.HTTP.sendAsync(HttpRequest.newBuilder(URI.create(u)).PUT(HttpRequest.BodyPublishers.noBody()).build(), HttpResponse.BodyHandlers.ofString())
                 .thenAccept(r -> {
                     JsonObject o = JsonParser.parseString(r.body()).getAsJsonObject();
@@ -65,7 +65,13 @@ public class WebBrowser implements Page {
         }
         send("Page.enable", null);
         send("Runtime.enable", null);
+        // Masque les signes d'un navigateur piloté (navigator.webdriver…) avant toute page
+        send("Page.addScriptToEvaluateOnNewDocument", o("source",
+                "try{Object.defineProperty(navigator,'webdriver',{get:()=>false});}catch(e){}"
+                        + "try{window.chrome=window.chrome||{runtime:{}};}catch(e){}"));
+        pickUa(url);
         metrics();
+        if (url != null && !url.isEmpty() && !url.equals("about:blank")) send("Page.navigate", o("url", url));
         synchronized (queue) {
             ws = s;
             for (String m : queue) s.sendText(m, true);

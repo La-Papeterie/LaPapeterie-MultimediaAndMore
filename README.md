@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.9-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.10-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
@@ -212,7 +212,7 @@ Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia
 | Minecraft | Oui | 1.20.1 |
 | Fabric Loader + Fabric API | Oui | Loader 0.16+ (pas de version Forge) |
 | [La Papeterie - Temps](https://github.com/La-Papeterie/LaPapeterie-Temps) | **Oui** | Calendrier du monde, heure et saisons. |
-| Navigateur Chromium (Chrome, Edge, Brave, Opera / Opera GX, Vivaldi, Chromium) | **Oui côté client** | Navigateur des écrans, téléphones et ordinateurs : détecté automatiquement (dossiers habituels et registre Windows). Si rien n'est trouvé, écrire le chemin de l'exécutable dans `config/multimedia_navigateur.txt` (ou variable `MULTIMEDIA_BROWSER`). Le navigateur se présente avec sa vraie version de Chrome ; les sites qui refusent la version mobile (YouTube Music, Spotify, Deezer, Twitch, Netflix…) reçoivent l'UA « PC » ; la liste se complète dans `config/multimedia_sites_bureau.txt` (un domaine par ligne). MCEF n'est plus utilisé. |
+| Navigateur Chromium (Chrome, Edge, Brave, Opera / Opera GX, Vivaldi, Chromium) | **Oui côté client** | Navigateur des écrans, téléphones et ordinateurs : détecté automatiquement (dossiers habituels et registre Windows). Si rien n'est trouvé, écrire le chemin de l'exécutable dans `config/multimedia_navigateur.txt` (ou variable `MULTIMEDIA_BROWSER`). Le navigateur se présente avec sa vraie version de Chrome (jamais « HeadlessChrome », appliqué avant l'ouverture de la page) ; les sites qui refusent la version mobile (YouTube Music, Spotify, Deezer, Twitch, Netflix…) reçoivent l'UA « PC » ; la liste se complète dans `config/multimedia_sites_bureau.txt` (un domaine par ligne). MCEF n'est plus utilisé. |
 | La Papeterie - Économie, Véhicules, FlenixRoads | Non | Intégrations facultatives (paiements, permis et amendes, GPS). |
 | Simple Voice Chat | Non | Appels et micro (serveur + clients). |
 | Xaero's Minimap | Non | Balises utilisables comme destinations GPS. |
