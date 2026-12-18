@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.7-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.8-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
@@ -53,7 +53,7 @@ Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia
 - **Fiches contact** : envoi par « + » → **Contact** ou « Partager la fiche » ; toucher une fiche reçue l'ajoute aux contacts.
 - **Groupes de discussion** dans iMessage, MineChats et MineGram : nom, photo, membres ; bouton **ⓘ** pour renommer, ajouter ou retirer des membres, quitter ; bouton **☎** pour un **appel de groupe**.
 - **Appels via Simple Voice Chat** s'il est installé (groupe Voice Chat caché) ; sinon micro propre à MinePhone.
-- **AirPods** : quand le téléphone joue du son sans enceinte Bluetooth, le joueur porte des AirPods visibles par tous.
+- **AirPods** : quand le téléphone joue du son sans enceinte Bluetooth, le joueur porte des AirPods visibles par tous (écouteurs plus gros, bien visibles dans les oreilles, même sous un casque).
 - **Enregistrer une photo reçue** : clic droit sur une photo dans Messages ou sur une publication partagée → « Enregistrer la photo ».
 - **Partage** d'un lieu, d'un point ou d'une destination GPS dans Messages, MineChats et MineGram.
 

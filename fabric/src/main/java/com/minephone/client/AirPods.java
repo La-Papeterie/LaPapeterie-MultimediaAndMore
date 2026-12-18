@@ -111,9 +111,10 @@ public final class AirPods {
             // Deux écouteurs blancs (coque + tige) sur les oreilles, en unités de pixel de la tête (1/16 bloc).
             var vc = buf.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(TEX));
             for (float side : new float[]{-1, 1}) {
-                float ex = side * 4.0f;
-                box(ps, vc, light, ex - 0.45f, -3.4f, -0.7f, ex + 0.45f, -2.0f, 0.7f);
-                box(ps, vc, light, ex - 0.25f, -2.0f, -0.25f, ex + 0.25f, 0.0f, 0.25f);
+                // Coque dans l'oreille (dépasse de la tête, donc visible même sous un casque) et tige vers le bas.
+                float a = side * 3.9f, b = side * 5.5f, c = side * 4.5f, d = side * 5.3f;
+                box(ps, vc, light, Math.min(a, b), -4.8f, -1.3f, Math.max(a, b), -2.6f, 1.1f);
+                box(ps, vc, light, Math.min(c, d), -2.6f, -0.7f, Math.max(c, d), 1.2f, 0.5f);
             }
             ps.popPose();
         }
