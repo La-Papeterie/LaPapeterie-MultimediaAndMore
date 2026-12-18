@@ -510,6 +510,134 @@ public class WebBrowser implements Page {
         send("Page.reload", null);
     }
 
+    // ------------------------------------------------------------ compte Google d'une télé (tout reste sur ce PC)
+
+    private static final java.util.regex.Pattern TV_CODE = java.util.regex.Pattern.compile("[A-Z0-9]{3}-[A-Z0-9]{3}-[A-Z0-9]{4}");
+
+    /** Cette télé a un espace à elle (donc on peut y mettre ou retirer un compte). */
+    public boolean hasOwnProfile() {
+        return profile != null && browserLink != null && contextId != null;
+    }
+
+    /** Évalue du JavaScript dans une page et renvoie le texte du résultat ("" si échec). */
+    private static String evalIn(Cdp page, String js) {
+        var f = new java.util.concurrent.CompletableFuture<String>();
+        page.send("Runtime.evaluate", o("expression", js, "returnByValue", true, "awaitPromise", true), r -> {
+            try {
+                f.complete(r.getAsJsonObject("result").get("value").getAsString());
+            } catch (Exception e) {
+                f.complete("");
+            }
+        });
+        try {
+            return f.get(10, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    /**
+     * Connecte cette télé au compte Google du téléphone par la connexion « code » de YouTube (youtube.com/activate) :
+     * YouTube TV n'accepte pas les cookies d'un navigateur, mais le code est validé par la session du téléphone (profil principal).
+     * Tout se passe sur ce PC (un onglet caché dans le navigateur du téléphone) ; rien n'est envoyé au serveur ni aux autres joueurs.
+     * Si une étape échoue, le code reste affiché pour le saisir à la main sur yt.be/activate.
+     */
+    public void usePhoneAccount(Consumer<String> done) {
+        Cdp b = browserLink;
+        if (!hasOwnProfile()) {
+            done.accept("Cette télé n'a pas d'espace de compte.");
+            return;
+        }
+        Thread t = new Thread(() -> {
+            try {
+                String txt = evalSelf("document.body.innerText");
+                var m = TV_CODE.matcher(txt);
+                if (!m.find()) {
+                    loadURL("https://www.youtube.com/tv");
+                    done.accept("Aucun code affiché : la télé est déjà connectée ou la page se charge, réessaie.");
+                    return;
+                }
+                String code = m.group();
+                var tid = new java.util.concurrent.CompletableFuture<String>();
+                b.send("Target.createTarget", o("url", "about:blank"), r -> tid.complete(r.has("targetId") ? r.get("targetId").getAsString() : ""));
+                String target = tid.get(10, java.util.concurrent.TimeUnit.SECONDS);
+                Cdp page = new Cdp();
+                page.ws = Web.HTTP.newWebSocketBuilder().buildAsync(URI.create("ws://127.0.0.1:" + port + "/devtools/page/" + target), page).get(10, java.util.concurrent.TimeUnit.SECONDS);
+                try {
+                    page.send("Emulation.setUserAgentOverride", o("userAgent", DESKTOP.replace("@V@", Web.chromeMajor()), "acceptLanguage", "fr-FR,fr"), null);
+                    page.send("Page.navigate", o("url", "https://www.youtube.com/activate"), null);
+                    Thread.sleep(6000);
+                    if (!evalIn(page, "location.host").contains("google.com")) throw new IllegalStateException("page");
+                    evalIn(page, "(()=>{const i=document.querySelector('input[name=code]');if(!i)return 'non';i.focus();i.value='" + code
+                            + "';i.dispatchEvent(new Event('input',{bubbles:true}));return 'ok'})()");
+                    page.send("Input.dispatchKeyEvent", o("type", "keyDown", "key", "Enter", "code", "Enter", "windowsVirtualKeyCode", 13, "text", "\r"), null);
+                    page.send("Input.dispatchKeyEvent", o("type", "keyUp", "key", "Enter", "code", "Enter", "windowsVirtualKeyCode", 13), null);
+                    Thread.sleep(6000);
+                    // Choix du compte du téléphone, puis autorisation de « YouTube on TV » (le joueur a confirmé dans le jeu)
+                    evalIn(page, "(()=>{const a=document.querySelector('[data-identifier]');if(a)a.click();return ''})()");
+                    Thread.sleep(5000);
+                    evalIn(page, "(()=>{const b=[...document.querySelectorAll('button,[role=button]')].find(x=>/^(Autoriser|Allow|Continuer|Continue)$/i.test(x.innerText.trim()));if(b)b.click();return ''})()");
+                    Thread.sleep(5000);
+                } finally {
+                    b.send("Target.closeTarget", o("targetId", target), null);
+                }
+                // La télé se connecte d'elle-même quand le code est validé : on attend que le code disparaisse
+                for (int i = 0; i < 10; i++) {
+                    Thread.sleep(2000);
+                    if (!TV_CODE.matcher(evalSelf("document.body.innerText")).find()) {
+                        saveProfile(() -> done.accept("Compte du téléphone utilisé sur cette télé."));
+                        return;
+                    }
+                }
+                done.accept("Pas terminé : sur ton téléphone ou PC, ouvre yt.be/activate et saisis le code " + code + ".");
+            } catch (Exception e) {
+                MinePhone.LOGGER.warn("MinePhone : connexion de la télé par code impossible : {}", e.toString());
+                done.accept("Connexion automatique impossible : ouvre yt.be/activate et saisis le code affiché sur la télé.");
+            }
+        }, "MinePhone-Web-Compte");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    /** Texte renvoyé par du JavaScript exécuté dans la page de cette télé ("" si échec). */
+    private String evalSelf(String js) {
+        var f = new java.util.concurrent.CompletableFuture<String>();
+        send("Runtime.evaluate", o("expression", js, "returnByValue", true), r -> {
+            try {
+                f.complete(r.getAsJsonObject("result").get("value").getAsString());
+            } catch (Exception e) {
+                f.complete("");
+            }
+        });
+        try {
+            return f.get(10, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+
+    /** Retire le compte de cette télé : supprime les cookies de son espace et de son profil sauvé. */
+    public void removeAccount(Consumer<String> done) {
+        Cdp b = browserLink;
+        if (!hasOwnProfile()) {
+            done.accept("Cette télé n'a pas d'espace de compte.");
+            return;
+        }
+        b.send("Storage.clearCookies", o("browserContextId", contextId), r -> {
+            JsonObject data = readProfile();
+            data.remove("cookies");
+            try {
+                java.nio.file.Files.createDirectories(profileFile().getParent());
+                java.nio.file.Files.writeString(profileFile(), data.toString());
+            } catch (Exception e) {
+                MinePhone.LOGGER.warn("MinePhone : profil de télé non sauvé", e);
+            }
+            loadURL("https://www.youtube.com/tv");
+            done.accept("Compte retiré de cette télé.");
+        });
+    }
+
     public void setFocus(boolean f) {
         if (f) send("Emulation.setFocusEmulationEnabled", o("enabled", true));
     }

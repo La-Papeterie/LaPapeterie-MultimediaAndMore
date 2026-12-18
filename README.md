@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.12-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.13-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
@@ -280,6 +280,10 @@ Le calendrier du monde, l'heure et les saisons sont réglés dans La Papeterie -
 - Les fichiers de photos sont conservés dans `minephone_photos/` à côté des données du monde.
 - Les messages, photos et autres données peuvent être visibles ou accessibles par les joueurs concernés; utilisez le mod en connaissance de cause sur un serveur partagé.
 - Le contenu web passe par un navigateur Chromium (Chrome, Edge, Brave, Opera, Vivaldi…) côté client. La disponibilité des services externes et des pages dépend de leur accès réseau et de leurs conditions d’utilisation.
+
+### 📺 Compte Google d'une télé
+
+Dans l'écran de contrôle d'une télé, le bouton **Compte** permet d'**utiliser le compte du téléphone** (après confirmation) ou de **retirer** celui de la télé. YouTube TV n'accepte pas les cookies d'un navigateur : la télé est connectée par la connexion « code » de YouTube (`youtube.com/activate`), validée par la session Google du téléphone dans un onglet caché. Tout se passe sur ton PC : rien n'est envoyé au serveur ni aux autres joueurs, qui voient seulement l'image affichée. Si une étape échoue, ouvre `yt.be/activate` et saisis le code affiché sur la télé.
 
 ### 🖼️ Qualité des textures
 
