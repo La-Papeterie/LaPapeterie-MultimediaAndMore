@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.14-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.15-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
@@ -124,6 +124,7 @@ Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia
 - **Météo par zones** : outil **Zone météo** (admins, sélection A/B nommée « ville, pays ») ; l'appli Météo affiche la ville, le pays, la température de saison, les **prévisions** de Temps (heure par heure : beau temps, pluie, orage ; « Pluie vers 14:00 », « Fin de l'orage vers 18:30 ») et l'heure du **lever et du coucher du soleil** du jour (selon la saison).
 
 ### 🔊 Enceinte Bluetooth
+Les enceintes de club (boomer et tweeter) ont leurs propres textures `speaker_cone.png` et `speaker_tweeter.png` (64x64 dans le mod ; autres définitions via les packs La Papeterie).
 - Bloc **Enceinte Bluetooth** (clic droit pour l'allumer) ; *Réglages → Bluetooth* : recherche des enceintes allumées à **50 blocs**.
 - La musique du téléphone sort sur l'enceinte : **tous les joueurs proches l'entendent**, synchronisés, plus faible avec la distance. Chaque téléphone reste indépendant (pas de superposition). La musique s'arrête si le téléphone n'est plus sur le joueur.
 - **Autoradio des véhicules** : avec La Papeterie - Véhicules, les radios des véhicules MTS apparaissent aussi dans la liste et diffusent la musique en suivant le véhicule.

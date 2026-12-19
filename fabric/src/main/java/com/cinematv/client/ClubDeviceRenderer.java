@@ -25,7 +25,8 @@ import org.joml.Matrix4f;
 public class ClubDeviceRenderer implements BlockEntityRenderer<ClubDeviceBlockEntity> {
     private static final int FULL_BRIGHT = 0xF000F0;
     private static final ResourceLocation MIRROR = new ResourceLocation("minecraft", "textures/block/iron_block.png");
-    private static final ResourceLocation CONE = new ResourceLocation("minecraft", "textures/block/coal_block.png");
+    private static final ResourceLocation CONE = new ResourceLocation("multimedia", "textures/block/speaker_cone.png");
+    private static final ResourceLocation TWEETER = new ResourceLocation("multimedia", "textures/block/speaker_tweeter.png");
     private static final ResourceLocation VINYL = new ResourceLocation("minecraft", "textures/item/music_disc_13.png");
     private static final ResourceLocation GRILLE = new ResourceLocation("multimedia", "textures/block/metal_grille.png");
     private static final ResourceLocation CABINET = new ResourceLocation("multimedia", "textures/block/cabinet.png");
@@ -431,7 +432,7 @@ public class ClubDeviceRenderer implements BlockEntityRenderer<ClubDeviceBlockEn
         float front = 6 / 16f + 0.004f;
         float wy = 0.4f, wr = 0.26f, ty = 0.82f, tr = 0.085f;
         disc(vc, m, n, 0, wy, front + bass * 0.07f, wr, 18, light);   // boomer qui pousse sur les basses
-        disc(vc, m, n, 0, ty, front + 0.002f, tr, 12, light);          // tweeter
+        disc(buffers.getBuffer(RenderType.entitySolid(TWEETER)), m, n, 0, ty, front + 0.002f, tr, 12, light); // tweeter (texture à part)
 
 
         // Anneaux LED autour des haut-parleurs

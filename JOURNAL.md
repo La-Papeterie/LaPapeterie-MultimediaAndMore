@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
+## 19/12/2026 - Version 1.0.15 (Yahiito, avec Claude)
+
+- Table de DJ : les 2 rectangles gris au-dessus des vinyles sont retirés du modèle (vinyles entièrement visibles).
+- Enceintes de club : membrane du boomer (`speaker_cone.png`) et du tweeter (`speaker_tweeter.png`, texture à part) au lieu du bloc de charbon vanilla ; textures 64x64 dans le mod, autres tailles dans les packs.
+- Non testé en jeu (compilé seulement). À regarder : la bande centrale (x 6,5 à 9,5) mord de ~0,4 px sur le bord intérieur des vinyles (x 6,5 à 6,9) ; LED en anneau et effet de poussée du boomer inchangés dans le code.
+
 ## Reprise du journal (historique récent tiré de git)
 
 - 18/12/2026 - Yahiito : Version 1.0.14 : retire l'option de lien du compte du téléphone vers la télé
