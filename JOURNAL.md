@@ -2,6 +2,14 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
+## 19/12/2026 - Version 1.0.20 (Yahiito, avec Claude)
+
+- Cartes (pack Réaliste) : la photo dessinée est remplacée par la tête (avec chapeau) et le buste du skin du titulaire, en grand et en petit.
+- Écran de la carte et du permis : même carte que celle en main, avec points/validité ou lieu de naissance dessous (autres packs : ancien écran, qui montre déjà la tête).
+- Télécommande en main : façade dessinée (`textures/item/remote.png`, 256x256, zone utile 96x256) reprenant les touches de l'interface, au lieu des cubes de béton.
+- Skin d'un titulaire jamais vu connecté : skin par défaut.
+- Non testé en jeu (compilé seulement).
+
 ## 19/12/2026 - Version 1.0.19 (Yahiito, avec Claude)
 
 - Lattes en bois (clair et foncé) : fond noir retiré, lattes plaquées au mur (le bloc avait déjà noOcclusion) ; collision inchangée.
