@@ -24,10 +24,9 @@ import java.util.Map;
  */
 public final class CardRender {
     private static final Map<BakedModel, BakedModel> ORIGINAL = new HashMap<>();
-    /** Emprise de la carte dans la texture 512x512 du pack (446x280, centrée) et mise en page des 5 lignes. */
-    private static final float CX0 = 36 / 512f, CY0 = 120 / 512f, CW = 446 / 512f, CH = 280 / 512f;
-    private static final float COL = 0.36f, WIDTH = 0.50f;
-    private static final float[] ROWS = {0.34f, 0.47f, 0.61f, 0.75f, 0.88f};
+    /** Mise en page mesurée sur le pack Réaliste 512 (px du 512) : colonne x=195, traits jusqu'à 423, lignes de saisie à y = 215…367. */
+    private static final float COL_X = 195 / 512f, WIDTH = 228 / 512f, BODY = 19 / 512f;
+    private static final float[] BASE = {213 / 512f, 251 / 512f, 289 / 512f, 327 / 512f, 365 / 512f};
     private static final int INK = 0xFF222C46;
 
     private CardRender() {}
@@ -67,17 +66,17 @@ public final class CardRender {
         pose.pushPose();
         // Face avant de l'objet plat (z = 8,5/16), un poil devant pour ne pas scintiller avec la texture
         pose.translate(0, 0, 8.5f / 16f + 0.0006f);
-        float s = 0.0065f, maxW = WIDTH * CW;
-        for (int i = 0; i < lines.length && i < ROWS.length; i++) {
+        float s = BODY / 8f, maxW = WIDTH;
+        for (int i = 0; i < lines.length && i < BASE.length; i++) {
             String t = lines[i];
             if (t == null || t.isBlank()) continue;
             float w = font.width(t);
             float sx = Math.min(s, w > 0 ? maxW / w : s);
-            float x = CX0 + COL * CW, y = 1 - (CY0 + ROWS[i] * CH);
+            float x = COL_X, y = 1 - BASE[i];
             pose.pushPose();
             pose.translate(x, y, 0);
             pose.scale(sx, -s, s);
-            font.drawInBatch(t, 0, -font.lineHeight / 2f, INK, false, pose.last().pose(), buf, Font.DisplayMode.NORMAL, 0, 0xF000F0);
+            font.drawInBatch(t, 0, -7, INK, false, pose.last().pose(), buf, Font.DisplayMode.NORMAL, 0, 0xF000F0);
             pose.popPose();
         }
         pose.popPose();

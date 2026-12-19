@@ -10,8 +10,12 @@ Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull,
 
 ## 19/12/2026 - Version 1.0.16 (Yahiito, avec Claude)
 
-- Carte d'identité et permis : avec le pack Réaliste 512x512 (pack_level.txt = realiste), le titulaire est dessiné sur la carte par un rendu d'objet custom (`CardRender`) : colonne à 36 % de l'emprise (446x280 centrée dans le 512), lignes à 34/47/61/75/88 %, encre #222C46. Identité : nom, prénom, naissance, sexe · taille, n° ; permis : nom, prénom, naissance, date de délivrance, n°. Abonnement : rien.
+- Carte d'identité et permis : avec le pack Réaliste 512x512 (pack_level.txt = realiste), le titulaire est dessiné sur la carte (`CardRender`), mise en page mesurée sur le pack : colonne x=195 px, largeur 228 px, lignes de saisie à y=215…367, corps 19 px, encre #222C46. Identité : nom, prénom, naissance, sexe · taille, n° ; permis : nom, prénom, naissance, date de délivrance, n°. Abonnement : rien.
 - Non testé en jeu (compilé seulement) : position/taille du texte, lisibilité en inventaire, face avant en main, police par défaut (pas monospace). Le permis n'a pas de ligne « validité » (seulement la délivrance). Textures 64x64 non touchées.
+
+## 19/12/2026 - Version 1.0.17 (Yahiito, avec Claude)
+
+- Cartes : mise en page du titulaire recalée sur les coordonnées réelles du pack Réaliste (colonne x=195, largeur 228, lignes à y=215…367, corps 19 px). Non testé en jeu.
 
 ## Reprise du journal (historique récent tiré de git)
 
