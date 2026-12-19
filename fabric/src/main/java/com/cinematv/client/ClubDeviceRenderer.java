@@ -415,7 +415,12 @@ public class ClubDeviceRenderer implements BlockEntityRenderer<ClubDeviceBlockEn
         Matrix4f m = pose.last().pose();
         float r = (rgb >> 16 & 0xFF) / 255f, g = (rgb >> 8 & 0xFF) / 255f, b = (rgb & 0xFF) / 255f;
         float y = 1.002f, in = 0.06f;
-        Fx.quad(vc, m, in, y, in, 1 - in, y, in, 1 - in, y, 1 - in, in, y, 1 - in, r, g, b, level, level);
+        // lueur centrée qui s'éteint vers les bords (pas d'aplat)
+        float c = 0.45f * level, h = 0.5f;
+        Fx.quad(vc, m, in, y, in, 1 - in, y, in, h, y, h, h, y, h, r, g, b, 0f, c);
+        Fx.quad(vc, m, 1 - in, y, in, 1 - in, y, 1 - in, h, y, h, h, y, h, r, g, b, 0f, c);
+        Fx.quad(vc, m, 1 - in, y, 1 - in, in, y, 1 - in, h, y, h, h, y, h, r, g, b, 0f, c);
+        Fx.quad(vc, m, in, y, 1 - in, in, y, in, h, y, h, h, y, h, r, g, b, 0f, c);
     }
 
     // ---------------------------------------------------------------- Enceinte
@@ -431,8 +436,8 @@ public class ClubDeviceRenderer implements BlockEntityRenderer<ClubDeviceBlockEn
         Matrix3f n = pose.last().normal();
         float front = 6 / 16f + 0.004f;
         float wy = 0.4f, wr = 0.26f, ty = 0.82f, tr = 0.085f;
-        disc(vc, m, n, 0, wy, front + bass * 0.07f, wr, 18, light);   // boomer qui pousse sur les basses
-        disc(buffers.getBuffer(RenderType.entitySolid(TWEETER)), m, n, 0, ty, front + 0.002f, tr, 12, light); // tweeter (texture à part)
+        disc(vc, m, n, 0, wy, front + 0.010f + bass * 0.025f, wr, 24, light); // boomer qui pousse sur les basses (toujours devant la façade)
+        disc(buffers.getBuffer(RenderType.entitySolid(TWEETER)), m, n, 0, ty, front + 0.010f, tr, 16, light); // tweeter (texture à part)
 
 
         // Anneaux LED autour des haut-parleurs
@@ -467,7 +472,7 @@ public class ClubDeviceRenderer implements BlockEntityRenderer<ClubDeviceBlockEn
             float r = (rgb >> 16 & 0xFF) / 255f, g = (rgb >> 8 & 0xFF) / 255f, b = (rgb & 0xFF) / 255f;
             float c0 = (float) Math.cos(a0), s0 = (float) Math.sin(a0), c1 = (float) Math.cos(a1), s1 = (float) Math.sin(a1);
             Fx.quad(vc, m, c0 * r0, cy + s0 * r0, z, c1 * r0, cy + s1 * r0, z,
-                    c1 * r1, cy + s1 * r1, z, c0 * r1, cy + s0 * r1, z, r, g, b, level, level);
+                    c1 * r1, cy + s1 * r1, z, c0 * r1, cy + s0 * r1, z, r, g, b, 0.6f * level, 0.6f * level);
         }
     }
 
@@ -686,16 +691,25 @@ public class ClubDeviceRenderer implements BlockEntityRenderer<ClubDeviceBlockEn
     }
 
     /** Disque face à +Z (éventail de quads). */
+    /** Bandeau LED doux : cœur fin peu saturé et halo qui s'éteint au-dessus et au-dessous. */
+    private static void neon(VertexConsumer vc, Matrix4f m, float ax, float az, float bx, float bz, float y0, float y1,
+                             float r, float g, float b, float level) {
+        float core = 0.55f * level, halo = 0.22f * level, h = 0.8f / 16f;
+        Fx.quad(vc, m, ax, y0, az, bx, y0, bz, bx, y1, bz, ax, y1, az, r, g, b, core, core);
+        Fx.quad(vc, m, ax, y1, az, bx, y1, bz, bx, y1 + h, bz, ax, y1 + h, az, r, g, b, halo, 0f);
+        Fx.quad(vc, m, ax, y0, az, bx, y0, bz, bx, y0 - h, bz, ax, y0 - h, az, r, g, b, halo, 0f);
+    }
+
     private static void disc(VertexConsumer vc, Matrix4f m, Matrix3f n, float cx, float cy, float z, float r,
                              int seg, int light) {
         for (int k = 0; k < seg; k++) {
             double a0 = Math.PI * 2 * k / seg, a1 = Math.PI * 2 * (k + 1) / seg;
             float x0 = cx + (float) Math.cos(a0) * r, y0 = cy + (float) Math.sin(a0) * r;
             float x1 = cx + (float) Math.cos(a1) * r, y1 = cy + (float) Math.sin(a1) * r;
-            vertex(vc, m, n, cx, cy, z - 0.03f, 0.5f, 0.5f, light);
+            vertex(vc, m, n, cx, cy, z - 0.008f, 0.5f, 0.5f, light);
             vertex(vc, m, n, x0, y0, z, 0.5f + (x0 - cx) / r / 2, 0.5f - (y0 - cy) / r / 2, light);
             vertex(vc, m, n, x1, y1, z, 0.5f + (x1 - cx) / r / 2, 0.5f - (y1 - cy) / r / 2, light);
-            vertex(vc, m, n, cx, cy, z - 0.03f, 0.5f, 0.5f, light);
+            vertex(vc, m, n, cx, cy, z - 0.008f, 0.5f, 0.5f, light);
         }
     }
 
@@ -806,13 +820,11 @@ public class ClubDeviceRenderer implements BlockEntityRenderer<ClubDeviceBlockEn
                     float ax = 0.5f - x0 * px, az = 0.5f - f[1] * px, bx = 0.5f - x1 * px, bz = 0.5f - f[3] * px;
                     float ox = -nx * 0.003f, oz = -f[5] * 0.003f;
                     ax += ox; bx += ox; az += oz; bz += oz;
-                    Fx.quad(vc, m, ax, 13.2f * px, az, bx, 13.2f * px, bz, bx, 13.8f * px, bz, ax, 13.8f * px, az,
-                            r, g, b, level, level);                                      // bandeau sous le plateau
-                    Fx.quad(vc, m, ax, 1.2f * px, az, bx, 1.2f * px, bz, bx, 1.7f * px, bz, ax, 1.7f * px, az,
-                            r, g, b, level, level);                                      // bandeau bas
+                    neon(vc, m, ax, az, bx, bz, 13.2f * px, 13.8f * px, r, g, b, level);
+                    neon(vc, m, ax, az, bx, bz, 1.2f * px, 1.7f * px, r, g, b, level);
                     float rx = -nx * 0.47f, rz = -f[5] * 0.47f;
                     Fx.quad(vc, m, ax, 0.01f, az, bx, 0.01f, bz, bx + rx, 0.01f, bz + rz, ax + rx, 0.01f, az + rz,
-                            r, g, b, 0.45f * level, 0f);                                 // reflet au sol
+                            r, g, b, 0.22f * level, 0f);                                 // reflet au sol
                 }
             }
             case BAR_SHELF, GLASS_SHELF -> {

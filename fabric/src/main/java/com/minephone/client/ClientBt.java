@@ -56,6 +56,18 @@ public final class ClientBt {
     private ClientBt() {}
 
     /** Le joueur porte des AirPods : slot Trinkets « écouteur » si Trinkets est là, sinon dans l'inventaire. */
+    /** AirPods dans l'emplacement « écouteurs » (Trinkets, synchronisé pour tous les joueurs) ; false sans Trinkets. */
+    static boolean trinketAirPods(net.minecraft.world.entity.LivingEntity p) {
+        try {
+            Class<?> api = Class.forName("dev.emi.trinkets.api.TrinketsApi");
+            var comp = (java.util.Optional<?>) api.getMethod("getTrinketComponent", net.minecraft.world.entity.LivingEntity.class).invoke(null, p);
+            return comp.isPresent() && (boolean) comp.get().getClass().getMethod("isEquipped", net.minecraft.world.item.Item.class)
+                    .invoke(comp.get(), com.minephone.MinePhone.AIRPODS.get());
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return false;
+        }
+    }
+
     public static boolean hasAirPods() {
         var p = Minecraft.getInstance().player;
         if (p == null) return false;

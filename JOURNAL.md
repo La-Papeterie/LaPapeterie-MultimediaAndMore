@@ -17,6 +17,16 @@ Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull,
 
 - Cartes : mise en page du titulaire recalée sur les coordonnées réelles du pack Réaliste (colonne x=195, largeur 228, lignes à y=215…367, corps 19 px). Non testé en jeu.
 
+## 19/12/2026 - Version 1.0.18 (Yahiito, avec Claude)
+
+- Télécommande : en 1re personne les touches tournaient le dos (rotation corrigée).
+- iPhone : coins en quart de cercle fins, tranche unie (liserés blancs venant de la texture de tranche). Le pack Réaliste remplace les modèles d'iPhone : à régénérer côté packs.
+- AirPods : modèle 3D en main (au lieu de l'item plat) ; visibles dans les oreilles aussi quand ils sont dans l'emplacement Trinkets (avant : seulement connectés en Bluetooth).
+- Enceinte : membranes toujours devant la façade (leur centre passait derrière), poussée des basses réduite.
+- LED (dalles, comptoir, anneaux) : lueur plus douce, halo au lieu d'aplats ; couleur toujours réglée par l'appareil.
+- Cartes : aucun changement ; le test portait sur la 1.0.15, qui ne contient pas l'affichage du titulaire (depuis 1.0.16).
+- Non testé en jeu (compilé seulement).
+
 ## Reprise du journal (historique récent tiré de git)
 
 - 18/12/2026 - Yahiito : Version 1.0.14 : retire l'option de lien du compte du téléphone vers la télé

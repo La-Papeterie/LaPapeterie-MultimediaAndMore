@@ -108,7 +108,7 @@ public final class AirPods {
         @Override
         public void render(PoseStack ps, MultiBufferSource buf, int light, AbstractClientPlayer p, float limb, float limbAmt,
                            float pt, float age, float yaw, float pitch) {
-            if (!WEARING.contains(p.getUUID()) || p.isInvisible()) return;
+            if (p.isInvisible() || !(WEARING.contains(p.getUUID()) || ClientBt.trinketAirPods(p))) return;
             ps.pushPose();
             getParentModel().getHead().translateAndRotate(ps);
             // Deux écouteurs blancs (coque + tige) sur les oreilles, en unités de pixel de la tête (1/16 bloc).
