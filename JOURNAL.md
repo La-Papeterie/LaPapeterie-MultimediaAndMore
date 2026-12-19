@@ -2,21 +2,6 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
-## 19/12/2026 - Version 1.0.15 (Yahiito, avec Claude)
-
-- Table de DJ : les 2 rectangles gris au-dessus des vinyles sont retirés du modèle (vinyles entièrement visibles).
-- Enceintes de club : membrane du boomer (`speaker_cone.png`) et du tweeter (`speaker_tweeter.png`, texture à part) au lieu du bloc de charbon vanilla ; textures 64x64 dans le mod, autres tailles dans les packs.
-- Non testé en jeu (compilé seulement). À regarder : la bande centrale (x 6,5 à 9,5) mord de ~0,4 px sur le bord intérieur des vinyles (x 6,5 à 6,9) ; LED en anneau et effet de poussée du boomer inchangés dans le code.
-
-## 19/12/2026 - Version 1.0.16 (Yahiito, avec Claude)
-
-- Carte d'identité et permis : avec le pack Réaliste 512x512 (pack_level.txt = realiste), le titulaire est dessiné sur la carte (`CardRender`), mise en page mesurée sur le pack : colonne x=195 px, largeur 228 px, lignes de saisie à y=215…367, corps 19 px, encre #222C46. Identité : nom, prénom, naissance, sexe · taille, n° ; permis : nom, prénom, naissance, date de délivrance, n°. Abonnement : rien.
-- Non testé en jeu (compilé seulement) : position/taille du texte, lisibilité en inventaire, face avant en main, police par défaut (pas monospace). Le permis n'a pas de ligne « validité » (seulement la délivrance). Textures 64x64 non touchées.
-
-## 19/12/2026 - Version 1.0.17 (Yahiito, avec Claude)
-
-- Cartes : mise en page du titulaire recalée sur les coordonnées réelles du pack Réaliste (colonne x=195, largeur 228, lignes à y=215…367, corps 19 px). Non testé en jeu.
-
 ## 19/12/2026 - Version 1.0.19 (Yahiito, avec Claude)
 
 - Lattes en bois (clair et foncé) : fond noir retiré, lattes plaquées au mur (le bloc avait déjà noOcclusion) ; collision inchangée.
@@ -41,6 +26,21 @@ Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull,
 - LED (dalles, comptoir, anneaux) : lueur plus douce, halo au lieu d'aplats ; couleur toujours réglée par l'appareil.
 - Cartes : aucun changement ; le test portait sur la 1.0.15, qui ne contient pas l'affichage du titulaire (depuis 1.0.16).
 - Non testé en jeu (compilé seulement).
+
+## 19/12/2026 - Version 1.0.17 (Yahiito, avec Claude)
+
+- Cartes : mise en page du titulaire recalée sur les coordonnées réelles du pack Réaliste (colonne x=195, largeur 228, lignes à y=215…367, corps 19 px). Non testé en jeu.
+
+## 19/12/2026 - Version 1.0.16 (Yahiito, avec Claude)
+
+- Carte d'identité et permis : avec le pack Réaliste 512x512 (pack_level.txt = realiste), le titulaire est dessiné sur la carte (`CardRender`), mise en page mesurée sur le pack : colonne x=195 px, largeur 228 px, lignes de saisie à y=215…367, corps 19 px, encre #222C46. Identité : nom, prénom, naissance, sexe · taille, n° ; permis : nom, prénom, naissance, date de délivrance, n°. Abonnement : rien.
+- Non testé en jeu (compilé seulement) : position/taille du texte, lisibilité en inventaire, face avant en main, police par défaut (pas monospace). Le permis n'a pas de ligne « validité » (seulement la délivrance). Textures 64x64 non touchées.
+
+## 19/12/2026 - Version 1.0.15 (Yahiito, avec Claude)
+
+- Table de DJ : les 2 rectangles gris au-dessus des vinyles sont retirés du modèle (vinyles entièrement visibles).
+- Enceintes de club : membrane du boomer (`speaker_cone.png`) et du tweeter (`speaker_tweeter.png`, texture à part) au lieu du bloc de charbon vanilla ; textures 64x64 dans le mod, autres tailles dans les packs.
+- Non testé en jeu (compilé seulement). À regarder : la bande centrale (x 6,5 à 9,5) mord de ~0,4 px sur le bord intérieur des vinyles (x 6,5 à 6,9) ; LED en anneau et effet de poussée du boomer inchangés dans le code.
 
 ## Reprise du journal (historique récent tiré de git)
 
