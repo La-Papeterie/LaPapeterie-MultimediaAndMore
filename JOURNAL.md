@@ -17,6 +17,13 @@ Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull,
 
 - Cartes : mise en page du titulaire recalée sur les coordonnées réelles du pack Réaliste (colonne x=195, largeur 228, lignes à y=215…367, corps 19 px). Non testé en jeu.
 
+## 19/12/2026 - Version 1.0.19, étape intermédiaire (Yahiito, avec Claude)
+
+- Points de permis : retirés seulement quand l'amende est payée ou prélevée ; rien si annulée ; jamais pour un véhicule non immatriculé au flash. Points au conducteur réel. Aucun changement requis dans Véhicules.
+- Déjà fait en 1.0.18 (retours 1 à 6 : télécommande, iPhone, AirPods, enceinte, LED ; cartes = jar 1.0.16+).
+- Reste : lattes sans fond noir, CD des platines, UV de l'enceinte Bluetooth, modèles iPhone du pack Réaliste (côté packs).
+- Rien n'est testé en jeu.
+
 ## 19/12/2026 - Version 1.0.18 (Yahiito, avec Claude)
 
 - Télécommande : en 1re personne les touches tournaient le dos (rotation corrigée).

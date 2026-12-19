@@ -18,7 +18,7 @@ import java.util.UUID;
 
 /**
  * Permis de conduire : demandé sur l'ANTS (250 €), 12 points, -3 points par tranche de 5 km/h d'excès
- * à chaque flash (mod Véhicules), annulé à 0 point. Sans permis valide : pas de conduite ni de carte grise.
+ * une fois l'amende réglée (mod Véhicules), annulé à 0 point. Sans permis valide : pas de conduite ni de carte grise.
  */
 public final class ServerPermit {
     public static final long PRICE = 250_00;
@@ -147,26 +147,33 @@ public final class ServerPermit {
     public static void tick(MinecraftServer s) {
         if (!FinesBridge.present() || ++tick % 10 != 0) return;
         PhoneData d = PhoneData.get(s);
-        // 1) Flashs : nouveaux avis → retrait de points au conducteur réel
+        // 1) Avis de contravention : points retirés seulement quand l'amende est réglée (payée ou prélevée), y compris
+        //    après une désignation de conducteur. Rien si l'avis est annulé, ni jamais pour un véhicule non immatriculé
+        //    au flash (avis « à identifier »), même si la police identifie ensuite le conducteur.
+        //    permitSeen = avis définitivement traités (les anciens, déjà retirés au flash, y sont : jamais deux fois).
         if (tick % 40 == 0) {
             ListTag fines = FinesBridge.list(s, null);
             boolean first = !d.eco.contains("permitSeen");
-            Set<Long> seen = new HashSet<>();
-            for (long v : d.eco.getLongArray("permitSeen")) seen.add(v);
+            Set<Long> done = new HashSet<>();
+            for (long v : d.eco.getLongArray("permitSeen")) done.add(v);
             boolean changed = false;
             for (Tag t0 : fines) {
                 CompoundTag f = (CompoundTag) t0;
                 long id = f.getLong("id");
-                if (!seen.add(id)) continue;
+                if (done.contains(id)) continue;
+                String status = f.getString("status");
+                boolean paid = status.equals("PAYEE") || status.equals("PRELEVEE");
+                boolean unregistered = f.getString("plate").isEmpty(); // non immatriculé au flash : jamais de point
+                if (!first && !unregistered && !paid && !status.equals("ANNULEE")) continue; // en attente de paiement
+                done.add(id);
                 changed = true;
-                if (first || !f.hasUUID("driverId")) continue;
+                if (first || unregistered || !paid || !f.hasUUID("driverId")) continue;
                 int excess = f.getInt("speed") - f.getInt("limit");
                 if (excess <= 0) continue;
-                int pts = pointsFor(excess);
-                removePoints(s, f.getUUID("driverId"), pts, "excès de vitesse de " + excess + " km/h (" + f.getString("plate") + ")");
+                removePoints(s, f.getUUID("driverId"), pointsFor(excess), "excès de vitesse de " + excess + " km/h (" + f.getString("plate") + ")");
             }
             if (changed || first) {
-                d.eco.putLongArray("permitSeen", seen.stream().mapToLong(Long::longValue).toArray());
+                d.eco.putLongArray("permitSeen", done.stream().mapToLong(Long::longValue).toArray());
                 d.setDirty();
             }
         }
