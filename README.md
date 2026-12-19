@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.15-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.0.16-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
@@ -137,6 +137,7 @@ Les enceintes de club (boomer et tweeter) ont leurs propres textures `speaker_co
 ### 🏦 Banque et administration
 - **CréditCraft** : connexion avec l'e-mail et le mot de passe du personnage (PersoManager), comptes, IBAN, virements, bénéficiaires enregistrés et historique.
 - Cartes d'identité, permis et amendes (Info.gouv, ANTS). Avec PersoManager 1.8.3 ou plus récent, la photo de la carte d'identité et du permis montre le personnage (coiffure comprise).
+- **Titulaire sur la carte** : avec le pack de ressources **Réaliste 512x512**, le nom, prénom, naissance, sexe/taille et numéro de la carte d'identité, et ceux du permis, sont écrits sur la carte (en main, dans l'inventaire, au sol). Sans ce pack, la carte reste inchangée (infobulle et clic droit). La carte d'abonnement n'affiche aucune donnée personnelle.
 - API `Economy`, `Identity` et `BusinessApi` pour les autres mods.
 
 ### 🏢 MineBusiness (entreprises)

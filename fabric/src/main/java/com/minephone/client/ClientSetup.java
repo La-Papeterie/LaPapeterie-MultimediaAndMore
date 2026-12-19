@@ -41,6 +41,7 @@ public final class ClientSetup implements ClientModInitializer {
         KeyBindingHelper.registerKeyBinding(MINIMAP_ZOOM);
         com.minephone.network.NetClient.register();
         AirPods.init();
+        CardRender.init();
         GuiFit.init();
         HudRenderCallback.EVENT.register((g, pt) -> {
             int w = g.guiWidth(), h = g.guiHeight();

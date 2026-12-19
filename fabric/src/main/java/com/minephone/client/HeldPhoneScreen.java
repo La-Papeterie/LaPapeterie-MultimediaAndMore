@@ -73,7 +73,7 @@ public final class HeldPhoneScreen {
     }
 
     /** Pack de ressources Réaliste actif : marqueur assets/multimedia/pack_level.txt = « realiste » (relu toutes les 5 s, donc après un rechargement). */
-    private static boolean realistic() {
+    static boolean realistic() {
         long now = System.currentTimeMillis();
         if (now - lastCfg > 5_000) {
             lastCfg = now;

@@ -8,6 +8,11 @@ Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull,
 - Enceintes de club : membrane du boomer (`speaker_cone.png`) et du tweeter (`speaker_tweeter.png`, texture à part) au lieu du bloc de charbon vanilla ; textures 64x64 dans le mod, autres tailles dans les packs.
 - Non testé en jeu (compilé seulement). À regarder : la bande centrale (x 6,5 à 9,5) mord de ~0,4 px sur le bord intérieur des vinyles (x 6,5 à 6,9) ; LED en anneau et effet de poussée du boomer inchangés dans le code.
 
+## 19/12/2026 - Version 1.0.16 (Yahiito, avec Claude)
+
+- Carte d'identité et permis : avec le pack Réaliste 512x512 (pack_level.txt = realiste), le titulaire est dessiné sur la carte par un rendu d'objet custom (`CardRender`) : colonne à 36 % de l'emprise (446x280 centrée dans le 512), lignes à 34/47/61/75/88 %, encre #222C46. Identité : nom, prénom, naissance, sexe · taille, n° ; permis : nom, prénom, naissance, date de délivrance, n°. Abonnement : rien.
+- Non testé en jeu (compilé seulement) : position/taille du texte, lisibilité en inventaire, face avant en main, police par défaut (pas monospace). Le permis n'a pas de ligne « validité » (seulement la délivrance). Textures 64x64 non touchées.
+
 ## Reprise du journal (historique récent tiré de git)
 
 - 18/12/2026 - Yahiito : Version 1.0.14 : retire l'option de lien du compte du téléphone vers la télé
