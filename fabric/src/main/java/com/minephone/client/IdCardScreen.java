@@ -57,9 +57,11 @@ public class IdCardScreen extends Screen {
         g.flush();
         g.pose().popPose();
         int below = (int) (height / 2f + 140 * s) - 2;
+        String born = id.getString("lieu").isEmpty() ? "" : "Né(e) à " + id.getString("lieu");
         String extra = license
                 ? "Points : " + id.getInt("points") + "/12 · " + (id.getBoolean("valid") ? "valide" : "ANNULÉ")
-                : id.getString("lieu").isEmpty() ? "" : "Né(e) à " + id.getString("lieu");
+                : id.contains("delivre") ? "Délivrée le " + com.minephone.client.gui.Ui.dateNum(id.getLong("delivre")) : "";
+        if (!born.isEmpty()) extra = extra.isEmpty() ? born : born + " · " + extra;
         g.drawCenteredString(font, extra, width / 2, below, license && !id.getBoolean("valid") ? 0xFFFF5555 : 0xFFFFFFFF);
         g.drawCenteredString(font, "Échap pour fermer", width / 2, below + 12, 0xFFAAAAAA);
     }
