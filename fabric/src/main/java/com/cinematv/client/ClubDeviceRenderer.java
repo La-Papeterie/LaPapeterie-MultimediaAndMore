@@ -27,7 +27,7 @@ public class ClubDeviceRenderer implements BlockEntityRenderer<ClubDeviceBlockEn
     private static final ResourceLocation MIRROR = new ResourceLocation("minecraft", "textures/block/iron_block.png");
     private static final ResourceLocation CONE = new ResourceLocation("multimedia", "textures/block/speaker_cone.png");
     private static final ResourceLocation TWEETER = new ResourceLocation("multimedia", "textures/block/speaker_tweeter.png");
-    private static final ResourceLocation VINYL = new ResourceLocation("minecraft", "textures/item/music_disc_13.png");
+    private static final ResourceLocation VINYL = new ResourceLocation("multimedia", "textures/block/dj_cd.png");
     private static final ResourceLocation GRILLE = new ResourceLocation("multimedia", "textures/block/metal_grille.png");
     private static final ResourceLocation CABINET = new ResourceLocation("multimedia", "textures/block/cabinet.png");
     private static final ResourceLocation RIGGING = new ResourceLocation("multimedia", "textures/block/device_metal.png");
@@ -730,7 +730,7 @@ public class ClubDeviceRenderer implements BlockEntityRenderer<ClubDeviceBlockEn
         pose.translate(0.5, 0, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
 
-        // Deux vinyles qui tournent
+        // Deux CD qui tournent
         VertexConsumer vinyl = buffers.getBuffer(RenderType.entityCutout(VINYL));
         for (float x : new float[]{-0.27f, 0.27f}) {
             pose.pushPose();

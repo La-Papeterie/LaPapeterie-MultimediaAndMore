@@ -17,6 +17,14 @@ Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull,
 
 - Cartes : mise en page du titulaire recalée sur les coordonnées réelles du pack Réaliste (colonne x=195, largeur 228, lignes à y=215…367, corps 19 px). Non testé en jeu.
 
+## 19/12/2026 - Version 1.0.19 (Yahiito, avec Claude)
+
+- Lattes en bois (clair et foncé) : fond noir retiré, lattes plaquées au mur (le bloc avait déjà noOcclusion) ; collision inchangée.
+- Platines DJ : CD (`textures/block/dj_cd.png`, 64x64, fourni par la session Packs) à la place du disque vanilla.
+- Enceinte Bluetooth : 4 faces haut/bas lisaient hors de la texture (UV jusqu'à 23), recadrées.
+- Points de permis : voir l'étape ci-dessous.
+- Non testé en jeu (compilé seulement).
+
 ## 19/12/2026 - Version 1.0.19, étape intermédiaire (Yahiito, avec Claude)
 
 - Points de permis : retirés seulement quand l'amende est payée ou prélevée ; rien si annulée ; jamais pour un véhicule non immatriculé au flash. Points au conducteur réel. Aucun changement requis dans Véhicules.
