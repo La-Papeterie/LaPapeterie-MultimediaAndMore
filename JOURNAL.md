@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
+## 20/12/2026 - Version 1.0.22 (Yahiito, avec Claude)
+
+- AirPods (objet en main, posé, inventaire) : nouveau modèle 3D (tête arrondie, embout, grille noire, tige à embout métal, boîtier ouvert), texture `textures/item/airpods_3d.png`. Modèle porté inchangé.
+- Blockbench non accessible : modèle JSON écrit à la main, contrôlé par un rendu hors jeu.
+- Non testé en jeu.
+
 ## 20/12/2026 - Version 1.0.21 (Yahiito, avec Claude)
 
 - AirPods portés : modèle fortement réduit (petit embout et courte tige collés à la tête, ou à la couche externe du skin si elle est affichée). Modèle en main inchangé. Sous un casque d'armure, ils sont désormais cachés.
