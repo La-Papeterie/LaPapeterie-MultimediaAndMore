@@ -486,9 +486,9 @@ public final class ClientPhone {
                 pc.ssid = t.getString("ssid");
                 mc.setScreen(pc);
             }
-            case "wifi_list", "wifi_pcs", "box_info", "pc_photos" -> ClientWifi.receive(a, t);
+            case "wifi_list", "wifi_pcs", "box_info", "pc_photos", "wifi_printers" -> ClientWifi.receive(a, t);
             case "printer_open" -> mc.setScreen(new PrinterScreen(net.minecraft.core.BlockPos.of(t.getLong("pos")),
-                    t.getString("ssid"), t.getBoolean("online")));
+                    t.getString("ssid"), t.getBoolean("online"), t.getBoolean("owner")));
             case "wifi_ok" -> {
                 if (t.getBoolean("printer")) {
                     if (mc.screen instanceof PrinterScreen ps) ps.connected(t.getString("ssid"));

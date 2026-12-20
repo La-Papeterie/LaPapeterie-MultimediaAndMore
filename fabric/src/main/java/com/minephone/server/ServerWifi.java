@@ -73,6 +73,15 @@ public final class ServerWifi {
         return b != null && inRange(bp, p.blockPosition()) ? b : null;
     }
 
+    /** Imprimantes chargées et connectées à cette box. */
+    static java.util.List<com.minephone.block.PrinterBlock.Entity> printers(Level level, BoxBlockEntity b) {
+        var out = new java.util.ArrayList<com.minephone.block.PrinterBlock.Entity>();
+        for (GlobalPos gp : com.minephone.block.PrinterBlock.LOADED)
+            if (gp.dimension() == level.dimension() && level.getBlockEntity(gp.pos()) instanceof com.minephone.block.PrinterBlock.Entity e && printerBox(level, e) == b)
+                out.add(e);
+        return out;
+    }
+
     public static String pcName(ComputerBlockEntity pc) {
         String n = pc.data.getString("name");
         return n.isEmpty() ? "PORTABLE-" + Math.abs(pc.getBlockPos().hashCode() % 9999) : n;
@@ -266,13 +275,8 @@ public final class ServerWifi {
                     return;
                 }
                 com.minephone.block.PrinterBlock.Entity target = null;
-                for (GlobalPos gp : com.minephone.block.PrinterBlock.LOADED) {
-                    if (gp.dimension() != level.dimension()) continue;
-                    if (level.getBlockEntity(gp.pos()) instanceof com.minephone.block.PrinterBlock.Entity e && printerBox(level, e) == b) {
-                        target = e;
-                        break;
-                    }
-                }
+                for (var e : printers(level, b))
+                    if (target == null || e.getBlockPos().asLong() == t.getLong("printer")) target = e; // l'imprimante choisie, sinon la première
                 if (target == null) {
                     msg(p, "Aucune imprimante sur le réseau " + b.ssid);
                     return;
@@ -289,15 +293,28 @@ public final class ServerWifi {
                     String text = t.getString("text");
                     it.putString("text", text.length() > 4000 ? text.substring(0, 4000) : text);
                 }
+                if (t.getBoolean("bw")) it.putBoolean("bw", true);
                 if (!title.isEmpty()) item.setHoverName(net.minecraft.network.chat.Component.literal(title).withStyle(st -> st.withItalic(false)));
-                BlockPos tp = target.getBlockPos();
-                var ent = new net.minecraft.world.entity.item.ItemEntity(level, tp.getX() + 0.5, tp.getY() + 0.6, tp.getZ() + 0.5, item);
-                ent.setDeltaMovement(0, 0.15, 0);
-                level.addFreshEntity(ent);
-                level.playSound(null, tp, net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, net.minecraft.sounds.SoundSource.BLOCKS, 1f, 0.8f);
-                target.printed++;
+                int copies = Math.max(1, Math.min(16, t.getInt("copies")));
+                for (int i = 0; i < copies; i++) target.print(item.copy()); // chaque feuille sort à son tour, avec l'animation et les bruits
                 target.setChanged();
-                msg(p, "Impression envoyée (" + (photo ? "photo" : "document") + ")");
+                msg(p, "Impression envoyée : " + copies + " × " + (photo ? "photo" : "document") + (t.getBoolean("bw") ? " (N&B)" : ""));
+            }
+            case "wifi_printers" -> {
+                BoxBlockEntity b = senderBox(p, t, pc);
+                net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+                if (b != null) for (var e : printers(level, b)) {
+                    CompoundTag x = new CompoundTag();
+                    BlockPos bp = e.getBlockPos();
+                    x.putLong("pos", bp.asLong());
+                    x.putString("name", "Imprimante " + bp.getX() + " " + bp.getY() + " " + bp.getZ());
+                    x.putInt("queued", e.queueSize());
+                    x.putString("ssid", b.ssid);
+                    l.add(x);
+                }
+                CompoundTag r = new CompoundTag();
+                r.put("list", l);
+                send(p, "wifi_printers", r);
             }
             case "pc_photos" -> {
                 if (pc == null) return;

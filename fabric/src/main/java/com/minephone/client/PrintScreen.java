@@ -12,6 +12,7 @@ public class PrintScreen extends Screen {
     private final CompoundTag d;
     private final boolean photo;
     private int scroll;
+    private boolean started;
 
     private PrintScreen(CompoundTag d, boolean photo) {
         super(Component.literal("Impression"));
@@ -30,7 +31,12 @@ public class PrintScreen extends Screen {
             int w = Math.min(width - 60, 300), h = w * 3 / 4 + 30;
             int x = (width - w) / 2, y = (height - h) / 2;
             g.fill(x, y, x + w, y + h, 0xFFF8F8F4);
-            var p = PhotoCache.get(d.getLong("pid"));
+            long pid = d.getLong("pid");
+            if (VideoCache.isVideo(pid) && !started) { // vidéo imprimée : elle se lance avec le son
+                started = true;
+                VideoCache.play(pid);
+            }
+            var p = VideoCache.isVideo(pid) ? VideoCache.frame(pid) : PhotoCache.print(d);
             if (p != null) {
                 float s = Math.min((w - 16f) / p.w(), (h - 40f) / p.h());
                 int dw = (int) (p.w() * s), dh = (int) (p.h() * s);

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "multimedia:block/cadre_photo"
+    },
+    "facing=east": {
+      "model": "multimedia:block/cadre_photo"
+    },
+    "facing=south": {
+      "model": "multimedia:block/cadre_photo"
+    },
+    "facing=west": {
+      "model": "multimedia:block/cadre_photo"
+    }
+  }
+}

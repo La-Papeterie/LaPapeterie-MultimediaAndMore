@@ -13,10 +13,31 @@ public final class ClientWifi {
     public static CompoundTag box = new CompoundTag();
     public static long boxAt;
     public static long[] pcPhotos = new long[0];
+    public static final List<CompoundTag> printers = new ArrayList<>();
+    public static boolean printersScanned;
 
     /** Imprime sur la première imprimante du réseau : depuis un PC (pc != 0) ou depuis le téléphone. */
     public static void print(long pc, String kind, String title, String text, long pid) {
         CompoundTag t = new CompoundTag();
+        t.putString("kind", kind);
+        t.putString("title", title);
+        t.putString("text", text);
+        t.putLong("pid", pid);
+        if (pc == 0 && !ClientPhone.wifiConnected()) {
+            ClientPhone.notify("settings", "Impression", "Connecte-toi au Wi-Fi d'une box");
+            return;
+        }
+        if (pc != 0) t.putLong("pc", pc);
+        else t.putLong("box", ClientPhone.settings().getLong("wifiBox"));
+        PrintDialog.open(t); // menu : imprimante, couleur ou N&B, exemplaires
+    }
+
+    /** Envoi réel, depuis le menu d'impression. */
+    static void sendPrint(long pc, String kind, String title, String text, long pid, long printer, boolean bw, int copies) {
+        CompoundTag t = new CompoundTag();
+        t.putLong("printer", printer);
+        t.putBoolean("bw", bw);
+        t.putInt("copies", copies);
         if (pc != 0) t.putLong("pc", pc);
         else {
             if (!ClientPhone.wifiConnected()) {
@@ -36,6 +57,11 @@ public final class ClientWifi {
 
     static void receive(String a, CompoundTag t) {
         switch (a) {
+            case "wifi_printers" -> {
+                printers.clear();
+                for (Tag x : t.getList("list", Tag.TAG_COMPOUND)) printers.add((CompoundTag) x);
+                printersScanned = true;
+            }
             case "wifi_list" -> {
                 networks.clear();
                 for (Tag x : t.getList("list", Tag.TAG_COMPOUND)) networks.add((CompoundTag) x);

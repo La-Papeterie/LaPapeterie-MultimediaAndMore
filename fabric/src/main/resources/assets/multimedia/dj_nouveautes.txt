@@ -1,0 +1,8 @@
+- CinemaTV fait maintenant partie de La Papeterie - Multimédia and More.
+- Navigateur sans MCEF : les platines et les télés utilisent le Chrome ou l'Edge de ton ordinateur.
+- Connexion Google : bandeau bleu « Ouvrir dans le navigateur » sur une platine bloquée à la connexion.
+- Potards : un clic sur la couronne place l'aiguille à cet endroit ; glisser vers le haut ou la droite ; Maj pour un réglage fin ; clic droit = centre.
+- Faders : clic sur la piste = saut, clic sur le curseur = attrapé sans saut ; molette en 20 crans (Maj : 1 cran).
+- Son des platines et des télés capté sans délai visible et calé sur l'image.
+- Télés : YouTube TV à la télécommande, diffusion depuis un vrai téléphone, chaque télé sous son nom ; bouton Compte (connexion par code YouTube).
+- Table de DJ sans rectangles gris, CD sur les platines, textures de membrane des enceintes.

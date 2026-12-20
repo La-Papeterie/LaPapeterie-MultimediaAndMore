@@ -40,6 +40,8 @@ public final class ClientSetup implements ClientModInitializer {
         KeyBindingHelper.registerKeyBinding(OPEN);
         KeyBindingHelper.registerKeyBinding(MINIMAP_ZOOM);
         com.minephone.network.NetClient.register();
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.minephone.MinePhone.FRAME_BE.get(), PhotoFrameRenderer::new);
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.minephone.MinePhone.PRINTER_BE.get(), PrinterRenderer::new);
         AirPods.init();
         CardRender.init();
         GuiFit.init();

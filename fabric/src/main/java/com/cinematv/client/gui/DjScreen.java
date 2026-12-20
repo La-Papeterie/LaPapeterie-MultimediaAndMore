@@ -428,6 +428,10 @@ public class DjScreen extends Screen {
                 () -> { if (b.deckLoop[d]) sendLoop(b, d, com.cinematv.client.DeckLoop.CMD_RESTART); }) {
             @Override
             public boolean mouseScrolled(double mx, double my, double delta) {
+        if (update != null) {
+            update.scroll(delta);
+            return true;
+        }
                 loopLength(d, delta > 0 ? 1 : -1);
                 return true;
             }
@@ -596,8 +600,16 @@ public class DjScreen extends Screen {
         return Mth.clamp(Math.max(e.bass, e.voice), 0, 1);
     }
 
+    private com.minephone.client.gui.SoftwareUpdate update = com.minephone.client.gui.SoftwareUpdate.pending("dj", "Logiciel DJ", 0xFF26C6DA);
+
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float pt) {
+        if (update != null && update.done()) update = null;
+        renderDj(g, mouseX, mouseY, pt);
+        if (update != null) update.render(g, width, height, mouseX, mouseY);
+    }
+
+    private void renderDj(GuiGraphics g, int mouseX, int mouseY, float pt) {
         ClubDeviceBlockEntity b = dj();
         // Châssis du contrôleur
         Look.brushed(g, 0, 0, width, height, 0xFF20242C, 0xFF0E1014);
@@ -714,6 +726,10 @@ public class DjScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (update != null) {
+            update.click(mx, my, width, height);
+            return true;
+        }
         if (super.mouseClicked(mx, my, button)) return true;
         if (radioMenu >= 0) {
             radioMenu = -1;

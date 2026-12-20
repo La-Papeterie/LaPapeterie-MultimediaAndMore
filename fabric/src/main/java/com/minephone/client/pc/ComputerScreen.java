@@ -253,6 +253,8 @@ public class ComputerScreen extends Screen {
         super.init();
     }
 
+    private com.minephone.client.gui.SoftwareUpdate update = com.minephone.client.gui.SoftwareUpdate.pending("pc", "Windows La Papeterie", 0xFF3D8BFF);
+
     @Override
     public void render(GuiGraphics base, int mx, int my, float pt) {
         com.minephone.client.gui.FitGraphics g = com.minephone.client.gui.FitGraphics.of(base);
@@ -261,10 +263,16 @@ public class ComputerScreen extends Screen {
         render0(g, (int) (mx / k), (int) (my / k), pt);
         g.pose().popPose();
         g.flush();
+        if (update != null && update.done()) update = null;
+        if (update != null) update.render(base, width, height, mx, my);
     }
 
     @Override
     public boolean mouseClicked(double mx, double my, int b) {
+        if (update != null) {
+            update.click(mx, my, width, height);
+            return true;
+        }
         return mouseClicked0(mx / k, my / k, b);
     }
 
@@ -280,6 +288,10 @@ public class ComputerScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double d) {
+        if (update != null) {
+            update.scroll(d);
+            return true;
+        }
         return mouseScrolled0(mx / k, my / k, d);
     }
 

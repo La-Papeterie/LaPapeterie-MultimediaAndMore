@@ -2,6 +2,16 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
+## 20/12/2026 - Version 1.0.25 (Bready, avec Claude)
+
+- Notes de mise à jour séparées : téléphone (`nouveautes.txt`), table de DJ (`dj_nouveautes.txt`) et PC (`pc_nouveautes.txt`), chacun avec son écran de mise à jour animé (`SoftwareUpdate`). Corrige la version MineOS affichée (1.x plus récent que 2.x de MinePhone).
+- Cadre photo (`cadre_photo`) : taille réglable 1 à 8 blocs (accroupi, main vide), affiche une photo ou vidéo imprimée ; une seule vidéo animée à la fois (la plus proche), les autres en miniature.
+- Album photo (`album_photo`) : 48 pages, titre et description par page, glisser une impression depuis la barre d'inventaire, livre stylisé avec pages qui tournent et photos scotchées.
+- Imprimante : modèle refait dans Blockbench (`fabric/blockbench/imprimante.bbmodel`), écran de façade animé (état, progression, compteur), feuille qui sort, file d'impression, vrais sons (enregistrement Wikimedia Commons, domaine public).
+- Menu d'impression (téléphone et PC) : choix de l'imprimante du réseau, couleur ou noir et blanc, 1 à 16 exemplaires. Photocopie depuis l'imprimante (photos, pages, page d'un livre), ouverte à tous.
+- Testé en jeu par Bready (sons validés).
+- Attention : les tirages N&B des photos sont convertis côté client (texture `photo_gray/<pid>`).
+
 ## 20/12/2026 - Version 1.0.24 (Bready, avec Claude)
 
 - Table de DJ, potards : clic sur la couronne = l'aiguille saute à cet endroit ; glisser haut/droite ; Maj = fin ; molette en 20 crans ; clic droit = centre (plus de double-clic).

@@ -202,6 +202,26 @@ public final class ServerPhone {
 
     public static void handle(ServerPlayer p, CompoundTag t) {
         String a = t.getString("a");
+        if (a.equals("frame_size")) { // cadre photo (pas besoin d'un téléphone)
+            com.minephone.block.PhotoFrameBlock.size(p, t);
+            return;
+        }
+        if (a.equals("printer_copy")) {
+            com.minephone.block.PrinterBlock.copy(p, t);
+            return;
+        }
+        if (a.equals("album_add")) {
+            com.minephone.item.PhotoAlbumItem.add(p, t);
+            return;
+        }
+        if (a.equals("album_edit")) {
+            com.minephone.item.PhotoAlbumItem.edit(p, t);
+            return;
+        }
+        if (a.equals("album_remove")) {
+            com.minephone.item.PhotoAlbumItem.remove(p, t);
+            return;
+        }
         if (t.hasUUID("id")) Devices.use(p, t.getUUID("id"));
         MinecraftServer server = p.server;
         PhoneData data = PhoneData.get(server);
@@ -288,7 +308,7 @@ public final class ServerPhone {
             }
             return;
         }
-        if (a.startsWith("wifi_") || a.startsWith("box_") || a.startsWith("pc_photo") || a.equals("print")) {
+        if (a.startsWith("wifi_") || a.startsWith("box_") || a.startsWith("pc_photo") || a.equals("print") || a.equals("wifi_printers")) {
             ServerWifi.handle(p, t);
             return;
         }

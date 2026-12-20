@@ -1,0 +1,29 @@
+{
+ "printer.start": {
+  "sounds": [
+   {
+    "name": "multimedia:printer/start",
+    "attenuation_distance": 10
+   }
+  ],
+  "subtitle": "Imprimante"
+ },
+ "printer.printing": {
+  "sounds": [
+   {
+    "name": "multimedia:printer/printing",
+    "attenuation_distance": 10
+   }
+  ],
+  "subtitle": "Imprimante"
+ },
+ "printer.end": {
+  "sounds": [
+   {
+    "name": "multimedia:printer/end",
+    "attenuation_distance": 10
+   }
+  ],
+  "subtitle": "Imprimante"
+ }
+}

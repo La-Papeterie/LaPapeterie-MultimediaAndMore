@@ -41,18 +41,24 @@ public final class OsUpdate {
         return modVersion;
     }
 
+    /** MinePhone 2.42.0 → MineOS 42.0 ; Multimédia 1.0.24 → MineOS 43.24 (la suite). */
+    private static String mineOs(String v) {
+        String[] p = v.split("\\.");
+        if (p.length < 3) return "MineOS " + v;
+        if (p[0].equals("1")) return "MineOS " + (43 + parse(p[1])) + "." + p[2];
+        return "MineOS " + p[1] + "." + p[2];
+    }
+
     /** Version de MineOS affichée (ex. mod 2.20.2 → MineOS 20.2). */
     public static String osVersion() {
-        String[] p = modVersion().split("\\.");
-        return "MineOS " + (p.length >= 3 ? p[1] + "." + p[2] : modVersion());
+        return mineOs(modVersion());
     }
 
     /** Version installée sur ce téléphone (celle qu'il affiche dans Réglages). */
     public static String installed() {
         String s = ClientPhone.settings().getString("osSeen");
         if (s.isEmpty()) return osVersion();
-        String[] p = s.split("\\.");
-        return "MineOS " + (p.length >= 3 ? p[1] + "." + p[2] : s);
+        return mineOs(s);
     }
 
     private static String logged;
@@ -86,8 +92,13 @@ public final class OsUpdate {
         return out;
     }
 
+    /** Multimédia and More repart de 1.0.0 : ses versions viennent après celles de MinePhone (2.x). */
+    private static String norm(String v) {
+        return v.startsWith("1.") ? "3." + v.substring(2) : v;
+    }
+
     private static int cmp(String a, String b) {
-        String[] x = a.split("[.]"), y = b.split("[.]");
+        String[] x = norm(a).split("[.]"), y = norm(b).split("[.]");
         for (int i = 0; i < Math.max(x.length, y.length); i++) {
             int u = i < x.length ? parse(x[i]) : 0, v = i < y.length ? parse(y[i]) : 0;
             if (u != v) return Integer.compare(u, v);

@@ -47,6 +47,34 @@ public final class PhotoCache {
         return p;
     }
 
+    private static final Map<Long, Photo> GRAY = new HashMap<>();
+
+    /** Version noir et blanc d'une photo (tirage N&B), faite une fois depuis la photo en couleur. */
+    public static Photo gray(long pid) {
+        Photo g = GRAY.get(pid);
+        if (g != null) return g;
+        Photo p = thumb(pid);
+        if (p == null || !(Minecraft.getInstance().getTextureManager().getTexture(p.tex()) instanceof DynamicTexture dt) || dt.getPixels() == null) return p;
+        NativeImage src = dt.getPixels(), ni = new NativeImage(src.getWidth(), src.getHeight(), false);
+        for (int y = 0; y < src.getHeight(); y++)
+            for (int x = 0; x < src.getWidth(); x++) {
+                int c = src.getPixelRGBA(x, y), r = c & 255, gr = c >> 8 & 255, b = c >> 16 & 255;
+                int l = (r * 77 + gr * 150 + b * 29) >> 8;
+                ni.setPixelRGBA(x, y, 0xFF000000 | l << 16 | l << 8 | l);
+            }
+        var rl = new net.minecraft.resources.ResourceLocation(com.minephone.MinePhone.MODID, "photo_gray/" + pid);
+        Minecraft.getInstance().getTextureManager().register(rl, new DynamicTexture(ni));
+        g = new Photo(rl, p.w(), p.h());
+        GRAY.put(pid, g);
+        return g;
+    }
+
+    /** Photo d'une impression : en couleur ou en noir et blanc selon le tirage. */
+    public static Photo print(CompoundTag printTag) {
+        long pid = printTag.getLong("pid");
+        return printTag.getBoolean("bw") ? gray(pid) : get(pid);
+    }
+
     /** JPEG vers image Minecraft, ou null si illisible. */
     public static NativeImage decode(byte[] jpeg) throws java.io.IOException {
         BufferedImage img = ImageIO.read(new ByteArrayInputStream(jpeg));

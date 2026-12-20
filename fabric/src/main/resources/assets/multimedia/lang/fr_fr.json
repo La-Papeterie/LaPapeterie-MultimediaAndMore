@@ -117,5 +117,7 @@
   "block.multimedia.bar_counter_marble_black": "Comptoir de bar (marbre noir)",
   "block.multimedia.bar_counter_light": "Comptoir de bar (bois clair)",
   "block.multimedia.bar_counter_industrial": "Comptoir de bar (industriel)",
-  "block.multimedia.bar_counter_lounge": "Comptoir de bar (lounge velours)"
+  "block.multimedia.bar_counter_lounge": "Comptoir de bar (lounge velours)",
+  "block.multimedia.cadre_photo": "Cadre photo",
+  "item.multimedia.album_photo": "Album photo"
 }

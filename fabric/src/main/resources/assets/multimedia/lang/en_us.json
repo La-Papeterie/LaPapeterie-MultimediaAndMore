@@ -117,5 +117,7 @@
   "block.multimedia.bar_counter_marble_black": "Bar counter (black marble)",
   "block.multimedia.bar_counter_light": "Bar counter (light wood)",
   "block.multimedia.bar_counter_industrial": "Bar counter (industrial)",
-  "block.multimedia.bar_counter_lounge": "Bar counter (velvet lounge)"
+  "block.multimedia.bar_counter_lounge": "Bar counter (velvet lounge)",
+  "block.multimedia.cadre_photo": "Photo frame",
+  "item.multimedia.album_photo": "Photo album"
 }

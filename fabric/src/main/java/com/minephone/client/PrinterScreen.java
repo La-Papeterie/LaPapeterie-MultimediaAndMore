@@ -17,8 +17,11 @@ public class PrinterScreen extends Screen {
     private long selected;
     private EditBox key;
 
-    public PrinterScreen(BlockPos pos, String ssid, boolean online) {
+    private final boolean owner;
+
+    public PrinterScreen(BlockPos pos, String ssid, boolean online, boolean owner) {
         super(Component.literal("Imprimante"));
+        this.owner = owner;
         this.pos = pos;
         this.ssid = ssid;
         this.online = online;
@@ -50,11 +53,17 @@ public class PrinterScreen extends Screen {
             t.putString("key", key.getValue());
             ClientWifi.send("wifi_join", t);
         }).bounds(cx + 34, height / 2 + 50, 60, 18).build()).visible = selected != 0;
-        addRenderableWidget(Button.builder(Component.literal("Fermer"), b -> onClose()).bounds(cx - 30, height / 2 + 76, 60, 18).build());
+        addRenderableWidget(Button.builder(Component.literal("Fermer"), b -> onClose()).bounds(cx + 4, height / 2 + 76, 60, 18).build());
+        addRenderableWidget(Button.builder(Component.literal("Photocopie"), b -> minecraft.setScreen(new CopyScreen(pos)))
+                .bounds(cx - 84, height / 2 + 76, 80, 18).build());
     }
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
+        if (!owner) { // pas à moi : photocopie seulement
+            minecraft.setScreen(new CopyScreen(pos));
+            return;
+        }
         renderBackground(g);
         int cx = width / 2, y = height / 2 - 80;
         Ui.roundRect(g, cx - 110, y - 10, 220, 190, 8, 0xF0F4F4F6);

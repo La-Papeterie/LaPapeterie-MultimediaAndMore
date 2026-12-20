@@ -95,6 +95,18 @@ public class MinePhone implements net.fabricmc.api.ModInitializer {
     public static final RegistryObject<Item> PRINT_PHOTO = ITEMS.register("photo_imprimee",
             () -> new com.minephone.item.PrintedItem(new Item.Properties().stacksTo(1), true));
 
+    public static final RegistryObject<net.minecraft.world.level.block.Block> FRAME = BLOCKS.register("cadre_photo",
+            () -> new com.minephone.block.PhotoFrameBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(0.5f).noOcclusion().noCollission()));
+    public static final RegistryObject<Item> FRAME_ITEM = ITEMS.register("cadre_photo",
+            () -> new net.minecraft.world.item.BlockItem(FRAME.get(), new Item.Properties()));
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.minephone.block.PhotoFrameBlock.Entity>> FRAME_BE =
+            BLOCK_ENTITIES.register("cadre_photo", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(
+                    com.minephone.block.PhotoFrameBlock.Entity::new, FRAME.get()).build(null));
+    public static final RegistryObject<Item> ALBUM = ITEMS.register("album_photo",
+            () -> new com.minephone.item.PhotoAlbumItem(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> ZONE_TOOL = ITEMS.register("zone_meteo",
             () -> new com.minephone.item.ZoneToolItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> ROAD_TOOL = ITEMS.register("outil_voirie",
@@ -119,6 +131,8 @@ public class MinePhone implements net.fabricmc.api.ModInitializer {
                 for (var b : PC.values()) out.accept(b.get());
                 out.accept(BOX_ITEM.get());
                 out.accept(PRINTER_ITEM.get());
+                out.accept(FRAME_ITEM.get());
+                out.accept(ALBUM.get());
                 out.accept(ZONE_TOOL.get());
                 out.accept(ROAD_TOOL.get());
                 out.accept(ADDRESS_TOOL.get());
