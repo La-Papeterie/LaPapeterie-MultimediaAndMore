@@ -97,21 +97,29 @@ public final class DjWidgets {
             g.drawCenteredString(font, label, 0, 0, 0xFF9AA3B5);
             g.pose().popPose();
             if (isHovered()) {
-                g.renderTooltip(font, Component.literal(label + " : " + v), mx, my);
+                g.renderTooltip(font, Component.literal(label + " : " + v + "  (glisser, molette, Maj = fin, clic droit = centre)"), mx, my);
             }
         }
 
         @Override
         public void onClick(double mx, double my) {
-            long now = System.currentTimeMillis();
-            if (now - lastClick < 300) set.accept(center);
-            lastClick = now;
-            dragAcc = 0;
+            dragAcc = 0; // plus de remise à zéro au double-clic : elle partait quand on tournait vite (clic droit pour remettre au centre)
+            // Clic sur la couronne : l'aiguille saute là où on a cliqué (le centre du bouton ne bouge rien, pour glisser sans saut)
+            int s = getWidth();
+            double ddx = mx - (getX() + s / 2.0), ddy = my - (getY() + s / 2.0);
+            if (ddx * ddx + ddy * ddy < (s / 4.0) * (s / 4.0)) return;
+            double a = Math.toDegrees(Math.atan2(ddy, ddx)) - 135; // 0 = butée gauche, 270 = butée droite
+            while (a < -45) a += 360;
+            float f = Mth.clamp((float) (a / 270.0), 0f, 1f); // le bas (zone morte) va vers la butée la plus proche
+            int v = min + Math.round(f * (max - min));
+            if (Math.abs(v - center) <= (max - min) / 40) v = center;
+            set.accept(v);
         }
 
+        /** Glisser vers le haut ou la droite = tourner ; toute la course en 100 px (Maj : 4 fois plus fin). */
         @Override
         protected void onDrag(double mx, double my, double dx, double dy) {
-            dragAcc += -dy * (max - min) / 120.0;
+            dragAcc += (dx - dy) * (max - min) / (net.minecraft.client.gui.screens.Screen.hasShiftDown() ? 400.0 : 100.0);
             int step = (int) dragAcc;
             if (step != 0) {
                 dragAcc -= step;
@@ -131,7 +139,8 @@ public final class DjWidgets {
         @Override
         public boolean mouseScrolled(double mx, double my, double delta) {
             if (!isMouseOver(mx, my)) return false;
-            set.accept(Mth.clamp(get.getAsInt() + (int) Math.signum(delta) * Math.max(1, (max - min) / 40), min, max));
+            int step = net.minecraft.client.gui.screens.Screen.hasShiftDown() ? 1 : Math.max(1, (max - min) / 20);
+            set.accept(Mth.clamp(get.getAsInt() + (int) Math.signum(delta) * step, min, max));
             return true;
         }
 
@@ -172,12 +181,18 @@ public final class DjWidgets {
             return inverted ? 1 - f : f;
         }
 
+        private double grab; // décalage entre la souris et le curseur quand on l'attrape (pas de saut)
+
+        /** Position de la souris en fraction de la course (0 = début). */
+        private double pos(double mx, double my) {
+            return vertical ? 1 - (my - getY() - 4) / (getHeight() - 8.0) : (mx - getX() - 4) / (getWidth() - 8.0);
+        }
+
         private void setFrom(double mx, double my) {
-            double f = vertical ? 1 - (my - getY() - 4) / (getHeight() - 8.0) : (mx - getX() - 4) / (getWidth() - 8.0);
-            f = Mth.clamp(f, 0, 1);
+            double f = Mth.clamp(pos(mx, my) - grab, 0, 1);
             if (inverted) f = 1 - f;
             int v = min + (int) Math.round(f * (max - min));
-            if (Math.abs(v - center) <= (max - min) / 50) v = center; // cran au centre
+            if (Math.abs(v - center) < Math.max(1, (max - min) / 100.0)) v = center; // petit cran au centre
             set.accept(v);
         }
 
@@ -219,13 +234,10 @@ public final class DjWidgets {
 
         @Override
         public void onClick(double mx, double my) {
-            long now = System.currentTimeMillis();
-            if (now - lastClick < 300) {
-                set.accept(center);
-            } else {
-                setFrom(mx, my);
-            }
-            lastClick = now;
+            // Clic sur le curseur : on l'attrape sans le faire sauter ; ailleurs : il saute là où on a cliqué
+            double d = pos(mx, my) - frac();
+            grab = Math.abs(d) * (vertical ? getHeight() - 8 : getWidth() - 8) <= 5 ? d : 0;
+            setFrom(mx, my);
         }
 
         @Override
@@ -234,9 +246,19 @@ public final class DjWidgets {
         }
 
         @Override
+        public boolean mouseClicked(double mx, double my, int button) {
+            if (button == 1 && isMouseOver(mx, my)) { // clic droit : retour au centre (remplace le double-clic)
+                set.accept(center);
+                return true;
+            }
+            return super.mouseClicked(mx, my, button);
+        }
+
+        @Override
         public boolean mouseScrolled(double mx, double my, double delta) {
             if (!isMouseOver(mx, my)) return false;
-            set.accept(Mth.clamp(get.getAsInt() + (int) Math.signum(delta) * (inverted ? -1 : 1), min, max));
+            int step = net.minecraft.client.gui.screens.Screen.hasShiftDown() ? 1 : Math.max(1, (max - min) / 20);
+            set.accept(Mth.clamp(get.getAsInt() + (int) Math.signum(delta) * step * (inverted ? -1 : 1), min, max));
             return true;
         }
 

@@ -745,14 +745,6 @@ public class DjScreen extends Screen {
     public boolean mouseReleased(double mx, double my, int button) {
         int d = deckAt(mx, my);
         WebBrowser br = d < 0 ? null : browser(d);
-        BrowserManager.Entry le = d < 0 ? null : BrowserManager.get().getDeck(pos, d);
-        if (br != null && isLogin(le) && !com.minephone.client.web.Web.loggingIn()) {
-            int[] lb = loginRect(preview[d]);
-            if (mx >= lb[0] && mx < lb[0] + lb[2] && my >= lb[1] && my < lb[1] + lb[3]) {
-                com.minephone.client.web.Web.login(br.getURL());
-                return true;
-            }
-        }
         if (br != null) {
             br.sendMouseRelease(bx(d, mx), by(d, my), button);
         }
@@ -772,14 +764,6 @@ public class DjScreen extends Screen {
         if (getFocused() != null && isDragging() && super.mouseDragged(mx, my, button, dx, dy)) return true;
         int d = deckAt(mx, my);
         WebBrowser br = d < 0 ? null : browser(d);
-        BrowserManager.Entry le = d < 0 ? null : BrowserManager.get().getDeck(pos, d);
-        if (br != null && isLogin(le) && !com.minephone.client.web.Web.loggingIn()) {
-            int[] lb = loginRect(preview[d]);
-            if (mx >= lb[0] && mx < lb[0] + lb[2] && my >= lb[1] && my < lb[1] + lb[3]) {
-                com.minephone.client.web.Web.login(br.getURL());
-                return true;
-            }
-        }
         if (br != null) {
             br.sendMouseMove(bx(d, mx), by(d, my));
             return true;
@@ -791,14 +775,6 @@ public class DjScreen extends Screen {
     public boolean mouseScrolled(double mx, double my, double delta) {
         int d = deckAt(mx, my);
         WebBrowser br = d < 0 ? null : browser(d);
-        BrowserManager.Entry le = d < 0 ? null : BrowserManager.get().getDeck(pos, d);
-        if (br != null && isLogin(le) && !com.minephone.client.web.Web.loggingIn()) {
-            int[] lb = loginRect(preview[d]);
-            if (mx >= lb[0] && mx < lb[0] + lb[2] && my >= lb[1] && my < lb[1] + lb[3]) {
-                com.minephone.client.web.Web.login(br.getURL());
-                return true;
-            }
-        }
         if (br != null) {
             br.sendMouseWheel(bx(d, mx), by(d, my), delta, 0);
             return true;

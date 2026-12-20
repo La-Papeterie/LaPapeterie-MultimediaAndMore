@@ -2,6 +2,13 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
+## 20/12/2026 - Version 1.0.24 (Bready, avec Claude)
+
+- Table de DJ, potards : clic sur la couronne = l'aiguille saute à cet endroit ; glisser haut/droite ; Maj = fin ; molette en 20 crans ; clic droit = centre (plus de double-clic).
+- Table de DJ, faders : clic sur la piste = saut, clic sur le curseur = attrapé sans saut ; cran central réduit ; molette en 20 crans ; clic droit = centre.
+- Corrige 1.0.23 : le bandeau de connexion ne réagit plus qu'au clic (relâcher pouvait fermer la fenêtre de connexion).
+- Testé en jeu par Bready.
+
 ## 20/12/2026 - Version 1.0.23 (Bready, avec Claude)
 
 - Table de DJ : bandeau bleu « Connexion bloquée ? Ouvrir dans le navigateur » sur une platine arrivée sur la page de connexion Google, comme sur le téléphone (vraie fenêtre, même profil).
