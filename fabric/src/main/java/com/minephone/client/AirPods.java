@@ -111,13 +111,14 @@ public final class AirPods {
             if (p.isInvisible() || !(WEARING.contains(p.getUUID()) || ClientBt.trinketAirPods(p))) return;
             ps.pushPose();
             getParentModel().getHead().translateAndRotate(ps);
-            // Deux écouteurs blancs (coque + tige) sur les oreilles, en unités de pixel de la tête (1/16 bloc).
+            // Taille réelle : petit embout dans l'oreille et courte tige, collés à la tête (ou à la couche externe
+            // du skin si elle est affichée), en unités de pixel de la tête (1/16 bloc).
             var vc = buf.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(TEX));
+            float skin = p.isModelPartShown(net.minecraft.world.entity.player.PlayerModelPart.HAT) ? 4.5f : 4f;
             for (float side : new float[]{-1, 1}) {
-                // Coque dans l'oreille (dépasse de la tête, donc visible même sous un casque) et tige vers le bas.
-                float a = side * 3.9f, b = side * 5.5f, c = side * 4.5f, d = side * 5.3f;
-                box(ps, vc, light, Math.min(a, b), -4.8f, -1.3f, Math.max(a, b), -2.6f, 1.1f, 0, 0);
-                box(ps, vc, light, Math.min(c, d), -2.6f, -0.7f, Math.max(c, d), 1.2f, 0.5f, 0, 2);
+                float a = side * 3.95f, b = side * (skin + 0.3f), c = side * skin, d = side * (skin + 0.25f);
+                box(ps, vc, light, Math.min(a, b), -4.1f, -0.45f, Math.max(a, b), -3.2f, 0.45f, 0, 0);
+                box(ps, vc, light, Math.min(c, d), -3.3f, -0.55f, Math.max(c, d), -1.8f, -0.15f, 0, 2);
             }
             ps.popPose();
         }

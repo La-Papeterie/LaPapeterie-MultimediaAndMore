@@ -2,6 +2,11 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
+## 20/12/2026 - Version 1.0.21 (Yahiito, avec Claude)
+
+- AirPods portés : modèle fortement réduit (petit embout et courte tige collés à la tête, ou à la couche externe du skin si elle est affichée). Modèle en main inchangé. Sous un casque d'armure, ils sont désormais cachés.
+- Non testé en jeu (compilé, rendu simulé hors jeu).
+
 ## 20/12/2026 - Release v1.0.20 (Yahiito, avec Claude)
 
 - Release GitHub publiée à la demande de Yahiito, sans attendre le test en jeu ; README mis à jour (cartes, points de permis).
