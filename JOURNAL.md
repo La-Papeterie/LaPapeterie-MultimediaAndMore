@@ -2,6 +2,10 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
+## 20/12/2026 - Release v1.0.20 (Yahiito, avec Claude)
+
+- Release GitHub publiée à la demande de Yahiito, sans attendre le test en jeu ; README mis à jour (cartes, points de permis).
+
 ## 19/12/2026 - Version 1.0.20 (Yahiito, avec Claude)
 
 - Cartes (pack Réaliste) : la photo dessinée est remplacée par la tête (avec chapeau) et le buste du skin du titulaire, en grand et en petit.

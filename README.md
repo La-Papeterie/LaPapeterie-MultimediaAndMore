@@ -137,7 +137,8 @@ Les enceintes de club (boomer et tweeter) ont leurs propres textures `speaker_co
 ### 🏦 Banque et administration
 - **CréditCraft** : connexion avec l'e-mail et le mot de passe du personnage (PersoManager), comptes, IBAN, virements, bénéficiaires enregistrés et historique.
 - Cartes d'identité, permis et amendes (Info.gouv, ANTS). Avec PersoManager 1.8.3 ou plus récent, la photo de la carte d'identité et du permis montre le personnage (coiffure comprise).
-- **Titulaire sur la carte** : avec le pack de ressources **Réaliste 512x512**, le nom, prénom, naissance, sexe/taille et numéro de la carte d'identité, et ceux du permis, sont écrits sur la carte (en main, dans l'inventaire, au sol). Sans ce pack, la carte reste inchangée (infobulle et clic droit). La carte d'abonnement n'affiche aucune donnée personnelle.
+- **Titulaire sur la carte** : avec le pack de ressources **Réaliste 512x512**, la tête et le buste du skin du titulaire remplacent la photo dessinée, et ses informations sont écrites sur la carte d'identité et le permis (en main, dans l'inventaire, au sol). Le clic droit ouvre la même carte en grand, avec points et validité ou lieu de naissance. Sans ce pack, la carte reste inchangée (infobulle et clic droit). La carte d'abonnement n'affiche aucune donnée personnelle.
+- **Points de permis** : retirés seulement quand l'amende est payée ou prélevée ; rien si elle est annulée ou si le véhicule n'était pas immatriculé.
 - API `Economy`, `Identity` et `BusinessApi` pour les autres mods.
 
 ### 🏢 MineBusiness (entreprises)
