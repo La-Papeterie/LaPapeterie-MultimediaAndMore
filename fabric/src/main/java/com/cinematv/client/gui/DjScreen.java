@@ -650,6 +650,9 @@ public class DjScreen extends Screen {
             g.fill(r[0], r[1], r[0] + r[2], r[1] + r[3], 0xFF000000);
             if (e != null) {
                 g.blit(e.texture, r[0], r[1], r[2], r[3], 0f, 0f, e.resW, e.resH, e.resW, e.resH);
+                // Google refuse les navigateurs pilotés : connexion dans une vraie fenêtre (même profil), comme sur le téléphone
+                if (com.minephone.client.web.Web.loggingIn()) loginBar(g, r, "Connecte-toi dans la fenêtre, puis ferme-la", 0xEE1C1C1E);
+                else if (isLogin(e)) loginBar(g, r, "Connexion bloquée ? Ouvrir dans le navigateur", 0xFF0A84FF);
             } else {
                 String why = b.deckUrl[d].isEmpty() ? "Choisis un site ou une radio" : BrowserManager.get().lastRefusal;
                 g.drawCenteredString(font, why.isEmpty() ? "Chargement…" : why, r[0] + r[2] / 2, r[1] + r[3] / 2 - 4, 0xFF777777);
@@ -661,6 +664,22 @@ public class DjScreen extends Screen {
             }
         }
         super.render(g, mouseX, mouseY, pt);
+    }
+
+    private static boolean isLogin(BrowserManager.Entry e) {
+        String u = e == null ? null : e.browser.getURL();
+        return u != null && u.contains("accounts.google.com");
+    }
+
+    /** Bandeau en bas de la fenêtre d'une platine. */
+    private static int[] loginRect(int[] r) {
+        return new int[]{r[0] + 4, r[1] + r[3] - 18, r[2] - 8, 14};
+    }
+
+    private void loginBar(GuiGraphics g, int[] r, String text, int color) {
+        int[] b = loginRect(r);
+        Look.round(g, b[0], b[1], b[0] + b[2], b[1] + b[3], 4, color);
+        g.drawCenteredString(font, font.plainSubstrByWidth(text, b[2] - 6), b[0] + b[2] / 2, b[1] + 3, 0xFFFFFFFF);
     }
 
     private static void panel(GuiGraphics g, int x0, int y0, int x1, int y1) {
@@ -703,6 +722,14 @@ public class DjScreen extends Screen {
         }
         int d = deckAt(mx, my);
         WebBrowser br = d < 0 ? null : browser(d);
+        BrowserManager.Entry le = d < 0 ? null : BrowserManager.get().getDeck(pos, d);
+        if (br != null && isLogin(le) && !com.minephone.client.web.Web.loggingIn()) {
+            int[] lb = loginRect(preview[d]);
+            if (mx >= lb[0] && mx < lb[0] + lb[2] && my >= lb[1] && my < lb[1] + lb[3]) {
+                com.minephone.client.web.Web.login(br.getURL());
+                return true;
+            }
+        }
         if (br != null) {
             activeDeck = d;
             for (EditBox u : urlBox) if (u != null) u.setFocused(false);
@@ -718,6 +745,14 @@ public class DjScreen extends Screen {
     public boolean mouseReleased(double mx, double my, int button) {
         int d = deckAt(mx, my);
         WebBrowser br = d < 0 ? null : browser(d);
+        BrowserManager.Entry le = d < 0 ? null : BrowserManager.get().getDeck(pos, d);
+        if (br != null && isLogin(le) && !com.minephone.client.web.Web.loggingIn()) {
+            int[] lb = loginRect(preview[d]);
+            if (mx >= lb[0] && mx < lb[0] + lb[2] && my >= lb[1] && my < lb[1] + lb[3]) {
+                com.minephone.client.web.Web.login(br.getURL());
+                return true;
+            }
+        }
         if (br != null) {
             br.sendMouseRelease(bx(d, mx), by(d, my), button);
         }
@@ -737,6 +772,14 @@ public class DjScreen extends Screen {
         if (getFocused() != null && isDragging() && super.mouseDragged(mx, my, button, dx, dy)) return true;
         int d = deckAt(mx, my);
         WebBrowser br = d < 0 ? null : browser(d);
+        BrowserManager.Entry le = d < 0 ? null : BrowserManager.get().getDeck(pos, d);
+        if (br != null && isLogin(le) && !com.minephone.client.web.Web.loggingIn()) {
+            int[] lb = loginRect(preview[d]);
+            if (mx >= lb[0] && mx < lb[0] + lb[2] && my >= lb[1] && my < lb[1] + lb[3]) {
+                com.minephone.client.web.Web.login(br.getURL());
+                return true;
+            }
+        }
         if (br != null) {
             br.sendMouseMove(bx(d, mx), by(d, my));
             return true;
@@ -748,6 +791,14 @@ public class DjScreen extends Screen {
     public boolean mouseScrolled(double mx, double my, double delta) {
         int d = deckAt(mx, my);
         WebBrowser br = d < 0 ? null : browser(d);
+        BrowserManager.Entry le = d < 0 ? null : BrowserManager.get().getDeck(pos, d);
+        if (br != null && isLogin(le) && !com.minephone.client.web.Web.loggingIn()) {
+            int[] lb = loginRect(preview[d]);
+            if (mx >= lb[0] && mx < lb[0] + lb[2] && my >= lb[1] && my < lb[1] + lb[3]) {
+                com.minephone.client.web.Web.login(br.getURL());
+                return true;
+            }
+        }
         if (br != null) {
             br.sendMouseWheel(bx(d, mx), by(d, my), delta, 0);
             return true;

@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
+## 20/12/2026 - Version 1.0.23 (Bready, avec Claude)
+
+- Table de DJ : bandeau bleu « Connexion bloquée ? Ouvrir dans le navigateur » sur une platine arrivée sur la page de connexion Google, comme sur le téléphone (vraie fenêtre, même profil).
+- Testé en jeu par Bready.
+- Attention : fenêtre de connexion ouverte = navigateur caché coupé (platines, télés, téléphones).
+
 ## 20/12/2026 - Version 1.0.22 (Yahiito, avec Claude)
 
 - AirPods (objet en main, posé, inventaire) : nouveau modèle 3D (tête arrondie, embout, grille noire, tige à embout métal, boîtier ouvert), texture `textures/item/airpods_3d.png`. Modèle porté inchangé.
