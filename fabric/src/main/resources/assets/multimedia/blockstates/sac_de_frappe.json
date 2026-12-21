@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "multimedia:block/sac_de_frappe"
+  },
+  "facing=east": {
+   "model": "multimedia:block/sac_de_frappe",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "multimedia:block/sac_de_frappe",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "multimedia:block/sac_de_frappe",
+   "y": 270
+  }
+ }
+}

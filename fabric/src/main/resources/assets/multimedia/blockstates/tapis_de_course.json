@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "multimedia:block/tapis_de_course"
+  },
+  "facing=east": {
+   "model": "multimedia:block/tapis_de_course",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "multimedia:block/tapis_de_course",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "multimedia:block/tapis_de_course",
+   "y": 270
+  }
+ }
+}

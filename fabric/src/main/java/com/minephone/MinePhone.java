@@ -142,11 +142,13 @@ public class MinePhone implements net.fabricmc.api.ModInitializer {
 
     @Override
     public void onInitialize() {
+        com.minephone.skills.Skills.init(); // blocs et objets des compétences, avant l'enregistrement
         BLOCKS.register();
         BLOCK_ENTITIES.register();
         ITEMS.register();
         TABS.register();
         Net.register();
+        com.minephone.skills.ServerSkills.register();
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(s -> {
             CallManager.tick(s);
             com.minephone.server.ServerPermit.tick(s);
@@ -154,6 +156,8 @@ public class MinePhone implements net.fabricmc.api.ModInitializer {
             com.minephone.server.ServerVideo.tick(s);
             com.minephone.server.ServerTorch.tick(s);
             com.minephone.server.ServerRoads.tick(s);
+            com.minephone.server.ServerJobs.tick(s);
+            com.minephone.skills.ServerSkills.tick(s);
         });
         net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.register((d, ctx, env) -> commands(d));
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(s -> com.minephone.server.ServerTorch.stopAll());
@@ -166,6 +170,8 @@ public class MinePhone implements net.fabricmc.api.ModInitializer {
             com.minephone.server.ServerLumi.send(p);
             com.minephone.server.ServerAirPods.sendAll(p);
             com.minephone.compat.Names.of(p);
+            com.minephone.server.ServerJobs.join(p);
+            com.minephone.skills.ServerSkills.join(p);
         });
         net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((h, server) -> logout(h.player));
     }

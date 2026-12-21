@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A)
 ![Fabric](https://img.shields.io/badge/Fabric-0.16+-DBB68C)
 ![Java](https://img.shields.io/badge/Java-17-007396)
-![Version](https://img.shields.io/badge/version-1.0.22-6C5CE7)
+![Version](https://img.shields.io/badge/version-1.1.0-6C5CE7)
 ![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
 
 </div>
@@ -148,6 +148,16 @@ Les enceintes de club (boomer et tweeter) ont leurs propres textures `speaker_co
 - Le patron gère les **membres** ; l'onglet **Ventes** liste les ventes des stations-service reliées (mod Véhicules).
 - API serveur `com.minephone.api.BusinessApi` : entreprises d'un joueur, compte, crédit/débit et `recordSale(...)` (voir la Javadoc).
 
+### 💼 MineTravail (emplois)
+- Offres d'emploi, candidatures et suivi, depuis l'appli MineTravail (Store) ou le site de l'ordinateur ; les administrateurs publient les offres, embauchent et licencient depuis le même site.
+- Le métier s'affiche devant le pseudo (« #Policier - pseudo ») et le salaire est versé sur le compte bancaire pour chaque jour travaillé.
+
+### 💪 Compétences, sport et HUD
+- **5 compétences** de 0 à 100 : Force, Endurance, Intelligence, Sociabilité et Agilité, gagnées en pratiquant. Détail et bonus avec la touche **K**.
+- **Salle de sport** (onglet Sport) : tapis de course, sac de frappe, banc de musculation, barre de traction et haltères, avec animations du personnage. Les touches s'affichent à l'écran.
+- **Livres de savoir**, pupitre et toilettes (onglet Compétence). **Soif** et **envie pressante** s'ajoutent à la faim.
+- **HUD** : portrait, vie, armure, faim, soif, envie pressante et compétences. La barre d'inventaire, l'inventaire du joueur (grand aperçu du skin) et le chat sont au même style.
+
 ### 🎬 Cinéma, télévision et soirées
 
 #### 📺 Écrans, TV et médias
@@ -195,7 +205,7 @@ Les enceintes de club (boomer et tweeter) ont leurs propres textures `speaker_co
 #### 🥴 Ivresse et envie pressante
 - **Ivresse selon le degré** de chaque alcool (vodka/whisky/rhum 40°, pastis 45°, champagne 12°, bière 5°) et de la quantité réellement bue ; le taux baisse d'une unité toutes les 2 minutes.
 - Effets : caméra qui tangue et marche en zigzag, réglables dans `config/cinematv-common.toml` (activables séparément, intensités, fréquence, durée, progression).
-- **Envie pressante** : chaque boisson remplit la vessie (jauge à côté des cœurs). Pleine, elle inflige de légers dégâts jusqu'au passage aux **toilettes** (clic droit ; accroupi = simplement s'asseoir) ou à l'**urinoir**.
+- **Envie pressante** : chaque boisson remplit la vessie (jauge ronde du HUD). Presque pleine, elle ralentit le joueur jusqu'au passage aux **toilettes** (clic droit ; accroupi = simplement s'asseoir) ou à l'**urinoir**.
 
 #### 🧍 Personnel (PNJ)
 - **Barman** (clic droit = commander à la caisse la plus proche) et **danseuses** qui se promènent et dansent aux **barres de pole dance** (empilables, socle lumineux) avec une emote Emotecraft du dossier `emotes/`.

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": [" I ", "IGI"], "key": {"I": {"item": "minecraft:iron_nugget"}, "G": {"item": "minecraft:glowstone_dust"}}, "result": {"item": "multimedia:spot_led", "count": 4}}

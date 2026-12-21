@@ -5,12 +5,27 @@
   "client": [
     "GameRendererMixin",
     "GuiMixin",
+    "PlayerModelGymMixin",
     "MouseMixin",
     "MinecraftMixin",
-    "KeyboardMixin"
+    "KeyboardMixin",
+    "MinecraftGymMixin",
+    "LivingRendererGymMixin",
+    "KeyboardInputGymMixin",
+    "ChatComponentMixin",
+    "VoiceIconMixin",
+    "ChatScreenMixin",
+    "InventoryScreenMixin",
+    "EffectScreenMixin",
+    "ContainerScreenMixin",
+    "TrueTypeGlyphMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
-  "refmap": "multimedia.refmap.json"
+  "refmap": "multimedia.refmap.json",
+  "mixins": [
+    "PlayerJobNameMixin",
+    "ServerPlayerJobTabMixin"
+  ]
 }

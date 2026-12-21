@@ -21,6 +21,8 @@ public final class ClientSetup implements ClientModInitializer {
     public static final KeyMapping OPEN = new KeyMapping("key.multimedia.open", InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_Y, "key.categories.minephone");
     /** Zoom de la mini-carte du GPS (3 niveaux). */
+    public static final KeyMapping SKILLS = new KeyMapping("key.multimedia.skills", InputConstants.Type.KEYSYM,
+            org.lwjgl.glfw.GLFW.GLFW_KEY_K, "key.categories.minephone");
     public static final KeyMapping MINIMAP_ZOOM = new KeyMapping("key.multimedia.minimap_zoom", InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_N, "key.categories.minephone");
 
@@ -39,6 +41,17 @@ public final class ClientSetup implements ClientModInitializer {
     public void onInitializeClient() {
         KeyBindingHelper.registerKeyBinding(OPEN);
         KeyBindingHelper.registerKeyBinding(MINIMAP_ZOOM);
+        KeyBindingHelper.registerKeyBinding(SKILLS);
+        // cases Trinkets sombres : au-dessus des ressources des mods, d'où le pack intégré
+        net.fabricmc.fabric.api.resource.ResourceManagerHelper.registerBuiltinResourcePack(new net.minecraft.resources.ResourceLocation("multimedia", "hud"),
+                net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("multimedia").orElseThrow(), net.fabricmc.fabric.api.resource.ResourcePackActivationType.ALWAYS_ENABLED);
+        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlocks(net.minecraft.client.renderer.RenderType.cutout(),
+                com.minephone.skills.Skills.LED_HEX.get(), com.minephone.skills.Skills.LED_SPOT.get());
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            while (SKILLS.consumeClick()) if (mc.screen == null) mc.setScreen(new com.minephone.skills.client.SkillsScreen());
+            if (mc.screen == null) com.minephone.skills.client.GymInput.tick(mc);
+        });
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.minephone.skills.Skills.GYM_BE.get(), com.minephone.skills.client.GymRenderer::new);
         com.minephone.network.NetClient.register();
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.minephone.MinePhone.FRAME_BE.get(), PhotoFrameRenderer::new);
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.minephone.MinePhone.PRINTER_BE.get(), PrinterRenderer::new);
@@ -47,6 +60,7 @@ public final class ClientSetup implements ClientModInitializer {
         GuiFit.init();
         HudRenderCallback.EVENT.register((g, pt) -> {
             int w = g.guiWidth(), h = g.guiHeight();
+            com.minephone.skills.client.SkillHud.render(g, pt);
             Banners.render(g, w, h);
             LumiHud.render(g, w, h);
             CameraMode.render(g, w, h);

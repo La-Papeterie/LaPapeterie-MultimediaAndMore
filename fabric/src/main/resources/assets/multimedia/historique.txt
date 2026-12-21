@@ -1,3 +1,9 @@
+# 1.1.0
+- MineTravail, nouvelle appli du Store : offres d'emploi, candidatures et suivi de tes réponses.
+- Ton métier s'affiche devant ton pseudo, et ton salaire est versé sur ton compte.
+- Texte de tout le téléphone mieux espacé (« le joueur » ne se colle plus en « lejoueur »).
+- Nouveau HUD autour du téléphone : portrait, vie, faim, soif, envie pressante et 5 compétences (touche K).
+
 # 1.0.25
 - Internet sans MCEF : le téléphone utilise le Chrome ou l'Edge de ton ordinateur, bien plus à jour (YouTube, Netflix en version PC…).
 - Connexion Google : bouton bleu « Ouvrir dans le navigateur » quand la connexion est bloquée.

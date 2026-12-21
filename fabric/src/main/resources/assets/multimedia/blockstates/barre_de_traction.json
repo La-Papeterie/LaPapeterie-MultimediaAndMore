@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "multimedia:block/barre_de_traction"
+  },
+  "facing=east": {
+   "model": "multimedia:block/barre_de_traction",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "multimedia:block/barre_de_traction",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "multimedia:block/barre_de_traction",
+   "y": 270
+  }
+ }
+}

@@ -2,6 +2,19 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
+## 21/12/2026 - Version 1.1.0 (Bready, avec Claude)
+
+- MineTravail : offres d'emploi, candidatures, embauche et salaire (`ServerJobs`, appli et site PC) ; « #Métier - pseudo » devant le nom et dans la liste des joueurs.
+- Compétences (`com.minephone.skills`) : Force, Endurance, Intelligence, Sociabilité, Agilité ; soif et envie pressante ; données dans `multimedia_skills` (sauvegarde du monde). Onglets « Compétence » (livres, pupitre, toilettes) et « Sport ».
+- Sport : tapis, sac, banc, barre de traction, haltères ; exercices au clic ou au clavier, animations du personnage (`GymAnim`), modèles et lumières LED.
+- HUD refait (`SkillHud`, `HudDraw`), menu K, barre d'inventaire (`HotbarSkin`), inventaire avec grand aperçu du skin (`InventorySkin`) et chat en bulles (`ChatSkin`) au même style. Son de passage de niveau très baissé.
+- Vessie de CinemaTV fusionnée avec celle du HUD : une seule jauge, tous les WC la vident, les verres sans alcool désaltèrent. L'ancienne jauge et ses dégâts sont supprimés.
+- Corrige un bug de Minecraft 1.20.1 sur les polices TTF (« lejoueur ») : le texte du téléphone et du PC peut bouger d'un pixel.
+- Testé : HUD, inventaire, chat et menu K sur captures en jeu (échelles 2 à 4) ; sport en jeu par Bready ; serveur dédié avec tout le pack démarré sans erreur.
+- Non testé : vessie fusionnée au bar, soif et vessie remises à zéro après une mort, MineTravail à plusieurs, client avec tout le pack.
+- Attention : le client demande Fabric Loader 0.15 ou plus récent (MixinExtras). Les mixins d'interface sont en `require = 0` : si un autre mod les gêne, l'élément garde l'apparence de Minecraft sans planter. Les favoris JEI peuvent passer sur l'aperçu du skin.
+- Les `.bbmodel` de sport dans `fabric/blockbench/` n'ont pas les derniers détails : les modèles à jour sont les JSON de `models/block`.
+
 ## 20/12/2026 - Version 1.0.25 (Bready, avec Claude)
 
 - Notes de mise à jour séparées : téléphone (`nouveautes.txt`), table de DJ (`dj_nouveautes.txt`) et PC (`pc_nouveautes.txt`), chacun avec son écran de mise à jour animé (`SoftwareUpdate`). Corrige la version MineOS affichée (1.x plus récent que 2.x de MinePhone).

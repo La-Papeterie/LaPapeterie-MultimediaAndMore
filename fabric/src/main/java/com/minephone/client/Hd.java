@@ -20,6 +20,13 @@ public final class Hd {
     /** Planche choisie pour le texte en cours de dessin (selon sa taille réelle à l'écran). */
     private static ResourceLocation drawing;
 
+    /** Taille de planche la plus proche, en pixels écran par unité de texte : à cette taille exacte aucun trait ne se perd. */
+    public static float snap(float ps) {
+        float best = OSV[0];
+        for (float v : OSV) if (Math.abs(v - ps) < Math.abs(best - ps)) best = v;
+        return best;
+    }
+
     /** Planche dont la finesse correspond à la taille réelle du texte : net en petit comme en grand. */
     static void pick(org.joml.Matrix4f m) {
         double gs = Minecraft.getInstance().getWindow().getGuiScale();

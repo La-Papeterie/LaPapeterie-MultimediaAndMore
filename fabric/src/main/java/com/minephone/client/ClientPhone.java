@@ -474,6 +474,13 @@ public final class ClientPhone {
             }
             case "eco_msg" -> ClientEco.message(t.getString("app").isEmpty() ? "bank" : t.getString("app"), t.getString("text"));
             case "biz" -> ClientBiz.update(t);
+            case "jobs" -> ClientJobs.update(t);
+            case "skills", "gym_states" -> com.minephone.skills.client.ClientSkills.receive(a, t);
+            case "job_tags" -> {
+                com.minephone.JobTags.CLIENT.clear();
+                CompoundTag m = t.getCompound("tags");
+                for (String k : m.getAllKeys()) com.minephone.JobTags.CLIENT.put(java.util.UUID.fromString(k), m.getString(k));
+            }
             case "biz_msg" -> ClientBiz.message(t.getString("text"));
             case "pro" -> ClientEco.pro(t);
             case "mail_new" -> {

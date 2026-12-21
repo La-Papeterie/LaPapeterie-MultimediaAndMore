@@ -54,6 +54,8 @@ public final class Apps {
         add("meteo", "Météo", "Apple", "La météo de ton monde Minecraft.", "Utilitaires", 6.3f, false, WeatherApp::new);
         add("gps", "GPS", "MineMaps", "Itinéraire jusqu'à des coordonnées : durée, distance, heure d'arrivée et guidage vocal.",
                 "Navigation", 54.7f, false, GpsApp::new);
+        add("minetravail", "MineTravail", "Mairie", "Les offres d'emploi de la ville : postule, suis tes candidatures et ton poste.",
+                "Productivité", 18.4f, false, MineTravailApp::new);
         add("boussole", "Boussole", "Apple", "Orientation et coordonnées.", "Utilitaires", 3.1f, false, CompassApp::new);
     }
 
@@ -185,6 +187,13 @@ public final class Apps {
                 g.fill(x + s * 2 / 3, y + s / 3, x + s - 2, y + s * 2 / 3, 0xFFE1000F);
             }
             case "creditcraft", "bank" -> Logos.creditCraftIcon(g, x, y, s);
+            case "minetravail" -> {
+                Ui.roundRectV(g, x, y, s, s, r, 0xFF1D3557, 0xFF14213D);
+                Ui.roundRect(g, x + (int) (7 * k), y + (int) (12 * k), (int) (18 * k), (int) (13 * k), (int) (3 * k), 0xFFFF7A1A);
+                g.fill(x + (int) (12 * k), y + (int) (8 * k), x + (int) (20 * k), y + (int) (12 * k), 0xFFFF7A1A);
+                g.fill(x + (int) (14 * k), y + (int) (10 * k), x + (int) (18 * k), y + (int) (12 * k), 0xFF14213D);
+                g.fill(x + (int) (7 * k), y + (int) (17 * k), x + (int) (25 * k), y + (int) (18 * k) + 1, 0xFF0FA3A3);
+            }
             case "minebusiness" -> {
                 Ui.roundRectV(g, x, y, s, s, r, 0xFF3D5AC4, 0xFF1F3A93);
                 Ui.roundRect(g, x + (int) (6 * k), y + (int) (11 * k), (int) (20 * k), (int) (14 * k), (int) (3 * k), 0xFFFFFFFF);

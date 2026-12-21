@@ -19,7 +19,6 @@ public final class ClientSetup implements net.fabricmc.api.ClientModInitializer 
         }
 
         // Verre : modèle « rempli » et couleur de la boisson
-        net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((g, pt) -> BladderHud.render(g));
         {
             for (var it : java.util.List.of(CinemaTV.GLASS_ITEM.get(), CinemaTV.FLUTE_ITEM.get()))
                 net.minecraft.client.renderer.item.ItemProperties.register(it,

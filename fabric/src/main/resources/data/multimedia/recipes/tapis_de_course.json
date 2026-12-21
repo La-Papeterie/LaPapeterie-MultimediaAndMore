@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["III", "RCR", "IBI"], "key": {"I": {"item": "minecraft:iron_ingot"}, "R": {"item": "minecraft:redstone"}, "C": {"item": "minecraft:comparator"}, "B": {"item": "minecraft:black_carpet"}}, "result": {"item": "multimedia:tapis_de_course"}}

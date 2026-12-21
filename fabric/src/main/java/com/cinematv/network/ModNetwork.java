@@ -104,11 +104,6 @@ public final class ModNetwork {
                 .decoder(NpcPacket::decode)
                 .consumerMainThread(NpcPacket::handle)
                 .add();
-        CHANNEL.messageBuilder(BladderPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(BladderPacket::encode)
-                .decoder(BladderPacket::decode)
-                .consumerMainThread(BladderPacket::handle)
-                .add();
         CHANNEL.messageBuilder(MicCrowdPacket.class, id++)
                 .encoder(MicCrowdPacket::encode)
                 .decoder(MicCrowdPacket::decode)

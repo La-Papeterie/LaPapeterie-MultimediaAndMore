@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["PPP", "S S", "I I"], "key": {"P": {"item": "minecraft:oak_planks"}, "S": {"item": "minecraft:oak_slab"}, "I": {"item": "minecraft:iron_ingot"}}, "result": {"item": "multimedia:pupitre"}}

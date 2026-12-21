@@ -206,6 +206,10 @@ public final class ServerPhone {
             com.minephone.block.PhotoFrameBlock.size(p, t);
             return;
         }
+        if (a.equals("gym_input")) {
+            com.minephone.skills.ServerSkills.input(p, t);
+            return;
+        }
         if (a.equals("printer_copy")) {
             com.minephone.block.PrinterBlock.copy(p, t);
             return;
@@ -314,6 +318,10 @@ public final class ServerPhone {
         }
         if (a.startsWith("mail_") || a.startsWith("pro_")) {
             ServerMail.handle(p, t);
+            return;
+        }
+        if (a.startsWith("job_")) {
+            ServerJobs.handle(p, t);
             return;
         }
         if (a.startsWith("biz_")) {

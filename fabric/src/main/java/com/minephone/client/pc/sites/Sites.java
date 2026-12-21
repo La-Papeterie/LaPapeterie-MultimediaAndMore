@@ -16,7 +16,9 @@ public final class Sites {
             new Entry("minegram.com", "MineGram", "Photos et stories de tes amis", "minegram"),
             new Entry("ants.gouv.fr", "ANTS", "Agence Nationale des Titres Sécurisés : amendes, permis, titres", "gov"),
             new Entry("info.gouv.fr", "Info.gouv", "Tes papiers d'identité : créer et consulter ta carte d'identité", "gov"),
-            new Entry("creditcraft.fr", "CréditCraft", "Ta banque en ligne : solde, IBAN, virements", "bank"));
+            new Entry("creditcraft.fr", "CréditCraft", "Ta banque en ligne : solde, IBAN, virements", "bank"),
+            new Entry("minetravail.fr", "MineTravail", "Offres d'emploi de la ville : postule et suis tes candidatures", "minetravail"),
+            new Entry("admin.minetravail.fr", "MineTravail Agents", "Espace des agents de la ville : métiers, candidatures, employés", "minetravail"));
 
     private Sites() {}
 
@@ -45,6 +47,8 @@ public final class Sites {
             case "ants.gouv.fr" -> new AntsSite();
             case "info.gouv.fr" -> new GouvSite();
             case "creditcraft.fr" -> new BankSite();
+            case "minetravail.fr" -> new MineTravailSite(false);
+            case "admin.minetravail.fr" -> new MineTravailSite(true);
             default -> new NotFoundSite(url);
         };
     }
@@ -107,7 +111,7 @@ public final class Sites {
 
     /** Petite icône de site (dans les tuiles). */
     public static void siteIcon(GuiGraphics g, String icon, int x, int y, int s) {
-        if (icon.equals("minegram")) com.minephone.client.gui.Apps.drawIcon(g, "minegram", x, y, s);
+        if (icon.equals("minegram") || icon.equals("minetravail")) com.minephone.client.gui.Apps.drawIcon(g, icon, x, y, s);
         else Pc.icon(g, icon, x, y, s);
     }
 

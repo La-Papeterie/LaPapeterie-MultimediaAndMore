@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["III", " L ", "IWI"], "key": {"I": {"item": "minecraft:iron_ingot"}, "L": {"item": "minecraft:leather"}, "W": {"item": "minecraft:red_wool"}}, "result": {"item": "multimedia:sac_de_frappe"}}

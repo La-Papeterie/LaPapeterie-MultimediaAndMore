@@ -1,3 +1,2 @@
-- Chrome sans MCEF : le navigateur de l'ordinateur utilise le Chrome ou l'Edge de ton vrai PC, bien plus à jour.
-- Sites servis en version PC (YouTube Music, Spotify, Deezer, Twitch…), sans être repéré comme navigateur automatique.
-- Une identité propre à l'ordinateur (séparée du téléphone) et 30 images par seconde au plus.
+- Site MineTravail : offres d'emploi, candidatures, et gestion des métiers pour les administrateurs.
+- Texte mieux espacé dans tout l'ordinateur.

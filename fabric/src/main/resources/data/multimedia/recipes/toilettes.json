@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["Q  ", "QBQ", "QQQ"], "key": {"Q": {"item": "minecraft:quartz_block"}, "B": {"item": "minecraft:water_bucket"}}, "result": {"item": "multimedia:toilettes"}}

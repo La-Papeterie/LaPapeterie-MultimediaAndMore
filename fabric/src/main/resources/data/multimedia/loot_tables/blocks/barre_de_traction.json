@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "multimedia:barre_de_traction"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]}

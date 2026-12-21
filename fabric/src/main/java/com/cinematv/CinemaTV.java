@@ -310,7 +310,6 @@ public class CinemaTV implements net.fabricmc.api.ModInitializer {
             com.cinematv.media.MediaStore.tick();
             com.cinematv.compat.MicRouter.tick(server);
             com.cinematv.shop.Subscriptions.tick(server);
-            for (var pl : server.getPlayerList().getPlayers()) com.cinematv.drink.Bladder.tick(pl);
         });
 
         ClientConfig.SPEC.load("cinematv-client.properties");
