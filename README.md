@@ -12,6 +12,8 @@
 
 </div>
 
+> 📦 **Ce mod fait partie de [La Papeterie - Quality of Life](https://github.com/La-Papeterie/LaPapeterie-QualityOfLife)**, un seul jar qui réunit Multimédia, PersoManager, Économie, Véhicules et Temps. Installez ce jar-là, et **pas les deux ensemble** : retirez le jar séparé `multimedia`. Les mondes existants s'ouvrent sans conversion.
+
 Ce mod réunit les anciens **MinePhone** et **CinemaTV** en un seul (`multimedia`). Il est **Fabric uniquement** et les remplace : ne les installez pas en même temps. Il se déclare aussi sous les identifiants `minephone` et `cinematv`, pour que les intégrations des autres mods de la suite continuent de fonctionner.
 
 > ⚠️ Les blocs et objets sont désormais enregistrés sous `multimedia:`. Aucune conversion n’est faite pour ceux d’un monde existant créé avec MinePhone ou CinemaTV : sauvegardez le monde avant de migrer.
@@ -219,6 +221,8 @@ Les enceintes de club (boomer et tweeter) ont leurs propres textures `speaker_co
 - **Scanner d'entrée** : ticket ou abonnement valide = **signal redstone** de 3 s (portes, portillons…).
 
 ## 📦 Installation
+
+**Recommandé** : installez [Quality of Life](https://github.com/La-Papeterie/LaPapeterie-QualityOfLife/releases/latest), qui contient déjà ce mod et La Papeterie - Temps. La suite de cette section décrit les besoins du mod et l'installation du jar séparé, à ne pas combiner avec Quality of Life.
 
 | Composant | Requis ? | Détail |
 |---|---|---|

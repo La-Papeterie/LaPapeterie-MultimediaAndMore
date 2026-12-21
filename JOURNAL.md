@@ -2,6 +2,12 @@
 
 Entrées les plus récentes en haut. Voir `CLAUDE.md` : lire après chaque pull, compléter après chaque push.
 
+## 21/12/2026 - Livraison dans Quality of Life (Yahiito, avec Claude)
+
+- Documentation seulement, pas de nouvelle version : le mod est maintenant livré dans [La Papeterie - Quality of Life](https://github.com/La-Papeterie/LaPapeterie-QualityOfLife) (1.0.0, qui inclut Multimédia 1.1.0). README mis à jour : ne pas installer les deux jars ensemble.
+- Le code reste dans ce dépôt ; identifiant, blocs, réglages et sauvegardes inchangés.
+- Attention : une nouvelle version d'ici n'arrive chez les joueurs qu'après reconstruction de Quality of Life.
+
 ## 21/12/2026 - Version 1.1.0 (Bready, avec Claude)
 
 - MineTravail : offres d'emploi, candidatures, embauche et salaire (`ServerJobs`, appli et site PC) ; « #Métier - pseudo » devant le nom et dans la liste des joueurs.
